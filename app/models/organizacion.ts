@@ -13,6 +13,9 @@ export default class Organizacion extends BaseModel {
   @column({ columnName: 'id_municipio' })
   declare municipioId: number
 
+  @column({ columnName: 'id_usuario' })
+  declare usuarioId: number | null
+
   @column()
   declare nombre: string
 

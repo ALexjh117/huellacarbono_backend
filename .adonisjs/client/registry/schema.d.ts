@@ -1100,6 +1100,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/calculos_carbono_controller').default['resumen']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'calculosCarbono.estadisticasOpciones': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/calculos-carbono/estadisticas/opciones'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/estadisticas_carbono').opcionesEstadisticasCarbonoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/estadisticas_carbono_controller').default['opciones']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/estadisticas_carbono_controller').default['opciones']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/estadisticas_carbono_controller').default['opciones']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'calculosCarbono.estadisticas': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/calculos-carbono/estadisticas'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/estadisticas_carbono').estadisticasCarbonoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/estadisticas_carbono_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/estadisticas_carbono_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/estadisticas_carbono_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'calculosCarbono.coberturaFactores': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/calculos-carbono/cobertura-factores'

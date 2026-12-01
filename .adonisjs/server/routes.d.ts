@@ -88,6 +88,8 @@ export type ScannedRoutes = {
     'calculosCarbono.opciones': { paramsTuple?: []; params?: {} }
     'calculosCarbono.index': { paramsTuple?: []; params?: {} }
     'calculosCarbono.resumen': { paramsTuple?: []; params?: {} }
+    'calculosCarbono.estadisticasOpciones': { paramsTuple?: []; params?: {} }
+    'calculosCarbono.estadisticas': { paramsTuple?: []; params?: {} }
     'calculosCarbono.coberturaFactores': { paramsTuple?: []; params?: {} }
     'calculosCarbono.store': { paramsTuple?: []; params?: {} }
     'calculosCarbono.informe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -139,6 +141,8 @@ export type ScannedRoutes = {
     'calculosCarbono.opciones': { paramsTuple?: []; params?: {} }
     'calculosCarbono.index': { paramsTuple?: []; params?: {} }
     'calculosCarbono.resumen': { paramsTuple?: []; params?: {} }
+    'calculosCarbono.estadisticasOpciones': { paramsTuple?: []; params?: {} }
+    'calculosCarbono.estadisticas': { paramsTuple?: []; params?: {} }
     'calculosCarbono.coberturaFactores': { paramsTuple?: []; params?: {} }
     'calculosCarbono.informe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.reduccion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -188,6 +192,8 @@ export type ScannedRoutes = {
     'calculosCarbono.opciones': { paramsTuple?: []; params?: {} }
     'calculosCarbono.index': { paramsTuple?: []; params?: {} }
     'calculosCarbono.resumen': { paramsTuple?: []; params?: {} }
+    'calculosCarbono.estadisticasOpciones': { paramsTuple?: []; params?: {} }
+    'calculosCarbono.estadisticas': { paramsTuple?: []; params?: {} }
     'calculosCarbono.coberturaFactores': { paramsTuple?: []; params?: {} }
     'calculosCarbono.informe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.reduccion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

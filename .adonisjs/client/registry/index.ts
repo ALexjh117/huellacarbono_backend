@@ -512,6 +512,18 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"calculos-carbono"],[0,"resumen"]],
     types: placeholder as Registry['calculosCarbono.resumen']['types'],
   },
+  'calculosCarbono.estadisticasOpciones': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/calculos-carbono/estadisticas/opciones',
+    tokens: [[0,"api"],[0,"v1"],[0,"calculos-carbono"],[0,"estadisticas"],[0,"opciones"]],
+    types: placeholder as Registry['calculosCarbono.estadisticasOpciones']['types'],
+  },
+  'calculosCarbono.estadisticas': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/calculos-carbono/estadisticas',
+    tokens: [[0,"api"],[0,"v1"],[0,"calculos-carbono"],[0,"estadisticas"]],
+    types: placeholder as Registry['calculosCarbono.estadisticas']['types'],
+  },
   'calculosCarbono.coberturaFactores': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/calculos-carbono/cobertura-factores',

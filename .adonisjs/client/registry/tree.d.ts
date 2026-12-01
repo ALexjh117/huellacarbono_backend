@@ -136,6 +136,8 @@ export interface ApiDefinition {
     opciones: typeof routes['calculosCarbono.opciones']
     index: typeof routes['calculosCarbono.index']
     resumen: typeof routes['calculosCarbono.resumen']
+    estadisticasOpciones: typeof routes['calculosCarbono.estadisticasOpciones']
+    estadisticas: typeof routes['calculosCarbono.estadisticas']
     coberturaFactores: typeof routes['calculosCarbono.coberturaFactores']
     store: typeof routes['calculosCarbono.store']
     informe: typeof routes['calculosCarbono.informe']

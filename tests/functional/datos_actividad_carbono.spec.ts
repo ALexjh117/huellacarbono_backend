@@ -218,7 +218,17 @@ test.group('Papeles de carbono', (group) => {
       fuenteDato: 'Medidor de gas, abril 2026',
     })
     response.assertStatus(200)
-    const papel = (response.body() as { data: Record<string, string> }).data
+    const papel = (
+      response.body() as {
+        data: {
+          cantidad: string
+          actividadNombre: string | null
+          alcanceCodigo: string | null
+          fuenteDato: string | null
+          estadoRegistro: string
+        }
+      }
+    ).data
     assert.equal(papel.cantidad, '100')
     assert.equal(papel.actividadNombre, 'Caldera')
     assert.equal(papel.alcanceCodigo, datos.alcance.codigo)
