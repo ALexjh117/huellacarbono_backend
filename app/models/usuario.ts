@@ -35,6 +35,9 @@ export default class Usuario extends AuthFinder(BaseModel) {
   @column()
   declare estado: boolean
 
+  @column({ columnName: 'id_centro' })
+  declare centroId: number | null
+
   @column.dateTime({ columnName: 'fecha_creacion' })
   declare fechaCreacion: DateTime | null
 

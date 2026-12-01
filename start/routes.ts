@@ -6,6 +6,7 @@ const AccessTokensController = () => import('#controllers/access_tokens_controll
 const CalculosCarbonoController = () => import('#controllers/calculos_carbono_controller')
 const DatosActividadCarbonoController = () =>
   import('#controllers/datos_actividad_carbono_controller')
+const EstadisticasCarbonoController = () => import('#controllers/estadisticas_carbono_controller')
 const ActividadesController = () => import('#controllers/actividades_controller')
 const TiposAguaController = () => import('#controllers/tipos_agua_controller')
 const ComponentesHidricosController = () => import('#controllers/componentes_hidricos_controller')
@@ -504,6 +505,15 @@ router
         router
           .get('resumen', [CalculosCarbonoController, 'resumen'])
           .as('resumen')
+          .use(middleware.permission('calculo_carbono.ver'))
+        // Estadísticas: antes de ':id' para que no se interpreten como un id de cálculo.
+        router
+          .get('estadisticas/opciones', [EstadisticasCarbonoController, 'opciones'])
+          .as('estadisticasOpciones')
+          .use(middleware.permission('calculo_carbono.ver'))
+        router
+          .get('estadisticas', [EstadisticasCarbonoController, 'index'])
+          .as('estadisticas')
           .use(middleware.permission('calculo_carbono.ver'))
         router
           .get('cobertura-factores', [CalculosCarbonoController, 'coberturaFactores'])

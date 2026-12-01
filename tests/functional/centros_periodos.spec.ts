@@ -42,7 +42,8 @@ async function prepararRoles() {
     await rol.load('permisos')
     const asignados = new Set(rol.permisos.map((permiso) => permiso.codigo))
     const faltantes = permisos.filter((permiso) => !asignados.has(permiso.codigo))
-    if (faltantes.length) await rol.related('permisos').attach(faltantes.map((permiso) => permiso.id))
+    if (faltantes.length)
+      await rol.related('permisos').attach(faltantes.map((permiso) => permiso.id))
   }
 
   return roles
@@ -72,7 +73,8 @@ async function login(client: ApiClient, email: string) {
 }
 
 async function municipioLibre() {
-  const usados = new Set((await Departamento.all()).map((item) => item.codigo))
+  const departamentos = await Departamento.all()
+  const usados = new Set(departamentos.map((item) => item.codigo))
   let codigo = '89'
   for (let indice = 0; indice < 100; indice += 1) {
     const candidato = String(indice).padStart(2, '0')
@@ -106,73 +108,94 @@ test.group('Centros, propiedad y periodos', (group) => {
     const general = await login(client, 'general.centro@huellacarbono.test')
     const marca = `${Date.now().toString().slice(-6)}${Math.floor(Math.random() * 90 + 10)}`
 
-    const regional = await client.post('/api/v1/regionales').bearerToken(general).json({
-      codigo: `R${marca}`.slice(0, 10),
-      nombre: `Regional ${marca}`,
-    })
+    const regional = await client
+      .post('/api/v1/regionales')
+      .bearerToken(general)
+      .json({
+        codigo: `R${marca}`.slice(0, 10),
+        nombre: `Regional ${marca}`,
+      })
     regional.assertStatus(200)
     const regionalId = datos<{ id: number }>(regional).id
 
-    const centro = await client.post('/api/v1/centros').bearerToken(general).json({
-      regionalId,
-      codigo: `C${marca}`,
-      nombre: `Centro ${marca}`,
-    })
+    const centro = await client
+      .post('/api/v1/centros')
+      .bearerToken(general)
+      .json({
+        regionalId,
+        codigo: `C${marca}`,
+        nombre: `Centro ${marca}`,
+      })
     centro.assertStatus(200)
     const centroId = datos<{ id: number }>(centro).id
 
-    const adminCentro = await client.post('/api/v1/users').bearerToken(general).json({
-      nombres: 'Ana',
-      apellidos: 'Centro',
-      email: `ana.centro.${marca}@huellacarbono.test`,
-      password: PASSWORD,
-      passwordConfirmation: PASSWORD,
-      roleIds: [roles.get('ADMIN_CENTRO')!.id],
-      centroId,
-    })
+    const adminCentro = await client
+      .post('/api/v1/users')
+      .bearerToken(general)
+      .json({
+        nombres: 'Ana',
+        apellidos: 'Centro',
+        email: `ana.centro.${marca}@huellacarbono.test`,
+        password: PASSWORD,
+        passwordConfirmation: PASSWORD,
+        roleIds: [roles.get('ADMIN_CENTRO')!.id],
+        centroId,
+      })
     adminCentro.assertStatus(200)
     assert.equal(datos<{ centro: { id: number } }>(adminCentro).centro.id, centroId)
 
     const tokenCentro = await login(client, `ana.centro.${marca}@huellacarbono.test`)
-    const analista = await client.post('/api/v1/users').bearerToken(tokenCentro).json({
-      nombres: 'Juan',
-      apellidos: 'Analista',
-      email: `juan.${marca}@huellacarbono.test`,
-      password: PASSWORD,
-      passwordConfirmation: PASSWORD,
-      roleIds: [roles.get('ANALISTA_AMBIENTAL')!.id],
-    })
+    const analista = await client
+      .post('/api/v1/users')
+      .bearerToken(tokenCentro)
+      .json({
+        nombres: 'Juan',
+        apellidos: 'Analista',
+        email: `juan.${marca}@huellacarbono.test`,
+        password: PASSWORD,
+        passwordConfirmation: PASSWORD,
+        roleIds: [roles.get('ANALISTA_AMBIENTAL')!.id],
+      })
     analista.assertStatus(200)
     assert.equal(datos<{ centro: { id: number } }>(analista).centro.id, centroId)
 
-    const otro = await client.post('/api/v1/users').bearerToken(tokenCentro).json({
-      nombres: 'Pedro',
-      apellidos: 'Analista',
-      email: `pedro.${marca}@huellacarbono.test`,
-      password: PASSWORD,
-      passwordConfirmation: PASSWORD,
-      roleIds: [roles.get('ANALISTA_AMBIENTAL')!.id],
-    })
+    const otro = await client
+      .post('/api/v1/users')
+      .bearerToken(tokenCentro)
+      .json({
+        nombres: 'Pedro',
+        apellidos: 'Analista',
+        email: `pedro.${marca}@huellacarbono.test`,
+        password: PASSWORD,
+        passwordConfirmation: PASSWORD,
+        roleIds: [roles.get('ANALISTA_AMBIENTAL')!.id],
+      })
     otro.assertStatus(200)
 
-    const perfilProhibido = await client.post('/api/v1/users').bearerToken(tokenCentro).json({
-      nombres: 'Ilegal',
-      apellidos: 'Admin',
-      email: `ilegal.${marca}@huellacarbono.test`,
-      password: PASSWORD,
-      passwordConfirmation: PASSWORD,
-      roleIds: [roles.get('ADMINISTRADOR')!.id],
-    })
+    const perfilProhibido = await client
+      .post('/api/v1/users')
+      .bearerToken(tokenCentro)
+      .json({
+        nombres: 'Ilegal',
+        apellidos: 'Admin',
+        email: `ilegal.${marca}@huellacarbono.test`,
+        password: PASSWORD,
+        passwordConfirmation: PASSWORD,
+        roleIds: [roles.get('ADMINISTRADOR')!.id],
+      })
     perfilProhibido.assertStatus(403)
 
     const municipio = await municipioLibre()
     const tokenJuan = await login(client, `juan.${marca}@huellacarbono.test`)
-    const creada = await client.post('/api/v1/organizaciones').bearerToken(tokenJuan).json({
-      municipioId: municipio.id,
-      nombre: `Éxito ${marca}`,
-      nit: `900${marca}`.slice(0, 20),
-      tipo: 'EMPRESA',
-    })
+    const creada = await client
+      .post('/api/v1/organizaciones')
+      .bearerToken(tokenJuan)
+      .json({
+        municipioId: municipio.id,
+        nombre: `Éxito ${marca}`,
+        nit: `900${marca}`.slice(0, 20),
+        tipo: 'EMPRESA',
+      })
     creada.assertStatus(200)
     const organizacionId = datos<{ id: number }>(creada).id
 
@@ -188,11 +211,14 @@ test.group('Centros, propiedad y periodos', (group) => {
     const periodoId = datos<{ id: number; estado: string }>(periodo).id
     assert.equal(datos<{ estado: string }>(periodo).estado, 'ABIERTO')
 
-    const editado = await client.patch(`/api/v1/periodos/${periodoId}`).bearerToken(tokenJuan).json({
-      nombre: 'Año gravable 2026',
-      fechaInicio: '2026-01-01',
-      fechaFin: '2026-06-30',
-    })
+    const editado = await client
+      .patch(`/api/v1/periodos/${periodoId}`)
+      .bearerToken(tokenJuan)
+      .json({
+        nombre: 'Año gravable 2026',
+        fechaInicio: '2026-01-01',
+        fechaFin: '2026-06-30',
+      })
     editado.assertStatus(200)
     assert.equal(datos<{ nombre: string }>(editado).nombre, 'Año gravable 2026')
 
@@ -207,7 +233,9 @@ test.group('Centros, propiedad y periodos', (group) => {
     cruce.assertStatus(409)
 
     const tokenPedro = await login(client, `pedro.${marca}@huellacarbono.test`)
-    const ajena = await client.get(`/api/v1/organizaciones/${organizacionId}`).bearerToken(tokenPedro)
+    const ajena = await client
+      .get(`/api/v1/organizaciones/${organizacionId}`)
+      .bearerToken(tokenPedro)
     ajena.assertStatus(404)
 
     const listado = await client.get('/api/v1/organizaciones').bearerToken(tokenPedro)
@@ -215,12 +243,15 @@ test.group('Centros, propiedad y periodos', (group) => {
     const ids = datos<{ id: number }[]>(listado).map((item) => item.id)
     assert.notInclude(ids, organizacionId)
 
-    const propia = await client.post('/api/v1/organizaciones').bearerToken(tokenPedro).json({
-      municipioId: municipio.id,
-      nombre: `Éxito ${marca}`,
-      nit: `901${marca}`.slice(0, 20),
-      tipo: 'EMPRESA',
-    })
+    const propia = await client
+      .post('/api/v1/organizaciones')
+      .bearerToken(tokenPedro)
+      .json({
+        municipioId: municipio.id,
+        nombre: `Éxito ${marca}`,
+        nit: `901${marca}`.slice(0, 20),
+        tipo: 'EMPRESA',
+      })
     propia.assertStatus(200)
     const propiaId = datos<{ id: number }>(propia).id
     assert.notEqual(propiaId, organizacionId)

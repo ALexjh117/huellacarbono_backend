@@ -12,6 +12,7 @@ export const controllers = {
   CentrosFormacion: () => import('#controllers/centros_formacion_controller'),
   ComponentesHidricos: () => import('#controllers/componentes_hidricos_controller'),
   DatosActividadCarbono: () => import('#controllers/datos_actividad_carbono_controller'),
+  EstadisticasCarbono: () => import('#controllers/estadisticas_carbono_controller'),
   FactoresEmision: () => import('#controllers/factores_emision_controller'),
   ImportacionesFactor: () => import('#controllers/importaciones_factor_controller'),
   Metodologias: () => import('#controllers/metodologias_controller'),
