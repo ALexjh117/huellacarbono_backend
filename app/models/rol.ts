@@ -1,6 +1,7 @@
-import { BaseModel, column, manyToMany } from '@adonisjs/lucid/orm'
-import type { ManyToMany } from '@adonisjs/lucid/types/relations'
+import { BaseModel, belongsTo, column, manyToMany } from '@adonisjs/lucid/orm'
+import type { BelongsTo, ManyToMany } from '@adonisjs/lucid/types/relations'
 import { DateTime } from 'luxon'
+import CentroFormacion from '#models/centro_formacion'
 import Permiso from '#models/permiso'
 import Usuario from '#models/usuario'
 
@@ -16,11 +17,17 @@ export default class Rol extends BaseModel {
   @column()
   declare descripcion: string | null
 
+  @column({ columnName: 'id_centro' })
+  declare centroId: number | null
+
   @column()
   declare estado: boolean
 
   @column.dateTime({ columnName: 'fecha_creacion' })
   declare fechaCreacion: DateTime
+
+  @belongsTo(() => CentroFormacion, { foreignKey: 'centroId' })
+  declare centro: BelongsTo<typeof CentroFormacion>
 
   @manyToMany(() => Usuario, {
     pivotTable: 'usuario_rol',

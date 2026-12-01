@@ -1,9 +1,10 @@
 import hash from '@adonisjs/core/services/hash'
-import { BaseModel, column, computed, manyToMany } from '@adonisjs/lucid/orm'
+import { BaseModel, belongsTo, column, computed, manyToMany } from '@adonisjs/lucid/orm'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 import { type AccessToken, DbAccessTokensProvider } from '@adonisjs/auth/access_tokens'
-import type { ManyToMany } from '@adonisjs/lucid/types/relations'
+import type { BelongsTo, ManyToMany } from '@adonisjs/lucid/types/relations'
 import { DateTime } from 'luxon'
+import CentroFormacion from '#models/centro_formacion'
 import Rol from '#models/rol'
 
 const AuthFinder = withAuthFinder(hash, {
@@ -46,6 +47,9 @@ export default class Usuario extends AuthFinder(BaseModel) {
 
   @column.dateTime({ columnName: 'fecha_ultimo_acceso' })
   declare fechaUltimoAcceso: DateTime | null
+
+  @belongsTo(() => CentroFormacion, { foreignKey: 'centroId' })
+  declare centro: BelongsTo<typeof CentroFormacion>
 
   @manyToMany(() => Rol, {
     pivotTable: 'usuario_rol',

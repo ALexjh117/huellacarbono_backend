@@ -1,3 +1,4 @@
+import { alcanceDe } from '#services/tenencia'
 import UsuarioService from '#services/usuario_service'
 import UserTransformer from '#transformers/user_transformer'
 import {
@@ -37,35 +38,46 @@ function listQuery(request: HttpContext['request']) {
 }
 
 export default class UsersController {
-  async options({ serialize }: HttpContext) {
-    return serialize({ roles: await new UsuarioService().options() })
+  async options({ auth, serialize }: HttpContext) {
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    return serialize({ roles: await new UsuarioService().options(alcance) })
   }
 
-  async index({ request, serialize }: HttpContext) {
+  async index({ auth, request, serialize }: HttpContext) {
     const query = await request.validateUsing(listQueryValidator, { data: listQuery(request) })
-    const users = await new UsuarioService().list({
-      page: query.page ?? 1,
-      perPage: query.perPage ?? 20,
-      includeInactive: query.includeInactive ?? false,
-    })
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    const users = await new UsuarioService().list(
+      {
+        page: query.page ?? 1,
+        perPage: query.perPage ?? 20,
+        includeInactive: query.includeInactive ?? false,
+      },
+      alcance
+    )
 
     return serialize(UserTransformer.paginate(users.all(), users.getMeta()))
   }
 
-  async show({ params, serialize }: HttpContext) {
-    const user = await new UsuarioService().show(resourceId(params.id))
+  async show({ auth, params, serialize }: HttpContext) {
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    const user = await new UsuarioService().show(resourceId(params.id), alcance)
     return serialize(UserTransformer.transform(user))
   }
 
-  async store({ request, serialize }: HttpContext) {
+  async store({ auth, request, serialize }: HttpContext) {
     const payload = await request.validateUsing(createUserValidator)
-    const user = await new UsuarioService().create({
-      nombres: payload.nombres,
-      apellidos: payload.apellidos,
-      email: payload.email,
-      password: payload.password,
-      roleIds: payload.roleIds,
-    })
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    const user = await new UsuarioService().create(
+      {
+        nombres: payload.nombres,
+        apellidos: payload.apellidos,
+        email: payload.email,
+        password: payload.password,
+        roleIds: payload.roleIds,
+        centroId: payload.centroId,
+      },
+      alcance
+    )
 
     return serialize(UserTransformer.transform(user))
   }
@@ -80,6 +92,7 @@ export default class UsersController {
       })
     }
 
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
     const user = await new UsuarioService().update(
       resourceId(params.id),
       {
@@ -88,16 +101,22 @@ export default class UsersController {
         email: payload.email,
         password: payload.password,
         active: payload.active,
+        centroId: payload.centroId,
       },
-      auth.getUserOrFail().id
+      alcance
     )
 
     return serialize(UserTransformer.transform(user))
   }
 
-  async syncRoles({ params, request, serialize }: HttpContext) {
+  async syncRoles({ auth, params, request, serialize }: HttpContext) {
     const payload = await request.validateUsing(syncRolesValidator)
-    const user = await new UsuarioService().syncRoles(resourceId(params.id), payload.roleIds)
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    const user = await new UsuarioService().syncRoles(
+      resourceId(params.id),
+      payload.roleIds,
+      alcance
+    )
     return serialize(UserTransformer.transform(user))
   }
 }

@@ -1,5 +1,8 @@
-import type UnidadMedida from '#models/unidad_medida'
+import UnidadMedida from '#models/unidad_medida'
 import DatoActividadCarbonoService from '#services/dato_actividad_carbono_service'
+import UnitConversionService, {
+  parametrosConversionDesde,
+} from '#services/emissions/unit_conversion_service'
 import { fechaTexto } from '#services/catalogo_reglas'
 import {
   fichaConCatalogo,
@@ -8,6 +11,7 @@ import {
 import DatoActividadCarbonoTransformer from '#transformers/dato_actividad_carbono_transformer'
 import {
   createDatoActividadCarbonoValidator,
+  equivalenciaUnidadValidator,
   listDatoActividadCarbonoValidator,
   opcionesDatoActividadCarbonoValidator,
   updateDatoActividadCarbonoValidator,
@@ -133,6 +137,32 @@ export default class DatosActividadCarbonoController {
       auth.getUserOrFail().id
     )
     return serialize(DatoActividadCarbonoTransformer.transform(dato))
+  }
+
+  async equivalencia({ request, serialize }: HttpContext) {
+    const payload = await request.validateUsing(equivalenciaUnidadValidator)
+    const [origen, destino] = await Promise.all([
+      UnidadMedida.find(payload.unidadOrigenId),
+      UnidadMedida.find(payload.unidadDestinoId),
+    ])
+    if (!origen?.estado || !destino?.estado) {
+      throw new Exception('La unidad de origen o destino no existe o está inactiva', {
+        status: 422,
+        code: 'E_VALIDATION',
+      })
+    }
+    const valor = await new UnitConversionService().convert(
+      payload.cantidad,
+      payload.unidadOrigenId,
+      payload.unidadDestinoId,
+      parametrosConversionDesde(payload)
+    )
+    return serialize({
+      cantidad: payload.cantidad,
+      valor,
+      unidadOrigen: { id: origen.id, simbolo: origen.simbolo },
+      unidadDestino: { id: destino.id, simbolo: destino.simbolo },
+    })
   }
 
   async store({ auth, request, serialize }: HttpContext) {

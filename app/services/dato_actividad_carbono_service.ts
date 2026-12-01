@@ -12,6 +12,10 @@ import { aFecha, exigirActivo, limpiar } from '#services/catalogo_reglas'
 import { rethrowDatabaseError } from '#services/database_error'
 import { normalizarMagnitud } from '#services/emissions/unit_conversion_service'
 import {
+  esFuenteAguaResidual,
+  exigirParametrosAguaResidual,
+} from '#services/emissions/aguas_residuales'
+import {
   exigirAccesoOrganizacion,
   obtenerOrganizacionesAutorizadas,
 } from '#services/access_control'
@@ -40,6 +44,10 @@ type CrearPayload = {
     unidadDensidadId?: number
     poderCalorifico?: string
     unidadPoderCalorificoId?: number
+    cargaOrganica?: 'DQO' | 'DBO'
+    concentracion?: string
+    b0?: string
+    mcf?: string
     opcionFactor?: string
     decisionFactor?: 'USAR_ULTIMO' | 'VALOR_PROPIO'
     factorReferenciaId?: number
@@ -374,6 +382,15 @@ export default class DatoActividadCarbonoService {
 
     const periodoId = payload.periodoId ?? dato.periodoId
     const periodo = await periodoAbierto(periodoId, usuarioId)
+    if (payload.estadoRegistro === 'RECHAZADO' && this.soloRechaza(payload)) {
+      dato.estadoRegistro = 'RECHAZADO'
+      try {
+        await dato.save()
+        return this.show(dato.id, usuarioId)
+      } catch (error) {
+        rethrowDatabaseError(error, 'No fue posible quitar el papel de carbono')
+      }
+    }
     const actividadId = payload.actividadId ?? dato.actividadId
     await actividadDeLaOrganizacion(actividadId, periodo.organizacionId)
 
@@ -439,6 +456,25 @@ export default class DatoActividadCarbonoService {
     } catch (error) {
       rethrowDatabaseError(error, 'No fue posible actualizar el papel de carbono')
     }
+  }
+
+  /** Quitar un registro no vuelve a revisar densidad ni unidad: el dato sale del cálculo. */
+  private soloRechaza(payload: ActualizarPayload) {
+    const campos: (keyof ActualizarPayload)[] = [
+      'actividadId',
+      'periodoId',
+      'fuenteEmisionId',
+      'alcanceId',
+      'actividadEmisionId',
+      'subcategoriaEmisionId',
+      'unidadId',
+      'cantidad',
+      'fechaDato',
+      'fuenteDato',
+      'observacion',
+      'parametrosCalculo',
+    ]
+    return campos.every((campo) => payload[campo] === undefined)
   }
 
   private parametrosGuardados(
@@ -593,6 +629,17 @@ export default class DatoActividadCarbonoService {
     }
 
     await validarParametrosConversion(parametrosCalculo)
+    if (parametrosCalculo?.densidad && normalizarMagnitud(unidadActividad.magnitud) !== 'volumen') {
+      throw new Exception(
+        `La cantidad está en ${unidadActividad.simbolo}. La densidad convierte litros, galones o m³ a kilogramos. Cambia la unidad del dato a una de volumen.`,
+        { status: 422, code: 'E_VALIDATION' }
+      )
+    }
+
+    const fuente = await FuenteEmision.find(fuenteId)
+    if (esFuenteAguaResidual(fuente?.codigo)) {
+      exigirParametrosAguaResidual(parametrosCalculo, unidadActividad.magnitud)
+    }
 
     const vinculo = await db
       .from('actividad_emision_fuente')

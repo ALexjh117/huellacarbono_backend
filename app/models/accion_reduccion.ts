@@ -25,6 +25,10 @@ export default class AccionReduccion extends BaseModel {
   @column()
   declare meta: string
 
+  /** Porcentaje que el analizador fija como meta. El sistema calcula los kg a partir de este número. */
+  @column({ columnName: 'meta_porcentaje' })
+  declare metaPorcentaje: string | null
+
   @column.dateTime({ columnName: 'fecha_creacion' })
   declare fechaCreacion: DateTime | null
 

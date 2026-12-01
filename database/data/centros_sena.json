@@ -1,0 +1,642 @@
+[
+  {
+    "codigo": "05",
+    "nombre": "Antioquia",
+    "centros": [
+      {
+        "codigo": "9101",
+        "nombre": "Centro de los Recursos Naturales Renovables - La Salada"
+      },
+      {
+        "codigo": "9127",
+        "nombre": "Centro de Formación Minero Ambiental"
+      },
+      {
+        "codigo": "9201",
+        "nombre": "Centro del Diseño y Manufactura del Cuero"
+      },
+      {
+        "codigo": "9202",
+        "nombre": "Centro de Formación en Diseño Confección y Moda"
+      },
+      {
+        "codigo": "9203",
+        "nombre": "Centro para el Desarrollo del Hábitat y la Construcción"
+      },
+      {
+        "codigo": "9204",
+        "nombre": "Centro de Tecnología de la Manufactura Avanzada"
+      },
+      {
+        "codigo": "9205",
+        "nombre": "Centro Tecnológico del Mobiliario"
+      },
+      {
+        "codigo": "9206",
+        "nombre": "Centro Textil y de Gestión Industrial"
+      },
+      {
+        "codigo": "9301",
+        "nombre": "Centro de Comercio"
+      },
+      {
+        "codigo": "9401",
+        "nombre": "Centro de Servicios de Salud"
+      },
+      {
+        "codigo": "9402",
+        "nombre": "Centro de Servicios y Gestión Empresarial"
+      },
+      {
+        "codigo": "9501",
+        "nombre": "Complejo Tecnológico para la Gestión Agroempresarial"
+      },
+      {
+        "codigo": "9502",
+        "nombre": "Complejo Tecnológico Minero Agroempresarial"
+      },
+      {
+        "codigo": "9503",
+        "nombre": "Centro de la Innovación la Agroindustria y la Aviación"
+      },
+      {
+        "codigo": "9549",
+        "nombre": "Complejo Tecnológico Turístico y Agroindustrial del Occidente Antioqueño"
+      }
+    ]
+  },
+  {
+    "codigo": "08",
+    "nombre": "Atlántico",
+    "centros": [
+      {
+        "codigo": "9103",
+        "nombre": "Centro para el Desarrollo Agroecológico y Agroindustrial"
+      },
+      {
+        "codigo": "9207",
+        "nombre": "Centro Nacional Colombo Alemán"
+      },
+      {
+        "codigo": "9208",
+        "nombre": "Centro Industrial y de Aviación"
+      },
+      {
+        "codigo": "9302",
+        "nombre": "Centro de Comercio y Servicios"
+      }
+    ]
+  },
+  {
+    "codigo": "11",
+    "nombre": "Distrito Capital",
+    "centros": [
+      {
+        "codigo": "9209",
+        "nombre": "Centro de Tecnologías para la Construcción y la Madera"
+      },
+      {
+        "codigo": "9210",
+        "nombre": "Centro de Electricidad Electrónica y Telecomunicaciones"
+      },
+      {
+        "codigo": "9211",
+        "nombre": "Centro de Gestión Industrial"
+      },
+      {
+        "codigo": "9212",
+        "nombre": "Centro de Manufactura en Textiles y Cuero"
+      },
+      {
+        "codigo": "9213",
+        "nombre": "Centro de Tecnologías del Transporte"
+      },
+      {
+        "codigo": "9214",
+        "nombre": "Centro Metalmecánico"
+      },
+      {
+        "codigo": "9215",
+        "nombre": "Centro de Materiales y Ensayos"
+      },
+      {
+        "codigo": "9216",
+        "nombre": "Centro de Diseño y Metrologia"
+      },
+      {
+        "codigo": "9217",
+        "nombre": "Centro para la Industria de la Comunicación Gráfica"
+      },
+      {
+        "codigo": "9303",
+        "nombre": "Centro de Gestión de Mercados Logística y Tecnologías de la Información"
+      },
+      {
+        "codigo": "9403",
+        "nombre": "Centro de Formación de Talento Humano en Salud"
+      },
+      {
+        "codigo": "9404",
+        "nombre": "Centro de Gestión Administrativa"
+      },
+      {
+        "codigo": "9405",
+        "nombre": "Centro de Servicios Financieros"
+      },
+      {
+        "codigo": "9508",
+        "nombre": "Centro de Formación en Actividad Fisica y Cultura"
+      }
+    ]
+  },
+  {
+    "codigo": "13",
+    "nombre": "Bolívar",
+    "centros": [
+      {
+        "codigo": "9104",
+        "nombre": "Centro Agroempresarial y Minero"
+      },
+      {
+        "codigo": "9218",
+        "nombre": "Centro para la Industria Petroquímica"
+      },
+      {
+        "codigo": "9304",
+        "nombre": "Centro de Comercio y Servicios"
+      }
+    ]
+  },
+  {
+    "codigo": "15",
+    "nombre": "Boyacá",
+    "centros": [
+      {
+        "codigo": "9110",
+        "nombre": "Centro de Desarrollo Agropecuario y Agroindustrial"
+      },
+      {
+        "codigo": "9111",
+        "nombre": "Centro Minero"
+      },
+      {
+        "codigo": "9305",
+        "nombre": "Centro de Gestión Administrativa y Fortalecimiento Empresarial"
+      },
+      {
+        "codigo": "9514",
+        "nombre": "Centro Industrial de Mantenimiento y Manufactura"
+      }
+    ]
+  },
+  {
+    "codigo": "17",
+    "nombre": "Caldas",
+    "centros": [
+      {
+        "codigo": "9112",
+        "nombre": "Centro para la Formación Cafetera"
+      },
+      {
+        "codigo": "9219",
+        "nombre": "Centro de Automatización Industrial"
+      },
+      {
+        "codigo": "9220",
+        "nombre": "Centro de Procesos Industriales y Construcción"
+      },
+      {
+        "codigo": "9306",
+        "nombre": "Centro de Comercio y Servicios"
+      },
+      {
+        "codigo": "9515",
+        "nombre": "Centro Pecuario y Agroempresarial"
+      }
+    ]
+  },
+  {
+    "codigo": "18",
+    "nombre": "Caquetá",
+    "centros": [
+      {
+        "codigo": "9516",
+        "nombre": "Centro Tecnológico de la Amazonía"
+      }
+    ]
+  },
+  {
+    "codigo": "19",
+    "nombre": "Cauca",
+    "centros": [
+      {
+        "codigo": "9113",
+        "nombre": "Centro Agropecuario"
+      },
+      {
+        "codigo": "9221",
+        "nombre": "Centro de Teleinformática y Producción Industrial"
+      },
+      {
+        "codigo": "9307",
+        "nombre": "Centro de Comercio y Servicios"
+      }
+    ]
+  },
+  {
+    "codigo": "20",
+    "nombre": "Cesar",
+    "centros": [
+      {
+        "codigo": "9114",
+        "nombre": "Centro Biotecnológico del Caribe"
+      },
+      {
+        "codigo": "9520",
+        "nombre": "Centro Agroempresarial"
+      },
+      {
+        "codigo": "9521",
+        "nombre": "Centro de Operación y Mantenimiento Minero"
+      }
+    ]
+  },
+  {
+    "codigo": "23",
+    "nombre": "Córdoba",
+    "centros": [
+      {
+        "codigo": "9115",
+        "nombre": "Centro Agropecuario y de Biotecnologia el Porvenir"
+      },
+      {
+        "codigo": "9523",
+        "nombre": "Centro de Comercio Industria y Turismo de Córdoba"
+      }
+    ]
+  },
+  {
+    "codigo": "25",
+    "nombre": "Cundinamarca",
+    "centros": [
+      {
+        "codigo": "9232",
+        "nombre": "Centro Industrial y de Desarrollo Empresarial de Soacha"
+      },
+      {
+        "codigo": "9509",
+        "nombre": "Centro de Desarrollo Agroindustrial y Empresarial"
+      },
+      {
+        "codigo": "9510",
+        "nombre": "Centro Agroecológico y Empresarial"
+      },
+      {
+        "codigo": "9511",
+        "nombre": "Centro de la Tecnología del Diseño y la Productividad Empresarial"
+      },
+      {
+        "codigo": "9512",
+        "nombre": "Centro de Biotecnologia Agropecuaria"
+      },
+      {
+        "codigo": "9513",
+        "nombre": "Centro de Desarrollo Agroempresarial"
+      }
+    ]
+  },
+  {
+    "codigo": "41",
+    "nombre": "Huila",
+    "centros": [
+      {
+        "codigo": "9116",
+        "nombre": "Centro de Formación Agroindustrial"
+      },
+      {
+        "codigo": "9525",
+        "nombre": "Centro Agroempresarial y Desarrollo Pecuario del Huila"
+      },
+      {
+        "codigo": "9526",
+        "nombre": "Centro de Desarrollo Agroempresarial y Turístico del Huila"
+      },
+      {
+        "codigo": "9528",
+        "nombre": "Centro de Gestión y Desarrollo Sostenible Surcolombiano"
+      }
+    ]
+  },
+  {
+    "codigo": "44",
+    "nombre": "La Guajira",
+    "centros": [
+      {
+        "codigo": "9222",
+        "nombre": "Centro Industrial y de Energías Alternativas"
+      },
+      {
+        "codigo": "9524",
+        "nombre": "Centro Agroempresarial y Acuícola"
+      }
+    ]
+  },
+  {
+    "codigo": "47",
+    "nombre": "Magdalena",
+    "centros": [
+      {
+        "codigo": "9118",
+        "nombre": "Centro Acuícola y Agroindustrial de Gaira"
+      },
+      {
+        "codigo": "9529",
+        "nombre": "Centro de Logística y Promocion Ecoturistica del Magdalena"
+      }
+    ]
+  },
+  {
+    "codigo": "50",
+    "nombre": "Meta",
+    "centros": [
+      {
+        "codigo": "9117",
+        "nombre": "Centro Agroindustrial del Meta"
+      },
+      {
+        "codigo": "9532",
+        "nombre": "Centro de Industria y Servicios del Meta"
+      }
+    ]
+  },
+  {
+    "codigo": "52",
+    "nombre": "Nariño",
+    "centros": [
+      {
+        "codigo": "9534",
+        "nombre": "Centro Sur Colombiano de Logística Internacional"
+      },
+      {
+        "codigo": "9535",
+        "nombre": "Centro Agroindustrial y Pesquero de la Costa Pacifica"
+      },
+      {
+        "codigo": "9536",
+        "nombre": "Centro Internacional de Producción Limpia - Lope"
+      }
+    ]
+  },
+  {
+    "codigo": "54",
+    "nombre": "Norte de Santander",
+    "centros": [
+      {
+        "codigo": "9119",
+        "nombre": "Centro de Formación para el Desarrollo Rural y Minero"
+      },
+      {
+        "codigo": "9537",
+        "nombre": "Centro de la Industria la Empresa y los Servicios"
+      }
+    ]
+  },
+  {
+    "codigo": "63",
+    "nombre": "Quindío",
+    "centros": [
+      {
+        "codigo": "9120",
+        "nombre": "Centro Agroindustrial"
+      },
+      {
+        "codigo": "9231",
+        "nombre": "Centro para el Desarrollo Tecnológico de la Construcción y la Industria"
+      },
+      {
+        "codigo": "9538",
+        "nombre": "Centro de Comercio y Turismo"
+      }
+    ]
+  },
+  {
+    "codigo": "66",
+    "nombre": "Risaralda",
+    "centros": [
+      {
+        "codigo": "9121",
+        "nombre": "Centro Atencion Sector Agropecuario"
+      },
+      {
+        "codigo": "9223",
+        "nombre": "Centro de Diseño e Innovación Tecnológica Industrial"
+      },
+      {
+        "codigo": "9308",
+        "nombre": "Centro de Comercio y Servicios"
+      }
+    ]
+  },
+  {
+    "codigo": "68",
+    "nombre": "Santander",
+    "centros": [
+      {
+        "codigo": "9122",
+        "nombre": "Centro Atencion Sector Agropecuario"
+      },
+      {
+        "codigo": "9224",
+        "nombre": "Centro Industrial de Mantenimiento Integral"
+      },
+      {
+        "codigo": "9225",
+        "nombre": "Centro Industrial del Diseño y la Manufactura"
+      },
+      {
+        "codigo": "9309",
+        "nombre": "Centro de Servicios Empresariales y Turisticos"
+      },
+      {
+        "codigo": "9540",
+        "nombre": "Centro Industrial y del Desarrollo Tecnológico"
+      },
+      {
+        "codigo": "9541",
+        "nombre": "Centro Agroturistico"
+      },
+      {
+        "codigo": "9545",
+        "nombre": "Centro Agroempresarial y Turístico de los Andes"
+      },
+      {
+        "codigo": "9546",
+        "nombre": "Centro de Gestión Agroempresarial del Oriente"
+      }
+    ]
+  },
+  {
+    "codigo": "70",
+    "nombre": "Sucre",
+    "centros": [
+      {
+        "codigo": "9542",
+        "nombre": "Centro de la Innovación la Tecnología y los Servicios"
+      }
+    ]
+  },
+  {
+    "codigo": "73",
+    "nombre": "Tolima",
+    "centros": [
+      {
+        "codigo": "9123",
+        "nombre": "Centro Agropecuario la Granja"
+      },
+      {
+        "codigo": "9226",
+        "nombre": "Centro de Industria y Construcción"
+      },
+      {
+        "codigo": "9310",
+        "nombre": "Centro de Comercio y Servicios"
+      }
+    ]
+  },
+  {
+    "codigo": "76",
+    "nombre": "Valle del Cauca",
+    "centros": [
+      {
+        "codigo": "9124",
+        "nombre": "Centro Agropecuario de Buga"
+      },
+      {
+        "codigo": "9125",
+        "nombre": "Centro Latinoamericano de Especies Menores"
+      },
+      {
+        "codigo": "9126",
+        "nombre": "Centro Náutico Pesquero de Buenaventura"
+      },
+      {
+        "codigo": "9227",
+        "nombre": "Centro de Electricidad y Automatización Industrial - CEAI"
+      },
+      {
+        "codigo": "9228",
+        "nombre": "Centro de la Construcción"
+      },
+      {
+        "codigo": "9229",
+        "nombre": "Centro de Diseño Tecnológico Industrial"
+      },
+      {
+        "codigo": "9230",
+        "nombre": "Centro Nacional de Asistencia Tecnica A la Industria - Astin"
+      },
+      {
+        "codigo": "9311",
+        "nombre": "Centro de Gestión Tecnológica de Servicios"
+      },
+      {
+        "codigo": "9543",
+        "nombre": "Centro de Tecnologías Agroindustriales"
+      },
+      {
+        "codigo": "9544",
+        "nombre": "Centro de Biotecnologia Industrial"
+      }
+    ]
+  },
+  {
+    "codigo": "81",
+    "nombre": "Arauca",
+    "centros": [
+      {
+        "codigo": "9530",
+        "nombre": "Centro de Gestión y Desarrollo Agroindustrial de Arauca"
+      }
+    ]
+  },
+  {
+    "codigo": "85",
+    "nombre": "Casanare",
+    "centros": [
+      {
+        "codigo": "9519",
+        "nombre": "Centro Agroindustrial y Fortalecimiento Empresarial de Casanare"
+      }
+    ]
+  },
+  {
+    "codigo": "86",
+    "nombre": "Putumayo",
+    "centros": [
+      {
+        "codigo": "9518",
+        "nombre": "Centro Agroforestal y Acuícola Arapaima"
+      }
+    ]
+  },
+  {
+    "codigo": "88",
+    "nombre": "San Andrés",
+    "centros": [
+      {
+        "codigo": "9539",
+        "nombre": "Centro de Formación Turística Gente de Mar y de Servicios"
+      }
+    ]
+  },
+  {
+    "codigo": "91",
+    "nombre": "Amazonas",
+    "centros": [
+      {
+        "codigo": "9517",
+        "nombre": "Centro para la Biodiversidad y el Turismo del Amazonas"
+      }
+    ]
+  },
+  {
+    "codigo": "94",
+    "nombre": "Guainía",
+    "centros": [
+      {
+        "codigo": "9547",
+        "nombre": "Centro Ambiental y Ecoturístico del Nororiente Amazónico"
+      }
+    ]
+  },
+  {
+    "codigo": "95",
+    "nombre": "Guaviare",
+    "centros": [
+      {
+        "codigo": "9533",
+        "nombre": "Centro de Desarrollo Agroindustrial, Turístico y Tecnológico del Guaviare"
+      }
+    ]
+  },
+  {
+    "codigo": "97",
+    "nombre": "Vaupés",
+    "centros": [
+      {
+        "codigo": "9548",
+        "nombre": "Centro Agropecuario y de Servicios Ambientales Jiri - Jirimo"
+      }
+    ]
+  },
+  {
+    "codigo": "99",
+    "nombre": "Vichada",
+    "centros": [
+      {
+        "codigo": "9531",
+        "nombre": "Centro de Producción y Transformación Agroindustrial de la Orinoquía"
+      }
+    ]
+  }
+]

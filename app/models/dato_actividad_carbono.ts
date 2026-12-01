@@ -8,6 +8,7 @@ import SubcategoriaEmision from '#models/subcategoria_emision'
 import FuenteEmision from '#models/fuente_emision'
 import PeriodoMedicion from '#models/periodo_medicion'
 import UnidadMedida from '#models/unidad_medida'
+import Usuario from '#models/usuario'
 
 export default class DatoActividadCarbono extends BaseModel {
   static table = 'dato_actividad_carbono'
@@ -51,6 +52,10 @@ export default class DatoActividadCarbono extends BaseModel {
   @column({ columnName: 'fuente_dato' })
   declare fuenteDato: string | null
 
+  /** Qué se copió del documento (factura, bitácora, registro). */
+  @column({ columnName: 'que_se_copia' })
+  declare queSeCopia: string | null
+
   @column()
   declare observacion: string | null
 
@@ -83,4 +88,7 @@ export default class DatoActividadCarbono extends BaseModel {
 
   @belongsTo(() => UnidadMedida, { foreignKey: 'unidadId' })
   declare unidad: BelongsTo<typeof UnidadMedida>
+
+  @belongsTo(() => Usuario, { foreignKey: 'usuarioRegistroId' })
+  declare usuarioRegistro: BelongsTo<typeof Usuario>
 }

@@ -144,7 +144,51 @@ test.group('Centros, propiedad y periodos', (group) => {
     adminCentro.assertStatus(200)
     assert.equal(datos<{ centro: { id: number } }>(adminCentro).centro.id, centroId)
 
+    const opcionesGeneral = await client.get('/api/v1/users/options').bearerToken(general)
+    opcionesGeneral.assertStatus(200)
+    assert.deepEqual(
+      datos<{ roles: { name: string }[] }>(opcionesGeneral).roles.map((rol) => rol.name).sort(),
+      ['ADMINISTRADOR', 'ADMIN_CENTRO']
+    )
+
     const tokenCentro = await login(client, `ana.centro.${marca}@huellacarbono.test`)
+    const nombrePerfil = `Analista ${marca}`.slice(0, 50)
+
+    const listadoRoles = await client.get('/api/v1/roles').bearerToken(tokenCentro)
+    listadoRoles.assertStatus(200)
+    const nombresRol = datos<{ name: string }[]>(listadoRoles).map((rol) => rol.name)
+    assert.notInclude(nombresRol, 'ADMINISTRADOR')
+    assert.notInclude(nombresRol, 'ANALISTA_AMBIENTAL')
+
+    const perfil = await client.post('/api/v1/roles').bearerToken(tokenCentro).json({
+      name: nombrePerfil,
+      description: 'Registra organizaciones y calcula la huella del centro',
+    })
+    perfil.assertStatus(200)
+    const perfilId = datos<{ id: number; system: boolean }>(perfil).id
+    assert.isFalse(datos<{ system: boolean }>(perfil).system)
+
+    const noAdministra = await client
+      .put(`/api/v1/roles/${perfilId}/permissions`)
+      .bearerToken(tokenCentro)
+      .json({ codes: ['usuario.crear'] })
+    noAdministra.assertStatus(422)
+
+    const permisos = await client
+      .put(`/api/v1/roles/${perfilId}/permissions`)
+      .bearerToken(tokenCentro)
+      .json({
+        codes: ['organizacion.ver', 'organizacion.crear', 'organizacion.editar'],
+      })
+    permisos.assertStatus(200)
+
+    const ajenos = await client.get('/api/v1/roles').bearerToken(general)
+    ajenos.assertStatus(200)
+    assert.notInclude(
+      datos<{ name: string }[]>(ajenos).map((rol) => rol.name),
+      nombrePerfil
+    )
+
     const analista = await client
       .post('/api/v1/users')
       .bearerToken(tokenCentro)
@@ -154,7 +198,7 @@ test.group('Centros, propiedad y periodos', (group) => {
         email: `juan.${marca}@huellacarbono.test`,
         password: PASSWORD,
         passwordConfirmation: PASSWORD,
-        roleIds: [roles.get('ANALISTA_AMBIENTAL')!.id],
+        roleIds: [perfilId],
       })
     analista.assertStatus(200)
     assert.equal(datos<{ centro: { id: number } }>(analista).centro.id, centroId)
@@ -168,7 +212,7 @@ test.group('Centros, propiedad y periodos', (group) => {
         email: `pedro.${marca}@huellacarbono.test`,
         password: PASSWORD,
         passwordConfirmation: PASSWORD,
-        roleIds: [roles.get('ANALISTA_AMBIENTAL')!.id],
+        roleIds: [perfilId],
       })
     otro.assertStatus(200)
 
@@ -187,6 +231,24 @@ test.group('Centros, propiedad y periodos', (group) => {
 
     const municipio = await municipioLibre()
     const tokenJuan = await login(client, `juan.${marca}@huellacarbono.test`)
+    const sinCalculo = await client.get('/api/v1/calculos-carbono').bearerToken(tokenJuan)
+    sinCalculo.assertStatus(403)
+
+    const conCalculo = await client
+      .put(`/api/v1/roles/${perfilId}/permissions`)
+      .bearerToken(tokenCentro)
+      .json({
+        codes: [
+          'organizacion.ver',
+          'organizacion.crear',
+          'organizacion.editar',
+          'calculo_carbono.ver',
+        ],
+      })
+    conCalculo.assertStatus(200)
+    const yaVeCalculo = await client.get('/api/v1/calculos-carbono').bearerToken(tokenJuan)
+    yaVeCalculo.assertStatus(200)
+
     const creada = await client
       .post('/api/v1/organizaciones')
       .bearerToken(tokenJuan)

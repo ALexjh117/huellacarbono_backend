@@ -8,7 +8,7 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class AccionReduccionSchema extends BaseModel {
-  static $columns = ['estrategia', 'fechaCreacion', 'idAccionReduccion', 'idCalculoCarbono', 'idFuenteEmision', 'indicador', 'meta'] as const
+  static $columns = ['estrategia', 'fechaCreacion', 'idAccionReduccion', 'idCalculoCarbono', 'idFuenteEmision', 'indicador', 'meta', 'metaPorcentaje'] as const
   $columns = AccionReduccionSchema.$columns
   @column()
   declare estrategia: string
@@ -24,6 +24,8 @@ export class AccionReduccionSchema extends BaseModel {
   declare indicador: string
   @column()
   declare meta: string
+  @column()
+  declare metaPorcentaje: string | null
 }
 
 export class ActividadSchema extends BaseModel {
@@ -967,7 +969,7 @@ export class ResultadoHidricoSchema extends BaseModel {
 }
 
 export class RolSchema extends BaseModel {
-  static $columns = ['descripcion', 'estado', 'fechaCreacion', 'idRol', 'nombre'] as const
+  static $columns = ['descripcion', 'estado', 'fechaCreacion', 'idCentro', 'idRol', 'nombre'] as const
   $columns = RolSchema.$columns
   @column()
   declare descripcion: string | null
@@ -975,6 +977,8 @@ export class RolSchema extends BaseModel {
   declare estado: boolean
   @column.dateTime()
   declare fechaCreacion: DateTime
+  @column()
+  declare idCentro: bigint | number | null
   @column({ isPrimary: true })
   declare idRol: number
   @column()

@@ -1,11 +1,16 @@
 /**
  * Catálogo de códigos que la API sabe autorizar. La asignación vive en
- * rol_permiso. Estos roles iniciales solo sirven para sembrar ADMINISTRADOR.
+ * rol_permiso. El administrador general crea al administrador de cada centro;
+ * ese administrador crea los perfiles de su centro.
  */
 export const SYSTEM_ROLE_SEEDS = [
   {
     nombre: 'ADMINISTRADOR',
     descripcion: 'Administracion general de usuarios, configuracion y seguridad',
+  },
+  {
+    nombre: 'ADMIN_CENTRO',
+    descripcion: 'Administra los usuarios y perfiles de un centro de formación',
   },
   {
     nombre: 'RESPONSABLE_AMBIENTAL',
@@ -24,14 +29,15 @@ export const SYSTEM_ROLE_SEEDS = [
 export type SystemRoleName = (typeof SYSTEM_ROLE_SEEDS)[number]['nombre']
 
 const ADMIN: SystemRoleName = 'ADMINISTRADOR'
+const CENTRO: SystemRoleName = 'ADMIN_CENTRO'
 
 export const PERMISSIONS = [
-  { code: 'usuario.ver', name: 'Ver usuarios', roles: [ADMIN] },
-  { code: 'usuario.crear', name: 'Crear usuarios', roles: [ADMIN] },
-  { code: 'usuario.editar', name: 'Actualizar usuarios', roles: [ADMIN] },
-  { code: 'rol.ver', name: 'Ver roles', roles: [ADMIN] },
-  { code: 'rol.crear', name: 'Crear roles', roles: [ADMIN] },
-  { code: 'rol.editar', name: 'Actualizar roles', roles: [ADMIN] },
+  { code: 'usuario.ver', name: 'Ver usuarios', roles: [ADMIN, CENTRO] },
+  { code: 'usuario.crear', name: 'Crear usuarios', roles: [ADMIN, CENTRO] },
+  { code: 'usuario.editar', name: 'Actualizar usuarios', roles: [ADMIN, CENTRO] },
+  { code: 'rol.ver', name: 'Ver roles', roles: [ADMIN, CENTRO] },
+  { code: 'rol.crear', name: 'Crear roles', roles: [ADMIN, CENTRO] },
+  { code: 'rol.editar', name: 'Actualizar roles', roles: [ADMIN, CENTRO] },
   { code: 'unidad_medida.ver', name: 'Ver unidades de medida', roles: [ADMIN] },
   { code: 'unidad_medida.crear', name: 'Crear unidades de medida', roles: [ADMIN] },
   { code: 'unidad_medida.editar', name: 'Actualizar unidades de medida', roles: [ADMIN] },
@@ -71,6 +77,19 @@ export const PERMISSIONS = [
   { code: 'dato_actividad_carbono.ver', name: 'Ver papeles de carbono', roles: [ADMIN] },
   { code: 'dato_actividad_carbono.crear', name: 'Registrar papeles de carbono', roles: [ADMIN] },
   { code: 'dato_actividad_carbono.editar', name: 'Actualizar papeles de carbono', roles: [ADMIN] },
+  { code: 'dato_actividad.ver', name: 'Ver datos de actividad', roles: [ADMIN] },
+  { code: 'dato_actividad.crear', name: 'Crear datos de actividad', roles: [ADMIN] },
+  { code: 'dato_actividad.editar', name: 'Actualizar datos de actividad', roles: [ADMIN] },
+  { code: 'dato_actividad.eliminar', name: 'Eliminar datos de actividad', roles: [ADMIN] },
+  { code: 'regional.ver', name: 'Ver regionales', roles: [ADMIN] },
+  { code: 'regional.crear', name: 'Crear regionales', roles: [ADMIN] },
+  { code: 'regional.editar', name: 'Actualizar regionales', roles: [ADMIN] },
+  { code: 'centro.ver', name: 'Ver centros de formación', roles: [ADMIN] },
+  { code: 'centro.crear', name: 'Crear centros de formación', roles: [ADMIN] },
+  { code: 'centro.editar', name: 'Actualizar centros de formación', roles: [ADMIN] },
+  { code: 'periodo.ver', name: 'Ver periodos de medición', roles: [ADMIN] },
+  { code: 'periodo.crear', name: 'Crear periodos de medición', roles: [ADMIN] },
+  { code: 'periodo.editar', name: 'Actualizar periodos de medición', roles: [ADMIN] },
 ] as const
 
 export type PermissionCode = (typeof PERMISSIONS)[number]['code']
@@ -82,6 +101,26 @@ export function isSystemRole(nombre: string) {
 }
 
 const KNOWN_CODES = new Set<string>(PERMISSIONS.map((permission) => permission.code))
+
+/** El administrador del centro no reparte la administración de la plataforma. */
+const NO_DELEGABLES = new Set<string>([
+  'usuario.ver',
+  'usuario.crear',
+  'usuario.editar',
+  'rol.ver',
+  'rol.crear',
+  'rol.editar',
+  'regional.ver',
+  'regional.crear',
+  'regional.editar',
+  'centro.ver',
+  'centro.crear',
+  'centro.editar',
+])
+
+export function esPermisoDelegable(codigo: string) {
+  return KNOWN_CODES.has(codigo) && !NO_DELEGABLES.has(codigo)
+}
 
 /** Códigos conocidos que ya vienen cargados en los permisos del rol. */
 export function codigosDelRol(permisos: { codigo: string }[] | undefined): PermissionCode[] {

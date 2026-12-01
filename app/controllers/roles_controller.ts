@@ -1,4 +1,5 @@
 import RolService from '#services/rol_service'
+import { alcanceDe } from '#services/tenencia'
 import RolTransformer from '#transformers/rol_transformer'
 import { listQueryValidator } from '#validators/usuario'
 import {
@@ -32,34 +33,43 @@ function includeInactive(request: HttpContext['request']) {
 }
 
 export default class RolesController {
-  async index({ request, serialize }: HttpContext) {
+  async index({ auth, request, serialize }: HttpContext) {
     const query = await request.validateUsing(listQueryValidator, {
       data: includeInactive(request),
     })
-    const roles = await new RolService().list(query.includeInactive ?? false)
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    const roles = await new RolService().list(query.includeInactive ?? false, alcance)
     return serialize(RolTransformer.transform(roles))
   }
 
-  async show({ params, serialize }: HttpContext) {
-    const role = await new RolService().show(resourceId(params.id))
+  async show({ auth, params, serialize }: HttpContext) {
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    const role = await new RolService().show(resourceId(params.id), alcance)
     return serialize(RolTransformer.transform(role))
   }
 
-  async store({ request, serialize }: HttpContext) {
+  async store({ auth, request, serialize }: HttpContext) {
     const payload = await request.validateUsing(createRoleValidator)
-    const role = await new RolService().create(payload)
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    const role = await new RolService().create(payload, alcance)
     return serialize(RolTransformer.transform(role))
   }
 
-  async update({ params, request, serialize }: HttpContext) {
+  async update({ auth, params, request, serialize }: HttpContext) {
     const payload = await request.validateUsing(updateRoleValidator)
-    const role = await new RolService().update(resourceId(params.id), payload)
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    const role = await new RolService().update(resourceId(params.id), payload, alcance)
     return serialize(RolTransformer.transform(role))
   }
 
-  async syncPermissions({ params, request, serialize }: HttpContext) {
+  async syncPermissions({ auth, params, request, serialize }: HttpContext) {
     const payload = await request.validateUsing(syncRolePermissionsValidator)
-    const role = await new RolService().syncPermissions(resourceId(params.id), payload.codes)
+    const alcance = await alcanceDe(auth.getUserOrFail().id)
+    const role = await new RolService().syncPermissions(
+      resourceId(params.id),
+      payload.codes,
+      alcance
+    )
     return serialize(RolTransformer.transform(role))
   }
 }

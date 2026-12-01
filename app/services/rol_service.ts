@@ -1,7 +1,8 @@
-import { PERMISSIONS, isSystemRole } from '#data/permission_catalog'
+import { esPermisoDelegable, isSystemRole, PERMISSIONS } from '#data/permission_catalog'
 import Permiso from '#models/permiso'
 import Rol from '#models/rol'
 import { rethrowDatabaseError } from '#services/database_error'
+import { esAdministradorGeneral, type Alcance } from '#services/tenencia'
 import { Exception } from '@adonisjs/core/exceptions'
 import db from '@adonisjs/lucid/services/db'
 import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
@@ -18,38 +19,48 @@ type UpdateRolePayload = {
 }
 
 export default class RolService {
-  async list(includeInactive: boolean) {
+  async list(includeInactive: boolean, alcance: Alcance) {
     const query = Rol.query().preload('permisos').orderBy('nombre', 'asc')
-    if (!includeInactive) {
-      query.where('estado', true)
-    }
+    this.limitar(query, alcance)
+    if (!includeInactive) query.where('estado', true)
     return query
   }
 
-  async show(id: number) {
+  async show(id: number, alcance: Alcance) {
     const role = await Rol.query().where('id', id).preload('permisos').first()
-    if (!role) {
+    if (!role || !this.enAlcance(alcance, role)) {
       throw new Exception('El rol no existe', { status: 404, code: 'E_NOT_FOUND' })
     }
     return role
   }
 
-  async catalog() {
+  async catalog(alcance: Alcance) {
     const permisos = await Permiso.query().orderBy('codigo', 'asc').preload('roles')
-    return permisos.map((permiso) => ({
+    const visibles = esAdministradorGeneral(alcance)
+      ? permisos
+      : permisos.filter((permiso) => esPermisoDelegable(permiso.codigo))
+
+    return visibles.map((permiso) => ({
       code: permiso.codigo,
       name: permiso.nombre,
       roles: permiso.roles
-        .filter((rol) => rol.estado)
+        .filter((rol) => rol.estado && this.enAlcance(alcance, rol))
         .map((rol) => rol.nombre)
         .sort(),
     }))
   }
 
-  async create(payload: CreateRolePayload) {
+  async create(payload: CreateRolePayload, alcance: Alcance) {
     const nombre = payload.name.trim()
-    const existing = await Rol.query().where('nombre', nombre).first()
-    if (existing) {
+    if (isSystemRole(nombre)) {
+      throw new Exception('Ese nombre está reservado para un perfil del sistema', {
+        status: 422,
+        code: 'E_VALIDATION_ERROR',
+      })
+    }
+
+    const centroId = this.centroDelActor(alcance)
+    if (await this.nombreOcupado(nombre, centroId)) {
       throw new Exception('Ya existe un rol con ese nombre', {
         status: 409,
         code: 'E_DUPLICATE',
@@ -61,21 +72,22 @@ export default class RolService {
         nombre,
         descripcion: this.description(payload.description),
         estado: true,
+        centroId,
       })
-      return await this.show(role.id)
+      return await this.show(role.id, alcance)
     } catch (error) {
       rethrowDatabaseError(error, 'No se pudo crear el rol')
     }
   }
 
-  async update(id: number, payload: UpdateRolePayload) {
-    const role = await this.show(id)
+  async update(id: number, payload: UpdateRolePayload, alcance: Alcance) {
+    const role = await this.show(id, alcance)
 
     if (payload.active === false && !role.estado) {
       throw new Exception('El rol ya está inactivo', { status: 409, code: 'E_CONFLICT' })
     }
 
-    if (isSystemRole(role.nombre)) {
+    if (this.esDeSistema(role)) {
       if (payload.name !== undefined && payload.name.trim() !== role.nombre) {
         throw new Exception('No se puede renombrar un rol del sistema', {
           status: 422,
@@ -92,8 +104,13 @@ export default class RolService {
 
     if (payload.name !== undefined && payload.name.trim() !== role.nombre) {
       const nombre = payload.name.trim()
-      const existing = await Rol.query().where('nombre', nombre).whereNot('id', id).first()
-      if (existing) {
+      if (isSystemRole(nombre)) {
+        throw new Exception('Ese nombre está reservado para un perfil del sistema', {
+          status: 422,
+          code: 'E_VALIDATION_ERROR',
+        })
+      }
+      if (await this.nombreOcupado(nombre, role.centroId, id)) {
         throw new Exception('Ya existe un rol con ese nombre', {
           status: 409,
           code: 'E_DUPLICATE',
@@ -116,12 +133,19 @@ export default class RolService {
       rethrowDatabaseError(error, 'No se pudo actualizar el rol')
     }
 
-    return this.show(role.id)
+    return this.show(role.id, alcance)
   }
 
-  async syncPermissions(id: number, codes: string[]) {
-    const role = await this.show(id)
+  async syncPermissions(id: number, codes: string[], alcance: Alcance) {
+    const role = await this.show(id, alcance)
     const unique = [...new Set(codes)]
+
+    if (!esAdministradorGeneral(alcance) && unique.some((codigo) => !esPermisoDelegable(codigo))) {
+      throw new Exception('Hay un permiso que el administrador del centro no puede asignar', {
+        status: 422,
+        code: 'E_VALIDATION_ERROR',
+      })
+    }
 
     try {
       await db.transaction(async (trx) => {
@@ -150,7 +174,47 @@ export default class RolService {
       rethrowDatabaseError(error, 'No se pudieron guardar los permisos')
     }
 
-    return this.show(id)
+    return this.show(id, alcance)
+  }
+
+  private limitar(query: ReturnType<typeof Rol.query>, alcance: Alcance) {
+    if (esAdministradorGeneral(alcance)) {
+      query.whereNull('centroId')
+      return
+    }
+    if (!alcance.centroId) {
+      query.whereRaw('1 = 0')
+      return
+    }
+    query.where('centroId', alcance.centroId)
+  }
+
+  private enAlcance(alcance: Alcance, role: { centroId: number | null }) {
+    if (esAdministradorGeneral(alcance)) return role.centroId === null
+    return alcance.centroId !== null && role.centroId === alcance.centroId
+  }
+
+  private centroDelActor(alcance: Alcance) {
+    if (esAdministradorGeneral(alcance)) return null
+    if (!alcance.centroId) {
+      throw new Exception('Tu usuario no tiene un centro de formación asignado', {
+        status: 403,
+        code: 'E_FORBIDDEN',
+      })
+    }
+    return alcance.centroId
+  }
+
+  private esDeSistema(role: Rol) {
+    return role.centroId === null && isSystemRole(role.nombre)
+  }
+
+  private async nombreOcupado(nombre: string, centroId: number | null, exceptoId?: number) {
+    const query = Rol.query().where('nombre', nombre)
+    if (centroId === null) query.whereNull('centroId')
+    else query.where('centroId', centroId)
+    if (exceptoId) query.whereNot('id', exceptoId)
+    return query.first()
   }
 
   private async quedaUnAdministrador(trx: TransactionClientContract) {

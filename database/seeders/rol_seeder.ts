@@ -42,19 +42,23 @@ export default class RolSeeder extends BaseSeeder {
       await Permiso.updateOrCreate({ codigo: permission.code }, { nombre: permission.name })
     }
 
-    const adminRole = await Rol.findByOrFail('nombre', 'ADMINISTRADOR')
-    await adminRole.load('permisos')
-    const asignados = new Set(adminRole.permisos.map((permiso) => permiso.codigo))
-    const delAdministrador = PERMISSIONS.filter((permission) =>
-      (permission.roles as readonly string[]).includes('ADMINISTRADOR')
-    ).map((permission) => permission.code)
-    const faltantes = await Permiso.query().whereIn(
-      'codigo',
-      delAdministrador.filter((codigo) => !asignados.has(codigo))
-    )
+    for (const nombre of ['ADMINISTRADOR', 'ADMIN_CENTRO']) {
+      const role = await Rol.findBy('nombre', nombre)
+      if (!role) continue
 
-    if (faltantes.length > 0) {
-      await adminRole.related('permisos').attach(faltantes.map((permiso) => permiso.id))
+      await role.load('permisos')
+      const asignados = new Set(role.permisos.map((permiso) => permiso.codigo))
+      const esperados = PERMISSIONS.filter((permission) =>
+        (permission.roles as readonly string[]).includes(nombre)
+      ).map((permission) => permission.code)
+      const faltantes = await Permiso.query().whereIn(
+        'codigo',
+        esperados.filter((codigo) => !asignados.has(codigo))
+      )
+
+      if (faltantes.length > 0) {
+        await role.related('permisos').attach(faltantes.map((permiso) => permiso.id))
+      }
     }
   }
 }

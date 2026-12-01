@@ -268,6 +268,84 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/permissions_controller').default['index']>>>
     }
   }
+  'regionales.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/regionales'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: unknown
+      errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
+    }
+  }
+  'regionales.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/regionales'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: unknown
+      errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
+    }
+  }
+  'regionales.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/regionales/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: unknown
+      errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
+    }
+  }
+  'centros.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/centros'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: unknown
+      errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
+    }
+  }
+  'centros.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/centros'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: unknown
+      errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
+    }
+  }
+  'centros.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/centros/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: unknown
+      errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
+    }
+  }
   'territorio.departamentos': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/territorio/departamentos'
@@ -1009,6 +1087,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['opciones']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'datosActividadCarbono.equivalencia': {
+    methods: ["POST"]
+    pattern: '/api/v1/datos-actividad-carbono/equivalencia'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/dato_actividad_carbono').equivalenciaUnidadValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/dato_actividad_carbono').equivalenciaUnidadValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['equivalencia']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['equivalencia']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['equivalencia']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'datosActividadCarbono.index': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/datos-actividad-carbono'
@@ -1059,6 +1150,136 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['update']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'registroActividad.projects': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/projects'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['projects']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['projects']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['projects']>>>
+    }
+  }
+  'registroActividad.activities': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/activities'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/registro_actividad').proyectoActividadesValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['activities']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['activities']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['activities']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'registroActividad.periods': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/periods'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/registro_actividad').proyectoActividadesValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['periods']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['periods']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['periods']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'registroActividad.emissionSources': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/emission-sources'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['emissionSources']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['emissionSources']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['emissionSources']>>>
+    }
+  }
+  'registroActividad.emissionScopes': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/emission-scopes'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['emissionScopes']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['emissionScopes']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['emissionScopes']>>>
+    }
+  }
+  'registroActividad.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/activity-data'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/registro_actividad').listRegistroActividadValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'registroActividad.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/activity-data'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/registro_actividad').createRegistroActividadValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/registro_actividad').createRegistroActividadValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'registroActividad.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/activity-data/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['show']>>>
+    }
+  }
+  'registroActividad.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/activity-data/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/registro_actividad').updateRegistroActividadValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/registro_actividad').updateRegistroActividadValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'registroActividad.destroy': {
+    methods: ["DELETE"]
+    pattern: '/api/v1/activity-data/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['destroy']>>>
     }
   }
   'calculosCarbono.opciones': {

@@ -10,6 +10,7 @@ export const createUserValidator = vine.create({
   password: password(),
   passwordConfirmation: password().sameAs('password'),
   roleIds: vine.array(vine.number().positive()).minLength(1),
+  centroId: vine.number().positive().optional(),
 })
 
 export const updateUserValidator = vine.create({
@@ -19,6 +20,7 @@ export const updateUserValidator = vine.create({
   password: password().optional(),
   passwordConfirmation: vine.string().optional(),
   active: vine.boolean().optional(),
+  centroId: vine.number().positive().optional(),
 })
 
 export const syncRolesValidator = vine.create({

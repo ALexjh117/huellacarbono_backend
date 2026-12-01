@@ -24,6 +24,12 @@ export type ScannedRoutes = {
     'measurement-units.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'measurement-units.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'permissions.index': { paramsTuple?: []; params?: {} }
+    'regionales.index': { paramsTuple?: []; params?: {} }
+    'regionales.store': { paramsTuple?: []; params?: {} }
+    'regionales.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'centros.index': { paramsTuple?: []; params?: {} }
+    'centros.store': { paramsTuple?: []; params?: {} }
+    'centros.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'territorio.departamentos': { paramsTuple?: []; params?: {} }
     'territorio.municipios': { paramsTuple?: []; params?: {} }
     'organizaciones.index': { paramsTuple?: []; params?: {} }
@@ -81,10 +87,21 @@ export type ScannedRoutes = {
     'parametrosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'parametrosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
+    'datosActividadCarbono.equivalencia': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.index': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.store': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.projects': { paramsTuple?: []; params?: {} }
+    'registroActividad.activities': { paramsTuple?: []; params?: {} }
+    'registroActividad.periods': { paramsTuple?: []; params?: {} }
+    'registroActividad.emissionSources': { paramsTuple?: []; params?: {} }
+    'registroActividad.emissionScopes': { paramsTuple?: []; params?: {} }
+    'registroActividad.index': { paramsTuple?: []; params?: {} }
+    'registroActividad.store': { paramsTuple?: []; params?: {} }
+    'registroActividad.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.opciones': { paramsTuple?: []; params?: {} }
     'calculosCarbono.index': { paramsTuple?: []; params?: {} }
     'calculosCarbono.resumen': { paramsTuple?: []; params?: {} }
@@ -107,6 +124,8 @@ export type ScannedRoutes = {
     'measurement-units.index': { paramsTuple?: []; params?: {} }
     'measurement-units.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'permissions.index': { paramsTuple?: []; params?: {} }
+    'regionales.index': { paramsTuple?: []; params?: {} }
+    'centros.index': { paramsTuple?: []; params?: {} }
     'territorio.departamentos': { paramsTuple?: []; params?: {} }
     'territorio.municipios': { paramsTuple?: []; params?: {} }
     'organizaciones.index': { paramsTuple?: []; params?: {} }
@@ -138,6 +157,13 @@ export type ScannedRoutes = {
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.index': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.projects': { paramsTuple?: []; params?: {} }
+    'registroActividad.activities': { paramsTuple?: []; params?: {} }
+    'registroActividad.periods': { paramsTuple?: []; params?: {} }
+    'registroActividad.emissionSources': { paramsTuple?: []; params?: {} }
+    'registroActividad.emissionScopes': { paramsTuple?: []; params?: {} }
+    'registroActividad.index': { paramsTuple?: []; params?: {} }
+    'registroActividad.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.opciones': { paramsTuple?: []; params?: {} }
     'calculosCarbono.index': { paramsTuple?: []; params?: {} }
     'calculosCarbono.resumen': { paramsTuple?: []; params?: {} }
@@ -158,6 +184,8 @@ export type ScannedRoutes = {
     'measurement-units.index': { paramsTuple?: []; params?: {} }
     'measurement-units.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'permissions.index': { paramsTuple?: []; params?: {} }
+    'regionales.index': { paramsTuple?: []; params?: {} }
+    'centros.index': { paramsTuple?: []; params?: {} }
     'territorio.departamentos': { paramsTuple?: []; params?: {} }
     'territorio.municipios': { paramsTuple?: []; params?: {} }
     'organizaciones.index': { paramsTuple?: []; params?: {} }
@@ -189,6 +217,13 @@ export type ScannedRoutes = {
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.index': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.projects': { paramsTuple?: []; params?: {} }
+    'registroActividad.activities': { paramsTuple?: []; params?: {} }
+    'registroActividad.periods': { paramsTuple?: []; params?: {} }
+    'registroActividad.emissionSources': { paramsTuple?: []; params?: {} }
+    'registroActividad.emissionScopes': { paramsTuple?: []; params?: {} }
+    'registroActividad.index': { paramsTuple?: []; params?: {} }
+    'registroActividad.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.opciones': { paramsTuple?: []; params?: {} }
     'calculosCarbono.index': { paramsTuple?: []; params?: {} }
     'calculosCarbono.resumen': { paramsTuple?: []; params?: {} }
@@ -205,6 +240,8 @@ export type ScannedRoutes = {
     'users.store': { paramsTuple?: []; params?: {} }
     'roles.store': { paramsTuple?: []; params?: {} }
     'measurement-units.store': { paramsTuple?: []; params?: {} }
+    'regionales.store': { paramsTuple?: []; params?: {} }
+    'centros.store': { paramsTuple?: []; params?: {} }
     'organizaciones.store': { paramsTuple?: []; params?: {} }
     'organizaciones.sedes.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'organizaciones.periodos.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -220,7 +257,9 @@ export type ScannedRoutes = {
     'factoresEmision.importaciones.rechazar': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'factoresEmision.store': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.store': { paramsTuple?: []; params?: {} }
+    'datosActividadCarbono.equivalencia': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.store': { paramsTuple?: []; params?: {} }
+    'registroActividad.store': { paramsTuple?: []; params?: {} }
     'calculosCarbono.store': { paramsTuple?: []; params?: {} }
   }
   PUT: {
@@ -233,6 +272,8 @@ export type ScannedRoutes = {
     'users.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'roles.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'measurement-units.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'regionales.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'centros.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'organizaciones.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'periodos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'sedes.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -246,9 +287,11 @@ export type ScannedRoutes = {
     'factoresEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'parametrosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   DELETE: {
     'measurement-units.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

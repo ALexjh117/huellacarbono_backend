@@ -25,6 +25,18 @@ export default class UserTransformer extends BaseTransformer<Usuario> {
       permissions: codigosDelRol(
         roles.filter((role) => role.estado).flatMap((role) => role.permisos ?? [])
       ),
+      centro: this.centro(),
+    }
+  }
+
+  private centro() {
+    const centro = this.resource.centro
+    if (!centro) return null
+
+    return {
+      id: centro.id,
+      nombre: centro.nombre,
+      regional: centro.regional ? { nombre: centro.regional.nombre } : null,
     }
   }
 }

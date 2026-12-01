@@ -34,6 +34,16 @@ export interface ApiDefinition {
   permissions: {
     index: typeof routes['permissions.index']
   }
+  regionales: {
+    index: typeof routes['regionales.index']
+    store: typeof routes['regionales.store']
+    update: typeof routes['regionales.update']
+  }
+  centros: {
+    index: typeof routes['centros.index']
+    store: typeof routes['centros.store']
+    update: typeof routes['centros.update']
+  }
   territorio: {
     departamentos: typeof routes['territorio.departamentos']
     municipios: typeof routes['territorio.municipios']
@@ -127,10 +137,23 @@ export interface ApiDefinition {
   }
   datosActividadCarbono: {
     opciones: typeof routes['datosActividadCarbono.opciones']
+    equivalencia: typeof routes['datosActividadCarbono.equivalencia']
     index: typeof routes['datosActividadCarbono.index']
     store: typeof routes['datosActividadCarbono.store']
     show: typeof routes['datosActividadCarbono.show']
     update: typeof routes['datosActividadCarbono.update']
+  }
+  registroActividad: {
+    projects: typeof routes['registroActividad.projects']
+    activities: typeof routes['registroActividad.activities']
+    periods: typeof routes['registroActividad.periods']
+    emissionSources: typeof routes['registroActividad.emissionSources']
+    emissionScopes: typeof routes['registroActividad.emissionScopes']
+    index: typeof routes['registroActividad.index']
+    store: typeof routes['registroActividad.store']
+    show: typeof routes['registroActividad.show']
+    update: typeof routes['registroActividad.update']
+    destroy: typeof routes['registroActividad.destroy']
   }
   calculosCarbono: {
     opciones: typeof routes['calculosCarbono.opciones']

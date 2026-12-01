@@ -250,6 +250,13 @@ export default class UnitConversionService {
       )
     }
 
+    // Volumen → energía con PCI másico (MJ/kg) recorre el ejemplo de la guía:
+    // m³ × densidad → kg × poder calorífico → TJ. Un PCI volumétrico sigue el salto directo.
+    if (magnitudOrigen === MAGNITUDES.VOLUMEN && magnitudDestino === MAGNITUDES.ENERGIA) {
+      const encadenada = await this.cadenaVolumenMasaEnergia(cantidad, origen, destino, parametros)
+      if (encadenada) return encadenada
+    }
+
     const aportado = parametros[relacion.parametro]
     const parametro = await this.resolverParametro(relacion, aportado, { origen, destino })
     let enBase = Fraccion.decimal(cantidad, SCALE).por(this.base(origen))
@@ -297,6 +304,46 @@ export default class UnitConversionService {
       validationError(`La unidad ${etiqueta(unit)} tiene un factor base inválido`)
     }
     return Fraccion.decimal(valor, FACTOR_SCALE)
+  }
+
+  /**
+   * E = V × ρ × PCI cuando el poder calorífico está por kilogramo.
+   * Devuelve null si el PCI es volumétrico, para dejar el salto directo.
+   */
+  private async cadenaVolumenMasaEnergia(
+    cantidad: bigint,
+    origen: UnidadConvertible,
+    destino: UnidadConvertible,
+    parametros: ParametrosConversion
+  ) {
+    const poder = parametros.poderCalorifico
+    if (!poder) return null
+    const unidadPoder = await this.dependencies.findUnit(poder.unidadId)
+    if (!unidadPoder || !unidadPoder.estado) return null
+    const magnitudPoder = normalizarMagnitud(unidadPoder.magnitud)
+    if (magnitudPoder === MAGNITUDES.PODER_CALORIFICO_VOLUMETRICO) return null
+    if (magnitudPoder !== MAGNITUDES.PODER_CALORIFICO_MASICO) return null
+    if (!parametros.densidad) {
+      validationError(
+        `No se pueden convertir ${etiqueta(origen)} (${origen.magnitud}) → ${etiqueta(destino)} (${destino.magnitud}) con poder calorífico másico sin la densidad: primero el volumen pasa a kilogramos y después a energía`
+      )
+    }
+    const densidad = await this.resolverParametro(RELACIONES_FISICAS['volumen>masa'], parametros.densidad, {
+      origen,
+      destino,
+    })
+    const calor = await this.resolverParametro(RELACIONES_FISICAS['masa>energia'], poder, {
+      origen,
+      destino,
+    })
+    const enBase = Fraccion.decimal(cantidad, SCALE).por(this.base(origen)).por(densidad).por(calor)
+    return {
+      valor: this.finish(cantidad, enBase.entre(this.base(destino))),
+      parametrosUsados: {
+        densidad: { valor: String(parametros.densidad.valor).trim(), unidadId: parametros.densidad.unidadId },
+        poderCalorifico: { valor: String(poder.valor).trim(), unidadId: poder.unidadId },
+      },
+    }
   }
 
   private async resolverParametro(

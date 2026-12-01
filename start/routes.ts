@@ -1,3 +1,5 @@
+import { CentrosFormacionController } from '#controllers/centros_formacion_controller'
+import RegionalesController from '#controllers/centros_formacion_controller'
 import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
 import { controllers } from '#generated/controllers'
@@ -24,6 +26,7 @@ const RolesController = () => import('#controllers/roles_controller')
 const SedesController = () => import('#controllers/sedes_controller')
 const TerritorioController = () => import('#controllers/territorio_controller')
 const UsersController = () => import('#controllers/users_controller')
+const RegistroActividadController = () => import('#controllers/registro_actividad_controller')
 
 router.get('/', () => {
   return { hello: 'world' }
@@ -142,6 +145,46 @@ router
       .use(middleware.auth())
       .use(middleware.account())
       .use(middleware.permission('rol.ver'))
+
+    router
+      .group(() => {
+        router
+          .get('/', [RegionalesController, 'index'])
+          .as('index')
+          .use(middleware.permission('regional.ver'))
+        router
+          .post('/', [RegionalesController, 'store'])
+          .as('store')
+          .use(middleware.permission('regional.crear'))
+        router
+          .patch(':id', [RegionalesController, 'update'])
+          .as('update')
+          .use(middleware.permission('regional.editar'))
+      })
+      .prefix('regionales')
+      .as('regionales')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('/', [CentrosFormacionController, 'index'])
+          .as('index')
+          .use(middleware.permission('centro.ver'))
+        router
+          .post('/', [CentrosFormacionController, 'store'])
+          .as('store')
+          .use(middleware.permission('centro.crear'))
+        router
+          .patch(':id', [CentrosFormacionController, 'update'])
+          .as('update')
+          .use(middleware.permission('centro.editar'))
+      })
+      .prefix('centros')
+      .as('centros')
+      .use(middleware.auth())
+      .use(middleware.account())
 
     router
       .group(() => {
@@ -471,6 +514,10 @@ router
           .as('opciones')
           .use(middleware.permission('dato_actividad_carbono.ver'))
         router
+          .post('equivalencia', [DatosActividadCarbonoController, 'equivalencia'])
+          .as('equivalencia')
+          .use(middleware.permission('dato_actividad_carbono.ver'))
+        router
           .get('/', [DatosActividadCarbonoController, 'index'])
           .as('index')
           .use(middleware.permission('dato_actividad_carbono.ver'))
@@ -489,6 +536,53 @@ router
       })
       .prefix('datos-actividad-carbono')
       .as('datosActividadCarbono')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('projects', [RegistroActividadController, 'projects'])
+          .as('projects')
+          .use(middleware.permission('dato_actividad.ver'))
+        router
+          .get('activities', [RegistroActividadController, 'activities'])
+          .as('activities')
+          .use(middleware.permission('dato_actividad.ver'))
+        router
+          .get('periods', [RegistroActividadController, 'periods'])
+          .as('periods')
+          .use(middleware.permission('dato_actividad.ver'))
+        router
+          .get('emission-sources', [RegistroActividadController, 'emissionSources'])
+          .as('emissionSources')
+          .use(middleware.permission('dato_actividad.ver'))
+        router
+          .get('emission-scopes', [RegistroActividadController, 'emissionScopes'])
+          .as('emissionScopes')
+          .use(middleware.permission('dato_actividad.ver'))
+        router
+          .get('activity-data', [RegistroActividadController, 'index'])
+          .as('index')
+          .use(middleware.permission('dato_actividad.ver'))
+        router
+          .post('activity-data', [RegistroActividadController, 'store'])
+          .as('store')
+          .use(middleware.permission('dato_actividad.crear'))
+        router
+          .get('activity-data/:id', [RegistroActividadController, 'show'])
+          .as('show')
+          .use(middleware.permission('dato_actividad.ver'))
+        router
+          .patch('activity-data/:id', [RegistroActividadController, 'update'])
+          .as('update')
+          .use(middleware.permission('dato_actividad.editar'))
+        router
+          .delete('activity-data/:id', [RegistroActividadController, 'destroy'])
+          .as('destroy')
+          .use(middleware.permission('dato_actividad.eliminar'))
+      })
+      .as('registroActividad')
       .use(middleware.auth())
       .use(middleware.account())
 

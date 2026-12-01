@@ -9,7 +9,8 @@ export default class RolTransformer extends BaseTransformer<Rol> {
       name: this.resource.nombre,
       description: this.resource.descripcion ?? '',
       active: this.resource.estado,
-      system: isSystemRole(this.resource.nombre),
+      system: this.resource.centroId === null && isSystemRole(this.resource.nombre),
+      centroId: this.resource.centroId,
       permissions: codigosDelRol(this.resource.permisos),
     }
   }

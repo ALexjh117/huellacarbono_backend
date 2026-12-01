@@ -417,11 +417,28 @@ test.group('conversiones con parámetros físicos (valores sintéticos)', () => 
     )
     await assert.rejects(
       () => convertir('1', 'UM-L', 'UM-MJ', poder('35.8', 'UM-MJ-KG')),
-      /no corresponde a poder calorífico volumétrico/
+      /poder calorífico másico sin la densidad/
     )
     await assert.rejects(
       () => convertir('1', 'UM-L', 'UM-MJ', poder('0', 'UM-MJ-L')),
       /mayor que cero/
+    )
+  })
+
+  test('el gas natural de la guía pasa de m³ a TJ con densidad y PCI másico', async ({ assert }) => {
+    const detalle = await catalogService().convertirConDetalle('20000', uid('UM-M3'), uid('UM-TJ'), {
+      densidad: { valor: '0.72', unidadId: uid('UM-KG-M3') },
+      poderCalorifico: { valor: '48', unidadId: uid('UM-MJ-KG') },
+    })
+    assert.equal(detalle.valor, '0.6912')
+    assert.equal(detalle.parametrosUsados.densidad?.valor, '0.72')
+    assert.equal(detalle.parametrosUsados.poderCalorifico?.valor, '48')
+  })
+
+  test('el ACPM de la guía pasa de litros a kilogramos con la densidad', async ({ assert }) => {
+    assert.equal(
+      await convertir('3000', 'UM-L', 'UM-KG', densidad('0.845')),
+      '2535'
     )
   })
 

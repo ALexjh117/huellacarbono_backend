@@ -28,4 +28,5 @@ export const controllers = {
   TiposAgua: () => import('#controllers/tipos_agua_controller'),
   UnidadesMedida: () => import('#controllers/unidades_medida_controller'),
   Users: () => import('#controllers/users_controller'),
+  RegistroActividad: () => import('#controllers/registro_actividad_controller'),
 }

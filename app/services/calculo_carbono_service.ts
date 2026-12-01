@@ -36,6 +36,7 @@ import {
   actividadParaFactor,
   resolverMetodologia,
 } from '#services/emissions/calculation_methodologies'
+import { esFuenteAguaResidual, kilogramosMetano } from '#services/emissions/aguas_residuales'
 
 type CrearPayload = {
   organizacionId: number
@@ -51,6 +52,7 @@ type AccionPayload = {
   estrategia: string
   indicador: string
   meta: string
+  metaPorcentaje?: string | null
 }
 
 export type GrupoEmision = {
@@ -174,62 +176,29 @@ function porcentaje(parte: string, total: string): number {
   return Math.round((Number(parte) / base) * 1000) / 10
 }
 
-function textoPlano(valor: string) {
-  return valor
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-}
-
-function plantillaReduccion(nombre: string, categoria: string | null) {
-  const texto = textoPlano(`${nombre} ${categoria ?? ''}`)
-  if (/electr|energia|kwh|luz/.test(texto)) {
-    return {
-      estrategia: 'Iluminación LED y equipos eficientes',
-      indicador: 'kWh/mes',
-      meta: 'Reducir el consumo eléctrico 10%.',
-    }
+/** Parte la emisión de una fuente en lo que se evita y lo que quedaría, según el porcentaje del analizador. */
+export function kilogramosDeLaMeta(totalKg: string, porcentaje: string) {
+  const texto = porcentaje.trim()
+  if (!/^\d{1,3}(?:\.\d{1,2})?$/.test(texto)) {
+    throw new Exception('La meta a reducir debe ser un porcentaje mayor que 0 y hasta 100', {
+      status: 422,
+      code: 'E_VALIDATION',
+    })
   }
-  if (/residu|organic|compost/.test(texto)) {
-    return {
-      estrategia: 'Implementar compostaje y separar los residuos',
-      indicador: 'kg aprovechados',
-      meta: 'Aprovechar 70% de los residuos.',
-    }
+  const [entero, fraccion = ''] = texto.split('.')
+  const centesimas = BigInt(`${entero}${fraccion.padEnd(2, '0')}`)
+  if (centesimas <= 0n || centesimas > 10000n) {
+    throw new Exception('La meta a reducir debe ser un porcentaje mayor que 0 y hasta 100', {
+      status: 422,
+      code: 'E_VALIDATION',
+    })
   }
-  if (/gasolina|diesel|combust/.test(texto)) {
-    return {
-      estrategia: 'Optimizar recorridos y mantenimiento vehicular',
-      indicador: 'Litros/km',
-      meta: 'Reducir el combustible 8%.',
-    }
-  }
-  if (/gas natural|caldera/.test(texto)) {
-    return {
-      estrategia: 'Ajustar la caldera y revisar fugas de gas',
-      indicador: 'm³/mes',
-      meta: 'Reducir el consumo de gas 10%.',
-    }
-  }
-  if (/transport|logistic/.test(texto)) {
-    return {
-      estrategia: 'Optimizar rutas y cargas',
-      indicador: 'kg CO2e por t·km',
-      meta: 'Bajar el transporte del periodo.',
-    }
-  }
-  if (/carton|material|empaque/.test(texto)) {
-    return {
-      estrategia: 'Reducir el peso del material e incorporar reciclado',
-      indicador: 'kg de material por unidad',
-      meta: 'Bajar el material por unidad.',
-    }
-  }
-  return {
-    estrategia: `Medir y reducir ${nombre}`,
-    indicador: 'kg CO2e',
-    meta: `Reducir la emisión de ${nombre}.`,
-  }
+  const evitados = dividirEmision(multiplicarEmision(totalKg, texto), '100')
+  const restantes = desdeEntero(
+    aEntero(totalKg, ESCALA_RESULTADO) - aEntero(evitados, ESCALA_RESULTADO),
+    ESCALA_RESULTADO
+  )
+  return { evitados, restantes }
 }
 
 export function proponerReduccion(
@@ -256,13 +225,12 @@ export function proponerReduccion(
   return [...mapa.entries()]
     .map(([fuenteEmisionId, grupo]) => {
       const valor = sumarEmision(grupo.valores)
-      const plantilla = plantillaReduccion(grupo.nombre, grupo.categoria)
-      const aporte = `Aporta ${decimalTexto(valor)} kg CO2e (${porcentaje(valor, total)}%).`
+      const aporte = `Hoy aporta ${decimalTexto(valor)} kg CO2e (${porcentaje(valor, total)}%).`
       return {
         fuenteEmisionId,
-        estrategia: plantilla.estrategia,
-        indicador: plantilla.indicador,
-        meta: `${plantilla.meta} ${aporte}`.slice(0, 255),
+        estrategia: `Reducir la emisión de ${grupo.nombre}`.slice(0, 255),
+        indicador: 'kg CO2e',
+        meta: `${aporte} Indica el porcentaje a bajar.`.slice(0, 255),
         valor,
       }
     })
@@ -337,8 +305,9 @@ export default class CalculoCarbonoService {
   }
 
   /**
-   * Si el año del dato no tiene factor vigente, usa el que la persona aceptó
-   * para este registro: el último oficial, o un valor propio. No modifica el catálogo.
+   * La persona aceptó, solo para este registro, el último factor oficial de un
+   * año o un valor propio. Esa elección manda aunque el dato sea de otro año
+   * y aunque exista un factor del año del dato. No modifica el catálogo.
    */
   private async factoresAceptadosPorRegistro(
     dato: DatoActividadCarbono,
@@ -651,48 +620,12 @@ export default class CalculoCarbonoService {
         }
       }
 
-      const factores = await FactorEmision.query()
-        .where('versionId', version.id)
-        .where('fuenteEmisionId', dato.fuenteEmisionId)
-        .where('estado', true)
-        .where('estadoAprobacion', 'APROBADO')
-        .where('fecha_inicio_vigencia', '<=', fecha.toISODate()!)
-        .where((query) => query.whereNull('anioAplicacion').orWhere('anioAplicacion', fecha.year))
-        .where((consulta) => {
-          consulta
-            .whereNull('fecha_fin_vigencia')
-            .orWhere('fecha_fin_vigencia', '>=', fecha.toISODate()!)
-        })
-        .preload('unidadEntrada')
-        .preload('unidadSalida')
-        .preload('version', (metodologiaVersion) => metodologiaVersion.preload('metodologia'))
-
       const opcionFactor = this.opcionFactorDeclarada(dato.parametrosCalculo)
-      let factoresAplicables = factores.filter((factor) => {
-        if (factor.region && !['CO', 'COLOMBIA'].includes(factor.region.trim().toUpperCase()))
-          return false
-        if (
-          factor.sectorCategoria &&
-          factor.sectorCategoria.trim().toLocaleLowerCase() !==
-            (organizacion?.sectorEconomico ?? '').trim().toLocaleLowerCase()
-        )
-          return false
-        return true
-      })
-      if (opcionFactor) {
-        const deLaOpcion = factoresAplicables.filter((factor) => factor.variante === opcionFactor)
-        if (!deLaOpcion.length) {
-          omitidos.push(
-            this.filaOmitida(
-              dato,
-              `No hay factor aprobado para la opción ${opcionFactor}`
-            )
-          )
-          continue
-        }
-        factoresAplicables = deLaOpcion
-      }
-      if (!factoresAplicables.length) {
+      const decision = dato.parametrosCalculo?.decisionFactor
+      const eleccionExplicita = decision === 'USAR_ULTIMO' || decision === 'VALOR_PROPIO'
+      let factoresAplicables: FactorEmision[] = []
+
+      if (eleccionExplicita) {
         const aceptados = await this.factoresAceptadosPorRegistro(
           dato,
           version.id,
@@ -702,9 +635,55 @@ export default class CalculoCarbonoService {
           omitidos.push(this.filaOmitida(dato, aceptados.error))
           continue
         }
-        if (aceptados.factores.length) {
-          factoresAplicables = aceptados.factores
-        } else {
+        if (!aceptados.factores.length) {
+          omitidos.push(
+            this.filaOmitida(
+              dato,
+              'Elegiste un factor para este registro, pero no quedó un factor aprobado de ese año'
+            )
+          )
+          continue
+        }
+        factoresAplicables = aceptados.factores
+      } else {
+        const factores = await FactorEmision.query()
+          .where('versionId', version.id)
+          .where('fuenteEmisionId', dato.fuenteEmisionId)
+          .where('estado', true)
+          .where('estadoAprobacion', 'APROBADO')
+          .where('fecha_inicio_vigencia', '<=', fecha.toISODate()!)
+          .where((query) => query.whereNull('anioAplicacion').orWhere('anioAplicacion', fecha.year))
+          .where((consulta) => {
+            consulta
+              .whereNull('fecha_fin_vigencia')
+              .orWhere('fecha_fin_vigencia', '>=', fecha.toISODate()!)
+          })
+          .preload('unidadEntrada')
+          .preload('unidadSalida')
+          .preload('version', (metodologiaVersion) => metodologiaVersion.preload('metodologia'))
+
+        factoresAplicables = factores.filter((factor) => {
+          if (factor.region && !['CO', 'COLOMBIA'].includes(factor.region.trim().toUpperCase()))
+            return false
+          if (
+            factor.sectorCategoria &&
+            factor.sectorCategoria.trim().toLocaleLowerCase() !==
+              (organizacion?.sectorEconomico ?? '').trim().toLocaleLowerCase()
+          )
+            return false
+          return true
+        })
+        if (opcionFactor) {
+          const deLaOpcion = factoresAplicables.filter((factor) => factor.variante === opcionFactor)
+          if (!deLaOpcion.length) {
+            omitidos.push(
+              this.filaOmitida(dato, `No hay factor aprobado para la opción ${opcionFactor}`)
+            )
+            continue
+          }
+          factoresAplicables = deLaOpcion
+        }
+        if (!factoresAplicables.length) {
           const hayNoAprobados = await FactorEmision.query()
             .where('versionId', version.id)
             .where('fuenteEmisionId', dato.fuenteEmisionId)
@@ -730,6 +709,35 @@ export default class CalculoCarbonoService {
       }[] = []
       // Densidad o poder calorífico registrados con el dato; nunca se suponen.
       const parametrosConversion = parametrosConversionDesde(dato.parametrosCalculo)
+      let cantidadParaFactor = dato.cantidad
+      let unidadParaFactor = dato.unidadId
+      let magnitudParaFactor = dato.unidad.magnitud
+      if (esFuenteAguaResidual(dato.fuenteEmision.codigo)) {
+        try {
+          const [metroCubico, kilogramo] = await Promise.all([
+            UnidadMedida.findByOrFail('codigo', 'UM-M3'),
+            UnidadMedida.findByOrFail('codigo', 'UM-KG'),
+          ])
+          const caudal = await conversiones.convert(dato.cantidad, dato.unidadId, metroCubico.id)
+          const crudos = dato.parametrosCalculo ?? {}
+          cantidadParaFactor = kilogramosMetano({
+            caudalM3: caudal,
+            concentracionMgL: String(crudos.concentracion ?? ''),
+            b0: String(crudos.b0 ?? ''),
+            mcf: String(crudos.mcf ?? ''),
+          })
+          unidadParaFactor = kilogramo.id
+          magnitudParaFactor = kilogramo.magnitud
+        } catch (error) {
+          omitidos.push(
+            this.filaOmitida(
+              dato,
+              error instanceof Error ? error.message : 'No se pudo calcular el metano del vertimiento'
+            )
+          )
+          continue
+        }
+      }
       let motivoConversion: string | null = null
       for (const factor of factoresAplicables) {
         try {
@@ -741,8 +749,8 @@ export default class CalculoCarbonoService {
           const parametrosUsados: ParametrosConversion = {}
           const cantidad = await actividadParaFactor(
             metodologia.codigo,
-            dato.cantidad,
-            dato.unidad.magnitud,
+            cantidadParaFactor,
+            magnitudParaFactor,
             factor.unidadEntradaId,
             dato.parametrosCalculo ?? {},
             async (valor, origen, destino) => {
@@ -755,7 +763,7 @@ export default class CalculoCarbonoService {
               Object.assign(parametrosUsados, detalle.parametrosUsados)
               return detalle.valor
             },
-            dato.unidadId,
+            unidadParaFactor,
             factor.unidadEntrada.magnitud
           )
           candidatos.push({ factor, cantidad, parametrosUsados })
@@ -1319,6 +1327,7 @@ export default class CalculoCarbonoService {
       estrategia: accion.estrategia,
       indicador: accion.indicador,
       meta: accion.meta,
+      metaPorcentaje: accion.metaPorcentaje ? decimalTexto(accion.metaPorcentaje) : null,
     }))
   }
 
@@ -1334,17 +1343,67 @@ export default class CalculoCarbonoService {
       }
     }
 
+    const porFuente = new Map<number, { kg: string; cantidad: string | null; unidad: string | null }>()
+    const unidadesIds = [
+      ...new Set(
+        calculo.resultados
+          .map((linea) => linea.unidadOriginalId)
+          .filter((unidadId): unidadId is number => typeof unidadId === 'number')
+      ),
+    ]
+    const unidades = unidadesIds.length
+      ? await UnidadMedida.query().whereIn('id', unidadesIds)
+      : []
+    const simbolo = new Map(unidades.map((unidad) => [unidad.id, unidad.simbolo]))
+    for (const linea of calculo.resultados) {
+      const actual = porFuente.get(linea.fuenteEmisionId) ?? { kg: '0', cantidad: null, unidad: null }
+      actual.kg = sumarEmision([actual.kg, linea.valorCo2e])
+      if (linea.cantidadOriginal && linea.unidadOriginalId) {
+        const misma = actual.unidad === null || actual.unidad === simbolo.get(linea.unidadOriginalId)
+        if (misma) {
+          actual.cantidad = sumarEmision([actual.cantidad ?? '0', linea.cantidadOriginal])
+          actual.unidad = simbolo.get(linea.unidadOriginalId) ?? actual.unidad
+        } else {
+          actual.cantidad = null
+          actual.unidad = ''
+        }
+      }
+      porFuente.set(linea.fuenteEmisionId, actual)
+    }
+
     try {
       await db.transaction(async (trx) => {
         await AccionReduccion.query({ client: trx }).where('calculoCarbonoId', id).delete()
         for (const accion of acciones) {
+          const fuenteId = accion.fuenteEmisionId ?? null
+          const base = fuenteId ? porFuente.get(fuenteId) : undefined
+          const nombre = calculo.resultados.find((linea) => linea.fuenteEmisionId === fuenteId)
+            ?.fuenteEmision?.nombre
+          let estrategia = accion.estrategia.trim()
+          let meta = accion.meta.trim()
+          let metaPorcentaje: string | null = null
+          if (accion.metaPorcentaje?.trim() && base) {
+            const efecto = kilogramosDeLaMeta(base.kg, accion.metaPorcentaje)
+            const consumo =
+              base.cantidad && base.unidad
+                ? ` El consumo baja ${decimalTexto(kilogramosDeLaMeta(base.cantidad, accion.metaPorcentaje).evitados)} ${base.unidad}.`
+                : ''
+            metaPorcentaje = accion.metaPorcentaje.trim()
+            estrategia = `Reducir la emisión de ${nombre ?? 'la fuente'}`.slice(0, 255)
+            meta =
+              `Bajar ${decimalTexto(metaPorcentaje)}%. Se evitan ${decimalTexto(efecto.evitados)} kg CO2e y quedarían ${decimalTexto(efecto.restantes)} kg CO2e.${consumo}`.slice(
+                0,
+                255
+              )
+          }
           await AccionReduccion.create(
             {
               calculoCarbonoId: id,
-              fuenteEmisionId: accion.fuenteEmisionId ?? null,
-              estrategia: accion.estrategia.trim(),
-              indicador: accion.indicador.trim(),
-              meta: accion.meta.trim(),
+              fuenteEmisionId: fuenteId,
+              estrategia,
+              indicador: 'kg CO2e',
+              meta,
+              metaPorcentaje,
             },
             { client: trx }
           )

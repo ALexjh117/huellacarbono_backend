@@ -27,6 +27,16 @@ export const opcionesDatoActividadCarbonoValidator = vine.create({
   organizacionId: vine.number().positive(),
 })
 
+export const equivalenciaUnidadValidator = vine.create({
+  cantidad: cantidad(),
+  unidadOrigenId: vine.number().positive(),
+  unidadDestinoId: vine.number().positive(),
+  densidad: parametroDecimal().optional(),
+  unidadDensidadId: vine.number().positive().optional(),
+  poderCalorifico: parametroDecimal().optional(),
+  unidadPoderCalorificoId: vine.number().positive().optional(),
+})
+
 export const createDatoActividadCarbonoValidator = vine.create({
   actividadId: vine.number().positive(),
   periodoId: vine.number().positive(),
@@ -52,6 +62,14 @@ export const createDatoActividadCarbonoValidator = vine.create({
       unidadDensidadId: vine.number().positive().optional(),
       poderCalorifico: parametroDecimal().optional(),
       unidadPoderCalorificoId: vine.number().positive().optional(),
+      cargaOrganica: vine.enum(['DQO', 'DBO'] as const).optional(),
+      concentracion: parametroDecimal().optional(),
+      b0: parametroDecimal().optional(),
+      mcf: vine
+        .string()
+        .trim()
+        .regex(/^(?:0(?:\.\d{1,12})?|1(?:\.0{1,12})?)$/)
+        .optional(),
       opcionFactor: vine.string().trim().maxLength(60).optional(),
       decisionFactor: vine.enum(['USAR_ULTIMO', 'VALOR_PROPIO'] as const).optional(),
       factorReferenciaId: vine.number().positive().optional(),
@@ -85,6 +103,14 @@ export const updateDatoActividadCarbonoValidator = vine.create({
       unidadDensidadId: vine.number().positive().optional(),
       poderCalorifico: parametroDecimal().optional(),
       unidadPoderCalorificoId: vine.number().positive().optional(),
+      cargaOrganica: vine.enum(['DQO', 'DBO'] as const).optional(),
+      concentracion: parametroDecimal().optional(),
+      b0: parametroDecimal().optional(),
+      mcf: vine
+        .string()
+        .trim()
+        .regex(/^(?:0(?:\.\d{1,12})?|1(?:\.0{1,12})?)$/)
+        .optional(),
       opcionFactor: vine.string().trim().maxLength(60).optional(),
       decisionFactor: vine.enum(['USAR_ULTIMO', 'VALOR_PROPIO'] as const).optional(),
       factorReferenciaId: vine.number().positive().optional(),

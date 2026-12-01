@@ -37,6 +37,11 @@ export const guardarReduccionValidator = vine.create({
         estrategia: vine.string().trim().minLength(1).maxLength(255),
         indicador: vine.string().trim().minLength(1).maxLength(150),
         meta: vine.string().trim().minLength(1).maxLength(255),
+        metaPorcentaje: vine
+          .string()
+          .trim()
+          .regex(/^\d{1,3}(?:\.\d{1,2})?$/)
+          .optional(),
       })
     )
     .maxLength(30),
