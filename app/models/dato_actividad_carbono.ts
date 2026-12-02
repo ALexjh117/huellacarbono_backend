@@ -56,6 +56,20 @@ export default class DatoActividadCarbono extends BaseModel {
   @column({ columnName: 'que_se_copia' })
   declare queSeCopia: string | null
 
+  /** Nombre original del PDF de soporte (factura, etc.). */
+  @column({ columnName: 'soporte_nombre' })
+  declare soporteNombre: string | null
+
+  /** Ruta relativa bajo storage/soportes (no exponer al cliente). */
+  @column({ columnName: 'soporte_ruta' })
+  declare soporteRuta: string | null
+
+  @column({ columnName: 'soporte_mime' })
+  declare soporteMime: string | null
+
+  @column({ columnName: 'soporte_tamano' })
+  declare soporteTamano: number | null
+
   @column()
   declare observacion: string | null
 

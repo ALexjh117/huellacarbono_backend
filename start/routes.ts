@@ -606,6 +606,18 @@ router
           .patch(':id', [DatosActividadCarbonoController, 'update'])
           .as('update')
           .use(middleware.permission('dato_actividad_carbono.editar'))
+        router
+          .post(':id/soporte', [DatosActividadCarbonoController, 'subirSoporte'])
+          .as('subirSoporte')
+          .use(middleware.permission('dato_actividad_carbono.editar'))
+        router
+          .get(':id/soporte', [DatosActividadCarbonoController, 'descargarSoporte'])
+          .as('descargarSoporte')
+          .use(middleware.permission('dato_actividad_carbono.ver'))
+        router
+          .delete(':id/soporte', [DatosActividadCarbonoController, 'eliminarSoporte'])
+          .as('eliminarSoporte')
+          .use(middleware.permission('dato_actividad_carbono.editar'))
       })
       .prefix('datos-actividad-carbono')
       .as('datosActividadCarbono')

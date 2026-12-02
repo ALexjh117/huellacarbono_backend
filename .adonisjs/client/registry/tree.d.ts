@@ -160,6 +160,9 @@ export interface ApiDefinition {
     store: typeof routes['datosActividadCarbono.store']
     show: typeof routes['datosActividadCarbono.show']
     update: typeof routes['datosActividadCarbono.update']
+    subirSoporte: typeof routes['datosActividadCarbono.subirSoporte']
+    descargarSoporte: typeof routes['datosActividadCarbono.descargarSoporte']
+    eliminarSoporte: typeof routes['datosActividadCarbono.eliminarSoporte']
   }
   registroActividad: {
     projects: typeof routes['registroActividad.projects']

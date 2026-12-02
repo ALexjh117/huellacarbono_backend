@@ -1308,6 +1308,45 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'datosActividadCarbono.subirSoporte': {
+    methods: ["POST"]
+    pattern: '/api/v1/datos-actividad-carbono/:id/soporte'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['subirSoporte']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['subirSoporte']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['subirSoporte']>>>
+    }
+  }
+  'datosActividadCarbono.descargarSoporte': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/datos-actividad-carbono/:id/soporte'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['descargarSoporte']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['descargarSoporte']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['descargarSoporte']>>>
+    }
+  }
+  'datosActividadCarbono.eliminarSoporte': {
+    methods: ["DELETE"]
+    pattern: '/api/v1/datos-actividad-carbono/:id/soporte'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['eliminarSoporte']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['eliminarSoporte']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_actividad_carbono_controller').default['eliminarSoporte']>>>
+    }
+  }
   'registroActividad.projects': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/projects'

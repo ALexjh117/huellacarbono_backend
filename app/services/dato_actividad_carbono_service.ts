@@ -20,8 +20,31 @@ import {
   obtenerOrganizacionesAutorizadas,
 } from '#services/access_control'
 import { Exception } from '@adonisjs/core/exceptions'
+import app from '@adonisjs/core/services/app'
+import { randomUUID } from 'node:crypto'
+import { mkdir, unlink } from 'node:fs/promises'
+import { join } from 'node:path'
 import { type DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
+
+const SOPORTE_DIR = 'storage/soportes'
+const SOPORTE_MIME = new Set(['application/pdf'])
+
+/** Archivo multipart ya validado por el controlador (`request.file`). */
+type ArchivoSoporte = {
+  clientName: string
+  size: number
+  extname?: string
+  type?: string
+  subtype?: string
+  hasErrors: boolean
+  errors: { message: string }[]
+  fileName?: string
+  move: (
+    location: string,
+    options?: { name?: string; overwrite?: boolean }
+  ) => Promise<unknown>
+}
 
 type CrearPayload = {
   actividadId: number
@@ -685,5 +708,104 @@ export default class DatoActividadCarbonoService {
       'La unidad de medida no existe',
       'La unidad de medida está inactiva'
     )
+  }
+
+  /**
+   * Adjunta un PDF de soporte (factura, bitácora, etc.) al papel.
+   * Si ya había archivo, se reemplaza y se borra el anterior del disco.
+   */
+  async guardarSoporte(id: number, usuarioId: number, archivo: ArchivoSoporte) {
+    const dato = await this.show(id, usuarioId)
+    await periodoAbierto(dato.periodoId, usuarioId)
+
+    if (archivo.hasErrors) {
+      throw new Exception(archivo.errors?.[0]?.message ?? 'El archivo de soporte no es válido', {
+        status: 422,
+        code: 'E_VALIDATION',
+      })
+    }
+
+    const ext = (archivo.extname ?? '').toLowerCase()
+    const mimeCompleto =
+      archivo.type && archivo.subtype
+        ? `${archivo.type}/${archivo.subtype}`
+        : (archivo.type ?? '')
+    const mime = mimeCompleto.toLowerCase()
+    if (ext !== 'pdf' || (mime && !SOPORTE_MIME.has(mime) && mime !== 'pdf')) {
+      throw new Exception('Solo se admiten archivos PDF como soporte', {
+        status: 422,
+        code: 'E_VALIDATION',
+      })
+    }
+
+    const carpeta = app.makePath(SOPORTE_DIR)
+    await mkdir(carpeta, { recursive: true })
+    const nombreGuardado = `${dato.id}-${randomUUID()}.pdf`
+    await archivo.move(carpeta, { name: nombreGuardado, overwrite: true })
+    if (archivo.hasErrors || !archivo.fileName) {
+      throw new Exception('No fue posible guardar el archivo de soporte', {
+        status: 500,
+        code: 'E_UPLOAD',
+      })
+    }
+
+    const rutaAnterior = dato.soporteRuta
+    dato.soporteNombre = limpiar(archivo.clientName)?.slice(0, 255) ?? 'soporte.pdf'
+    dato.soporteRuta = nombreGuardado
+    dato.soporteMime = 'application/pdf'
+    dato.soporteTamano = archivo.size
+
+    try {
+      await dato.save()
+    } catch (error) {
+      await this.borrarArchivo(nombreGuardado)
+      rethrowDatabaseError(error, 'No fue posible registrar el soporte del papel')
+    }
+
+    if (rutaAnterior && rutaAnterior !== nombreGuardado) {
+      await this.borrarArchivo(rutaAnterior)
+    }
+
+    return this.show(dato.id, usuarioId)
+  }
+
+  async leerSoporte(id: number, usuarioId: number) {
+    const dato = await this.show(id, usuarioId)
+    if (!dato.soporteRuta) {
+      throw new Exception('Este papel no tiene un archivo de soporte', {
+        status: 404,
+        code: 'E_NOT_FOUND',
+      })
+    }
+    return {
+      rutaAbsoluta: join(app.makePath(SOPORTE_DIR), dato.soporteRuta),
+      nombre: dato.soporteNombre ?? 'soporte.pdf',
+      mime: dato.soporteMime ?? 'application/pdf',
+    }
+  }
+
+  async eliminarSoporte(id: number, usuarioId: number) {
+    const dato = await this.show(id, usuarioId)
+    await periodoAbierto(dato.periodoId, usuarioId)
+    const ruta = dato.soporteRuta
+    dato.soporteNombre = null
+    dato.soporteRuta = null
+    dato.soporteMime = null
+    dato.soporteTamano = null
+    try {
+      await dato.save()
+    } catch (error) {
+      rethrowDatabaseError(error, 'No fue posible quitar el soporte del papel')
+    }
+    if (ruta) await this.borrarArchivo(ruta)
+    return this.show(dato.id, usuarioId)
+  }
+
+  private async borrarArchivo(nombre: string) {
+    try {
+      await unlink(join(app.makePath(SOPORTE_DIR), nombre))
+    } catch {
+      // El archivo puede no existir (borrado previo o entorno limpio).
+    }
   }
 }

@@ -8,6 +8,7 @@ import type { InferData, InferVariants } from '@adonisjs/core/types/transformers
 import type ActividadTransformer from '#transformers/actividad_transformer'
 import type AlcanceEmisionTransformer from '#transformers/alcance_emision_transformer'
 import type CalculoCarbonoTransformer from '#transformers/calculo_carbono_transformer'
+import type CatalogoEmisionTransformer from '#transformers/catalogo_emision_transformer'
 import type CentroFormacionTransformer from '#transformers/centro_formacion_transformer'
 import type ComponenteHidricoTransformer from '#transformers/componente_hidrico_transformer'
 import type DatoActividadCarbonoTransformer from '#transformers/dato_actividad_carbono_transformer'
@@ -27,7 +28,6 @@ import type SedeTransformer from '#transformers/sede_transformer'
 import type TipoAguaTransformer from '#transformers/tipo_agua_transformer'
 import type UnidadMedidaTransformer from '#transformers/unidad_medida_transformer'
 import type UserTransformer from '#transformers/user_transformer'
-import type CatalogoEmisionTransformer from '#transformers/catalogo_emision_transformer'
 
 export namespace Data {
   export type Actividad = InferData<ActividadTransformer>
@@ -41,6 +41,10 @@ export namespace Data {
   export type CalculoCarbono = InferData<CalculoCarbonoTransformer>
   export namespace CalculoCarbono {
     export type Variants = InferVariants<CalculoCarbonoTransformer>
+  }
+  export type CatalogoEmision = InferData<CatalogoEmisionTransformer>
+  export namespace CatalogoEmision {
+    export type Variants = InferVariants<CatalogoEmisionTransformer>
   }
   export type CentroFormacion = InferData<CentroFormacionTransformer>
   export namespace CentroFormacion {
@@ -117,9 +121,5 @@ export namespace Data {
   export type User = InferData<UserTransformer>
   export namespace User {
     export type Variants = InferVariants<UserTransformer>
-  }
-  export type CatalogoEmision = InferData<CatalogoEmisionTransformer>
-  export namespace CatalogoEmision {
-    export type Variants = InferVariants<CatalogoEmisionTransformer>
   }
 }

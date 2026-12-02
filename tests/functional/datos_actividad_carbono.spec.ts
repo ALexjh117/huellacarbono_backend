@@ -609,4 +609,46 @@ test.group('Papeles de carbono', (group) => {
     ).data.fuentes
     assert.isNull(fuentes.find((fuente) => fuente.id === datos.fuente.id)?.unidadSugerida)
   })
+
+  test('sube y descarga un PDF de soporte del papel', async ({ client, assert }) => {
+    const { token, usuario } = await prepararCuenta(
+      client,
+      'admin.papel.soporte@huellacarbono.test',
+      'ADMINISTRADOR'
+    )
+    const datos = await escenario(usuario.id)
+    const creado = await client.post('/api/v1/datos-actividad-carbono').bearerToken(token).json({
+      actividadId: datos.actividad.id,
+      periodoId: datos.periodo.id,
+      fuenteEmisionId: datos.fuente.id,
+      alcanceId: datos.alcance.id,
+      actividadEmisionId: datos.actividadEmision.id,
+      unidadId: datos.unidad.id,
+      cantidad: '42',
+      fuenteDato: 'Factura energía abril',
+    })
+    creado.assertStatus(200)
+    const id = (creado.body() as { data: { id: number } }).data.id
+
+    const pdf = Buffer.from('%PDF-1.4 soporte de prueba')
+    const subida = await client
+      .post(`/api/v1/datos-actividad-carbono/${id}/soporte`)
+      .bearerToken(token)
+      .file('archivo', pdf, { filename: 'factura-energia.pdf', contentType: 'application/pdf' })
+    subida.assertStatus(200)
+    const conSoporte = (
+      subida.body() as {
+        data: { soporte: { nombre: string; mime: string; tamano: number } | null }
+      }
+    ).data
+    assert.isNotNull(conSoporte.soporte)
+    assert.equal(conSoporte.soporte?.nombre, 'factura-energia.pdf')
+    assert.equal(conSoporte.soporte?.mime, 'application/pdf')
+
+    const descarga = await client
+      .get(`/api/v1/datos-actividad-carbono/${id}/soporte`)
+      .bearerToken(token)
+    descarga.assertStatus(200)
+    assert.include(descarga.headers()['content-type'] ?? '', 'pdf')
+  })
 })

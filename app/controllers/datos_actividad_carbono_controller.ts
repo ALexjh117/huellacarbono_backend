@@ -180,4 +180,42 @@ export default class DatosActividadCarbonoController {
     )
     return serialize(DatoActividadCarbonoTransformer.transform(dato))
   }
+
+  async subirSoporte({ auth, params, request, serialize }: HttpContext) {
+    const archivo = request.file('archivo', {
+      size: '10mb',
+      extnames: ['pdf'],
+    })
+    if (!archivo) {
+      throw new Exception('Adjunta un archivo PDF de soporte', {
+        status: 422,
+        code: 'E_VALIDATION',
+      })
+    }
+    const dato = await new DatoActividadCarbonoService().guardarSoporte(
+      resourceId(params.id),
+      auth.getUserOrFail().id,
+      archivo
+    )
+    return serialize(DatoActividadCarbonoTransformer.transform(dato))
+  }
+
+  async descargarSoporte({ auth, params, response }: HttpContext) {
+    const soporte = await new DatoActividadCarbonoService().leerSoporte(
+      resourceId(params.id),
+      auth.getUserOrFail().id
+    )
+    return response.attachment(soporte.rutaAbsoluta, soporte.nombre, 'inline', true, (error) => {
+      if (error) return ['No se encontró el archivo de soporte en el servidor', 404]
+      return ['No se pudo enviar el archivo de soporte', 500]
+    })
+  }
+
+  async eliminarSoporte({ auth, params, serialize }: HttpContext) {
+    const dato = await new DatoActividadCarbonoService().eliminarSoporte(
+      resourceId(params.id),
+      auth.getUserOrFail().id
+    )
+    return serialize(DatoActividadCarbonoTransformer.transform(dato))
+  }
 }

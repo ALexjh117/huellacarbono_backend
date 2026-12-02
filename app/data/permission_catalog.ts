@@ -94,6 +94,60 @@ export const PERMISSIONS = [
 
 export type PermissionCode = (typeof PERMISSIONS)[number]['code']
 
+/**
+ * Paquetes de permisos para la UI de asignación.
+ * La autorización sigue siendo por código atómico; estos presets solo agrupan.
+ */
+export const PERMISSION_PRESETS = [
+  {
+    id: 'proceso_huella_carbono',
+    name: 'Proceso completo de cálculo de huella de carbono',
+    description:
+      'Organizaciones, sedes, procesos, actividades, periodos, catálogos de emisión, factores, unidades, datos de actividad, papeles e informe/cálculo.',
+    codes: [
+      'organizacion.ver',
+      'organizacion.crear',
+      'organizacion.editar',
+      'sede.ver',
+      'sede.crear',
+      'sede.editar',
+      'proceso.ver',
+      'proceso.crear',
+      'proceso.editar',
+      'actividad.ver',
+      'actividad.crear',
+      'actividad.editar',
+      'periodo.ver',
+      'periodo.crear',
+      'periodo.editar',
+      'alcance_emision.ver',
+      'alcance_emision.crear',
+      'alcance_emision.editar',
+      'metodologia.ver',
+      'metodologia.crear',
+      'metodologia.editar',
+      'factor_emision.ver',
+      'factor_emision.crear',
+      'factor_emision.editar',
+      'unidad_medida.ver',
+      'unidad_medida.crear',
+      'unidad_medida.editar',
+      'unidad_medida.eliminar',
+      'dato_actividad.ver',
+      'dato_actividad.crear',
+      'dato_actividad.editar',
+      'dato_actividad.eliminar',
+      'dato_actividad_carbono.ver',
+      'dato_actividad_carbono.crear',
+      'dato_actividad_carbono.editar',
+      'calculo_carbono.ver',
+      'calculo_carbono.crear',
+    ] as const satisfies readonly PermissionCode[],
+  },
+] as const
+
+export type PermissionPresetId = (typeof PERMISSION_PRESETS)[number]['id']
+
 const SYSTEM_ROLE_NAMES = new Set<string>(SYSTEM_ROLE_SEEDS.map((role) => role.nombre))
 
 export function isSystemRole(nombre: string) {
@@ -120,6 +174,18 @@ const NO_DELEGABLES = new Set<string>([
 
 export function esPermisoDelegable(codigo: string) {
   return KNOWN_CODES.has(codigo) && !NO_DELEGABLES.has(codigo)
+}
+
+/** Presets visibles según el alcance del actor (el admin centro solo ve códigos delegables). */
+export function presetsVisibles(soloDelegables: boolean) {
+  return PERMISSION_PRESETS.map((preset) => ({
+    id: preset.id,
+    name: preset.name,
+    description: preset.description,
+    codes: preset.codes.filter((codigo) =>
+      soloDelegables ? esPermisoDelegable(codigo) : KNOWN_CODES.has(codigo)
+    ),
+  }))
 }
 
 /** Códigos conocidos que ya vienen cargados en los permisos del rol. */

@@ -36,6 +36,13 @@ export default class DatoActividadCarbonoTransformer extends BaseTransformer<Dat
       observacion: this.resource.observacion,
       parametrosCalculo: this.resource.parametrosCalculo ?? {},
       estadoRegistro: this.resource.estadoRegistro,
+      soporte: this.resource.soporteRuta
+        ? {
+            nombre: this.resource.soporteNombre,
+            mime: this.resource.soporteMime,
+            tamano: this.resource.soporteTamano,
+          }
+        : null,
     }
   }
 }

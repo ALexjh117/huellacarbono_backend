@@ -4,6 +4,10 @@ build
 tmp/*
 !tmp/.gitkeep
 
+# Facturas y documentos de soporte subidos
+storage/soportes/*
+!storage/soportes/.gitkeep
+
 # Secrets
 .env
 .env.local

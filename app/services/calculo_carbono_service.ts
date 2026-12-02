@@ -290,6 +290,7 @@ function conDetalle() {
         .preload('actividadEmision')
         .preload('subcategoriaEmision')
         .preload('unidad')
+        .preload('datoCarbono')
         .preload('gwp', (gwp) => gwp.preload('set'))
     })
 }
@@ -1238,11 +1239,14 @@ export default class CalculoCarbonoService {
       intensidadCo2e: ficha?.intensidadCo2e ?? null,
       observacion: calculo.observacion,
       papeles: papeles.map((papel) => ({
+        id: papel.id,
         actividad: papel.actividad.nombre,
         proceso: papel.actividad.proceso.nombre,
         cantidad: decimalTexto(papel.cantidad),
         unidad: papel.unidad.simbolo,
         documento: papel.fuenteDato,
+        soporteNombre: papel.soporteRuta ? (papel.soporteNombre ?? 'soporte.pdf') : null,
+        soporteDisponible: Boolean(papel.soporteRuta),
         alcance: papel.alcance.nombre,
       })),
       factores: factores.map((factor) => ({

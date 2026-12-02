@@ -104,6 +104,9 @@ export type ScannedRoutes = {
     'datosActividadCarbono.store': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosActividadCarbono.subirSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosActividadCarbono.descargarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosActividadCarbono.eliminarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.projects': { paramsTuple?: []; params?: {} }
     'registroActividad.activities': { paramsTuple?: []; params?: {} }
     'registroActividad.periods': { paramsTuple?: []; params?: {} }
@@ -175,6 +178,7 @@ export type ScannedRoutes = {
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.index': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosActividadCarbono.descargarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.projects': { paramsTuple?: []; params?: {} }
     'registroActividad.activities': { paramsTuple?: []; params?: {} }
     'registroActividad.periods': { paramsTuple?: []; params?: {} }
@@ -241,6 +245,7 @@ export type ScannedRoutes = {
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.index': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosActividadCarbono.descargarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.projects': { paramsTuple?: []; params?: {} }
     'registroActividad.activities': { paramsTuple?: []; params?: {} }
     'registroActividad.periods': { paramsTuple?: []; params?: {} }
@@ -286,6 +291,7 @@ export type ScannedRoutes = {
     'parametrosHidricos.store': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.equivalencia': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.store': { paramsTuple?: []; params?: {} }
+    'datosActividadCarbono.subirSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.store': { paramsTuple?: []; params?: {} }
     'calculosCarbono.store': { paramsTuple?: []; params?: {} }
   }
@@ -321,6 +327,7 @@ export type ScannedRoutes = {
   }
   DELETE: {
     'measurement-units.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosActividadCarbono.eliminarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }

@@ -1,4 +1,9 @@
-import { esPermisoDelegable, isSystemRole, PERMISSIONS } from '#data/permission_catalog'
+import {
+  esPermisoDelegable,
+  isSystemRole,
+  PERMISSIONS,
+  presetsVisibles,
+} from '#data/permission_catalog'
 import Permiso from '#models/permiso'
 import Rol from '#models/rol'
 import { rethrowDatabaseError } from '#services/database_error'
@@ -48,6 +53,11 @@ export default class RolService {
         .map((rol) => rol.nombre)
         .sort(),
     }))
+  }
+
+  /** Paquetes de permisos para atajos de la UI (p. ej. proceso completo de huella). */
+  presets(alcance: Alcance) {
+    return presetsVisibles(!esAdministradorGeneral(alcance))
   }
 
   async create(payload: CreateRolePayload, alcance: Alcance) {

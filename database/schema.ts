@@ -310,7 +310,7 @@ export class ConversionUnidadSchema extends BaseModel {
 }
 
 export class DatoActividadCarbonoSchema extends BaseModel {
-  static $columns = ['cantidad', 'estadoRegistro', 'fechaActualizacion', 'fechaDato', 'fechaRegistro', 'fuenteDato', 'idActividad', 'idActividadEmision', 'idAlcance', 'idDatoCarbono', 'idFuenteEmision', 'idPeriodo', 'idSubcategoriaEmision', 'idUnidad', 'idUsuarioRegistro', 'observacion', 'parametrosCalculo', 'queSeCopia'] as const
+  static $columns = ['cantidad', 'estadoRegistro', 'fechaActualizacion', 'fechaDato', 'fechaRegistro', 'fuenteDato', 'idActividad', 'idActividadEmision', 'idAlcance', 'idDatoCarbono', 'idFuenteEmision', 'idPeriodo', 'idSubcategoriaEmision', 'idUnidad', 'idUsuarioRegistro', 'observacion', 'parametrosCalculo', 'queSeCopia', 'soporteMime', 'soporteNombre', 'soporteRuta', 'soporteTamano'] as const
   $columns = DatoActividadCarbonoSchema.$columns
   @column()
   declare cantidad: string
@@ -348,6 +348,14 @@ export class DatoActividadCarbonoSchema extends BaseModel {
   declare parametrosCalculo: any
   @column()
   declare queSeCopia: string | null
+  @column()
+  declare soporteMime: string | null
+  @column()
+  declare soporteNombre: string | null
+  @column()
+  declare soporteRuta: string | null
+  @column()
+  declare soporteTamano: number | null
 }
 
 export class DatoHidricoSchema extends BaseModel {

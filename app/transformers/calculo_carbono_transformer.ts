@@ -108,6 +108,11 @@ export default class CalculoCarbonoTransformer extends BaseTransformer<CalculoCa
         valorCo2e: decimalTexto(resultado.valorCo2e),
         unidad: resultado.unidad?.simbolo ?? null,
         datoActividadId: resultado.datoCarbonoId,
+        soporteNombre: resultado.datoCarbono?.soporteRuta
+          ? (resultado.datoCarbono.soporteNombre ?? 'soporte.pdf')
+          : null,
+        soporteDisponible: Boolean(resultado.datoCarbono?.soporteRuta),
+        documentoSoporte: resultado.datoCarbono?.fuenteDato ?? null,
         factorId: resultado.factorEmisionId,
         reglaCalculoId: resultado.reglaCalculoId,
         factorCodigo: resultado.factorCodigo,

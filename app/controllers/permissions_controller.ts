@@ -5,6 +5,10 @@ import type { HttpContext } from '@adonisjs/core/http'
 export default class PermissionsController {
   async index({ auth, serialize }: HttpContext) {
     const alcance = await alcanceDe(auth.getUserOrFail().id)
-    return serialize({ permissions: await new RolService().catalog(alcance) })
+    const servicio = new RolService()
+    return serialize({
+      permissions: await servicio.catalog(alcance),
+      presets: servicio.presets(alcance),
+    })
   }
 }

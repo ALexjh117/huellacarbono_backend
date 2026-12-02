@@ -184,11 +184,18 @@ test.group('Usuarios y roles', (group) => {
 
     const catalog = await client.get('/api/v1/permissions').bearerToken(token)
     catalog.assertStatus(200)
-    const codes = payload<{ permissions: { code: string }[] }>(catalog).permissions.map(
-      (item) => item.code
-    )
+    const body = payload<{
+      permissions: { code: string }[]
+      presets: { id: string; codes: string[] }[]
+    }>(catalog)
+    const codes = body.permissions.map((item) => item.code)
     assert.include(codes, 'usuario.ver')
     assert.include(codes, 'rol.editar')
+    const procesoHuella = body.presets.find((preset) => preset.id === 'proceso_huella_carbono')
+    assert.exists(procesoHuella)
+    assert.include(procesoHuella!.codes, 'calculo_carbono.crear')
+    assert.include(procesoHuella!.codes, 'organizacion.ver')
+    assert.include(procesoHuella!.codes, 'dato_actividad.ver')
 
     const created = await client.post('/api/v1/roles').bearerToken(token).json({
       name: 'AUDITOR',

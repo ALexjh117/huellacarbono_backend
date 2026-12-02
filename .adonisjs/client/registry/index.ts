@@ -608,6 +608,24 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"datos-actividad-carbono"],[1,"id"]],
     types: placeholder as Registry['datosActividadCarbono.update']['types'],
   },
+  'datosActividadCarbono.subirSoporte': {
+    methods: ["POST"],
+    pattern: '/api/v1/datos-actividad-carbono/:id/soporte',
+    tokens: [[0,"api"],[0,"v1"],[0,"datos-actividad-carbono"],[1,"id"],[0,"soporte"]],
+    types: placeholder as Registry['datosActividadCarbono.subirSoporte']['types'],
+  },
+  'datosActividadCarbono.descargarSoporte': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/datos-actividad-carbono/:id/soporte',
+    tokens: [[0,"api"],[0,"v1"],[0,"datos-actividad-carbono"],[1,"id"],[0,"soporte"]],
+    types: placeholder as Registry['datosActividadCarbono.descargarSoporte']['types'],
+  },
+  'datosActividadCarbono.eliminarSoporte': {
+    methods: ["DELETE"],
+    pattern: '/api/v1/datos-actividad-carbono/:id/soporte',
+    tokens: [[0,"api"],[0,"v1"],[0,"datos-actividad-carbono"],[1,"id"],[0,"soporte"]],
+    types: placeholder as Registry['datosActividadCarbono.eliminarSoporte']['types'],
+  },
   'registroActividad.projects': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/projects',
