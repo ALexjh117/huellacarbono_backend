@@ -27,6 +27,7 @@ import type SedeTransformer from '#transformers/sede_transformer'
 import type TipoAguaTransformer from '#transformers/tipo_agua_transformer'
 import type UnidadMedidaTransformer from '#transformers/unidad_medida_transformer'
 import type UserTransformer from '#transformers/user_transformer'
+import type CatalogoEmisionTransformer from '#transformers/catalogo_emision_transformer'
 
 export namespace Data {
   export type Actividad = InferData<ActividadTransformer>
@@ -116,5 +117,9 @@ export namespace Data {
   export type User = InferData<UserTransformer>
   export namespace User {
     export type Variants = InferVariants<UserTransformer>
+  }
+  export type CatalogoEmision = InferData<CatalogoEmisionTransformer>
+  export namespace CatalogoEmision {
+    export type Variants = InferVariants<CatalogoEmisionTransformer>
   }
 }

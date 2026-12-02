@@ -103,6 +103,24 @@ export interface ApiDefinition {
     show: typeof routes['alcancesEmision.show']
     update: typeof routes['alcancesEmision.update']
   }
+  actividadesEmision: {
+    index: typeof routes['actividadesEmision.index']
+    store: typeof routes['actividadesEmision.store']
+    show: typeof routes['actividadesEmision.show']
+    update: typeof routes['actividadesEmision.update']
+  }
+  subcategoriasEmision: {
+    index: typeof routes['subcategoriasEmision.index']
+    store: typeof routes['subcategoriasEmision.store']
+    show: typeof routes['subcategoriasEmision.show']
+    update: typeof routes['subcategoriasEmision.update']
+  }
+  fuentesEmision: {
+    index: typeof routes['fuentesEmision.index']
+    store: typeof routes['fuentesEmision.store']
+    show: typeof routes['fuentesEmision.show']
+    update: typeof routes['fuentesEmision.update']
+  }
   metodologias: {
     index: typeof routes['metodologias.index']
     store: typeof routes['metodologias.store']

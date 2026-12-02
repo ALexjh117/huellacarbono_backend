@@ -8,6 +8,7 @@ export const controllers = {
   Actividades: () => import('#controllers/actividades_controller'),
   AlcancesEmision: () => import('#controllers/alcances_emision_controller'),
   CalculosCarbono: () => import('#controllers/calculos_carbono_controller'),
+  CatalogoEmision: () => import('#controllers/catalogo_emision_controller'),
   Catalogos: () => import('#controllers/catalogos_controller'),
   CentrosFormacion: () => import('#controllers/centros_formacion_controller'),
   ComponentesHidricos: () => import('#controllers/componentes_hidricos_controller'),

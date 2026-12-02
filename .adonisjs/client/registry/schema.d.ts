@@ -775,6 +775,162 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/alcances_emision_controller').default['update']>>>
     }
   }
+  'actividadesEmision.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/actividades-emision'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/catalogo').listCatalogoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesIndex']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesIndex']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesIndex']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'actividadesEmision.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/actividades-emision'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/catalogo_emision').createActividadEmisionValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/catalogo_emision').createActividadEmisionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesStore']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesStore']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesStore']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'actividadesEmision.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/actividades-emision/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesShow']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesShow']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesShow']>>>
+    }
+  }
+  'actividadesEmision.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/actividades-emision/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/catalogo_emision').updateActividadEmisionValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/catalogo_emision').updateActividadEmisionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesUpdate']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesUpdate']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['actividadesUpdate']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'subcategoriasEmision.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/subcategorias-emision'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/catalogo').listCatalogoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasIndex']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasIndex']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasIndex']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'subcategoriasEmision.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/subcategorias-emision'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/catalogo_emision').createSubcategoriaEmisionValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/catalogo_emision').createSubcategoriaEmisionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasStore']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasStore']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasStore']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'subcategoriasEmision.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/subcategorias-emision/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasShow']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasShow']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasShow']>>>
+    }
+  }
+  'subcategoriasEmision.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/subcategorias-emision/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/catalogo_emision').updateSubcategoriaEmisionValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/catalogo_emision').updateSubcategoriaEmisionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasUpdate']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasUpdate']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['subcategoriasUpdate']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'fuentesEmision.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/fuentes-emision'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/catalogo').listCatalogoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesIndex']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesIndex']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesIndex']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'fuentesEmision.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/fuentes-emision'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/catalogo_emision').createFuenteEmisionValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/catalogo_emision').createFuenteEmisionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesStore']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesStore']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesStore']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'fuentesEmision.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/fuentes-emision/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesShow']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesShow']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesShow']>>>
+    }
+  }
+  'fuentesEmision.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/fuentes-emision/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/catalogo_emision').updateFuenteEmisionValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/catalogo_emision').updateFuenteEmisionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesUpdate']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesUpdate']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/catalogo_emision_controller').default['fuentesUpdate']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'metodologias.index': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/metodologias'

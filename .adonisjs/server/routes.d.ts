@@ -63,6 +63,18 @@ export type ScannedRoutes = {
     'alcancesEmision.store': { paramsTuple?: []; params?: {} }
     'alcancesEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'alcancesEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'actividadesEmision.index': { paramsTuple?: []; params?: {} }
+    'actividadesEmision.store': { paramsTuple?: []; params?: {} }
+    'actividadesEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'actividadesEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'subcategoriasEmision.index': { paramsTuple?: []; params?: {} }
+    'subcategoriasEmision.store': { paramsTuple?: []; params?: {} }
+    'subcategoriasEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'subcategoriasEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'fuentesEmision.index': { paramsTuple?: []; params?: {} }
+    'fuentesEmision.store': { paramsTuple?: []; params?: {} }
+    'fuentesEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'fuentesEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'metodologias.index': { paramsTuple?: []; params?: {} }
     'metodologias.store': { paramsTuple?: []; params?: {} }
     'metodologias.versiones': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -142,6 +154,12 @@ export type ScannedRoutes = {
     'componentesHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'alcancesEmision.index': { paramsTuple?: []; params?: {} }
     'alcancesEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'actividadesEmision.index': { paramsTuple?: []; params?: {} }
+    'actividadesEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'subcategoriasEmision.index': { paramsTuple?: []; params?: {} }
+    'subcategoriasEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'fuentesEmision.index': { paramsTuple?: []; params?: {} }
+    'fuentesEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'metodologias.index': { paramsTuple?: []; params?: {} }
     'metodologias.versiones': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'metodologias.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -202,6 +220,12 @@ export type ScannedRoutes = {
     'componentesHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'alcancesEmision.index': { paramsTuple?: []; params?: {} }
     'alcancesEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'actividadesEmision.index': { paramsTuple?: []; params?: {} }
+    'actividadesEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'subcategoriasEmision.index': { paramsTuple?: []; params?: {} }
+    'subcategoriasEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'fuentesEmision.index': { paramsTuple?: []; params?: {} }
+    'fuentesEmision.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'metodologias.index': { paramsTuple?: []; params?: {} }
     'metodologias.versiones': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'metodologias.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -250,6 +274,9 @@ export type ScannedRoutes = {
     'tiposAgua.store': { paramsTuple?: []; params?: {} }
     'componentesHidricos.store': { paramsTuple?: []; params?: {} }
     'alcancesEmision.store': { paramsTuple?: []; params?: {} }
+    'actividadesEmision.store': { paramsTuple?: []; params?: {} }
+    'subcategoriasEmision.store': { paramsTuple?: []; params?: {} }
+    'fuentesEmision.store': { paramsTuple?: []; params?: {} }
     'metodologias.store': { paramsTuple?: []; params?: {} }
     'metodologias.versiones.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'factoresEmision.importaciones.previsualizar': { paramsTuple?: []; params?: {} }
@@ -282,6 +309,9 @@ export type ScannedRoutes = {
     'tiposAgua.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'componentesHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'alcancesEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'actividadesEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'subcategoriasEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'fuentesEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'metodologias.versiones.update': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'versionId': ParamValue} }
     'metodologias.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'factoresEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

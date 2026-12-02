@@ -9,6 +9,12 @@ import {
 } from '#validators/catalogo'
 import type { HttpContext } from '@adonisjs/core/http'
 
+function numeroConsulta(valor: unknown) {
+  if (valor === undefined || valor === null || valor === '') return undefined
+  const id = Number(valor)
+  return Number.isInteger(id) && id > 0 ? id : valor
+}
+
 export default class FactoresEmisionController {
   async opciones({ serialize }: HttpContext) {
     const referencias = new ReferenciaService()
@@ -22,8 +28,8 @@ export default class FactoresEmisionController {
     const query = await request.validateUsing(listVigenciaValidator, {
       data: {
         includeInactive: bandera(request.input('includeInactive')),
-        versionId: request.input('versionId'),
-        fuenteEmisionId: request.input('fuenteEmisionId'),
+        versionId: numeroConsulta(request.input('versionId')),
+        fuenteEmisionId: numeroConsulta(request.input('fuenteEmisionId')),
       },
     })
     const factores = await new FactorEmisionService().list(

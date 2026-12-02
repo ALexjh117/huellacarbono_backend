@@ -13,6 +13,7 @@ const ActividadesController = () => import('#controllers/actividades_controller'
 const TiposAguaController = () => import('#controllers/tipos_agua_controller')
 const ComponentesHidricosController = () => import('#controllers/componentes_hidricos_controller')
 const AlcancesEmisionController = () => import('#controllers/alcances_emision_controller')
+const CatalogoEmisionController = () => import('#controllers/catalogo_emision_controller')
 const FactoresEmisionController = () => import('#controllers/factores_emision_controller')
 const ImportacionesFactorController = () => import('#controllers/importaciones_factor_controller')
 const MetodologiasController = () => import('#controllers/metodologias_controller')
@@ -387,6 +388,78 @@ router
       })
       .prefix('alcances-emision')
       .as('alcancesEmision')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('/', [CatalogoEmisionController, 'actividadesIndex'])
+          .as('index')
+          .use(middleware.permission('alcance_emision.ver'))
+        router
+          .post('/', [CatalogoEmisionController, 'actividadesStore'])
+          .as('store')
+          .use(middleware.permission('alcance_emision.crear'))
+        router
+          .get(':id', [CatalogoEmisionController, 'actividadesShow'])
+          .as('show')
+          .use(middleware.permission('alcance_emision.ver'))
+        router
+          .patch(':id', [CatalogoEmisionController, 'actividadesUpdate'])
+          .as('update')
+          .use(middleware.permission('alcance_emision.editar'))
+      })
+      .prefix('actividades-emision')
+      .as('actividadesEmision')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('/', [CatalogoEmisionController, 'subcategoriasIndex'])
+          .as('index')
+          .use(middleware.permission('alcance_emision.ver'))
+        router
+          .post('/', [CatalogoEmisionController, 'subcategoriasStore'])
+          .as('store')
+          .use(middleware.permission('alcance_emision.crear'))
+        router
+          .get(':id', [CatalogoEmisionController, 'subcategoriasShow'])
+          .as('show')
+          .use(middleware.permission('alcance_emision.ver'))
+        router
+          .patch(':id', [CatalogoEmisionController, 'subcategoriasUpdate'])
+          .as('update')
+          .use(middleware.permission('alcance_emision.editar'))
+      })
+      .prefix('subcategorias-emision')
+      .as('subcategoriasEmision')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('/', [CatalogoEmisionController, 'fuentesIndex'])
+          .as('index')
+          .use(middleware.permission('alcance_emision.ver'))
+        router
+          .post('/', [CatalogoEmisionController, 'fuentesStore'])
+          .as('store')
+          .use(middleware.permission('alcance_emision.crear'))
+        router
+          .get(':id', [CatalogoEmisionController, 'fuentesShow'])
+          .as('show')
+          .use(middleware.permission('alcance_emision.ver'))
+        router
+          .patch(':id', [CatalogoEmisionController, 'fuentesUpdate'])
+          .as('update')
+          .use(middleware.permission('alcance_emision.editar'))
+      })
+      .prefix('fuentes-emision')
+      .as('fuentesEmision')
       .use(middleware.auth())
       .use(middleware.account())
 
