@@ -15,8 +15,8 @@ import db from '@adonisjs/lucid/services/db'
  *   (`fecha_calculo` descendente), la misma regla que `/calculos-carbono/resumen`.
  *   El `id_calculo_carbono` solo desempata cálculos con la misma fecha.
  * - Sumas en PostgreSQL (NUMERIC) y transporte como texto decimal.
- * - Acceso por sede: administradores ven todas las sedes; los demás usuarios
- *   solo las sedes asignadas en `usuario_sede`. No cambia ningún permiso existente.
+ * - Acceso por sede: administradores y dueños de la organización (`id_usuario`)
+ *   ven todas las sedes; el resto solo las asignadas en `usuario_sede`.
  * - Un periodo sin cálculo, o sin resultados para los filtros, se informa con
  *   `null`, nunca con cero.
  */
@@ -169,7 +169,8 @@ export default class EstadisticasCarbonoService {
 
   /**
    * Organización accesible y sedes permitidas.
-   * Administrador: todas las sedes. Otro rol: solo las de `usuario_sede`.
+   * Administrador o dueño (`organizacion.id_usuario`): todas las sedes.
+   * Otros roles: solo las de `usuario_sede`.
    * Una organización inactiva responde igual que una no autorizada (404),
    * coherente con `organizaciones()`, que solo lista las activas.
    */
@@ -179,7 +180,7 @@ export default class EstadisticasCarbonoService {
 
     const organizacion = (await db
       .from('organizacion')
-      .select('id_organizacion', 'nombre')
+      .select('id_organizacion', 'nombre', 'id_usuario')
       .where('id_organizacion', organizacionId)
       .where('estado', true)
       .first()) as Fila | null
@@ -197,7 +198,8 @@ export default class EstadisticasCarbonoService {
       activa: Boolean(fila.estado),
     }))
 
-    if (autorizadas === null) {
+    const esDueno = Number(organizacion.id_usuario) === usuarioId
+    if (autorizadas === null || esDueno) {
       return {
         organizacion: { id: organizacionId, nombre: String(organizacion.nombre) },
         tipo: 'TOTAL',

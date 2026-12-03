@@ -589,6 +589,39 @@ test.group('Estadísticas de carbono', (group) => {
     listaInvalida.assertStatus(422)
   })
 
+  test('el dueño de la organización ve todas las sedes sin usuario_sede', async ({
+    client,
+    assert,
+  }) => {
+    const dueno = await prepararCuenta(
+      client,
+      'dueno.org.estadisticas@huellacarbono.test',
+      'RESPONSABLE_AMBIENTAL'
+    )
+    await habilitarPermisos('RESPONSABLE_AMBIENTAL', ['calculo_carbono.ver'])
+    const datos = await escenario(dueno.usuario.id, 'due')
+    datos.organizacion.usuarioId = dueno.usuario.id
+    await datos.organizacion.save()
+    await calcular(client, dueno.token, datos)
+
+    const opciones = await client
+      .get(`/api/v1/calculos-carbono/estadisticas/opciones?organizacionId=${datos.organizacion.id}`)
+      .bearerToken(dueno.token)
+    opciones.assertStatus(200)
+    const valores = data<Opciones>(opciones)
+    assert.equal(valores.acceso.tipo, 'TOTAL')
+    assert.deepEqual(
+      valores.sedes.map((sede) => sede.id).sort(),
+      [datos.sedeA.id, datos.sedeB.id].sort()
+    )
+
+    const response = await client.get(url(datos.organizacion.id)).bearerToken(dueno.token)
+    response.assertStatus(200)
+    const estadisticas = data<Estadisticas>(response)
+    assert.equal(estadisticas.acceso.tipo, 'TOTAL')
+    assert.equal(estadisticas.indicadores.totalKgCo2e, '2500')
+  })
+
   test('una organización inactiva no devuelve opciones ni estadísticas', async ({
     client,
     assert,
