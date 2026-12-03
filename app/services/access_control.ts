@@ -26,9 +26,9 @@ export async function assertCan(userId: number, code: PermissionCode) {
 }
 
 /**
- * Returns the organizations reachable through a user's assigned sites.
- * Active administrators retain the existing global-administration behavior.
- * A null result means global scope; an empty array means no organization access.
+ * Organizaciones visibles para el usuario: las que le pertenecen (id_usuario)
+ * y las alcanzables por sedes asignadas (usuario_sede).
+ * ADMINISTRADOR conserva alcance global (null). Un array vacío = sin acceso.
  */
 export async function obtenerOrganizacionesAutorizadas(userId: number): Promise<number[] | null> {
   const user = await Usuario.query()
@@ -42,14 +42,24 @@ export async function obtenerOrganizacionesAutorizadas(userId: number): Promise<
 
   if (user.roles.some((role) => role.nombre === 'ADMINISTRADOR')) return null
 
-  const rows = await db
+  const propias = await db
+    .from('organizacion')
+    .where('id_usuario', userId)
+    .select('id_organizacion')
+
+  const porSede = await db
     .from('usuario_sede as usuario_sede')
     .join('sede', 'sede.id_sede', 'usuario_sede.id_sede')
     .where('usuario_sede.id_usuario', userId)
     .distinct('sede.id_organizacion')
     .select('sede.id_organizacion')
 
-  return rows.map((row) => Number(row.id_organizacion))
+  return [
+    ...new Set([
+      ...propias.map((fila) => Number(fila.id_organizacion)),
+      ...porSede.map((fila) => Number(fila.id_organizacion)),
+    ]),
+  ]
 }
 
 export async function exigirAccesoOrganizacion(userId: number, organizacionId: number) {

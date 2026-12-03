@@ -66,9 +66,9 @@ export default class OrganizacionesController {
     return serialize(OrganizacionTransformer.transform(organizacion))
   }
 
-  async store({ request, serialize }: HttpContext) {
+  async store({ auth, request, serialize }: HttpContext) {
     const payload = await request.validateUsing(createOrganizacionValidator)
-    const organizacion = await new OrganizacionService().create(payload)
+    const organizacion = await new OrganizacionService().create(auth.getUserOrFail().id, payload)
     return serialize(OrganizacionTransformer.transform(organizacion))
   }
 

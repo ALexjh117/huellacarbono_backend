@@ -224,11 +224,11 @@ router
         router
           .get(':id/periodos', [PeriodosMedicionController, 'index'])
           .as('periodos.index')
-          .use(middleware.permission('organizacion.ver'))
+          .use(middleware.permission('periodo.ver'))
         router
           .post(':id/periodos', [PeriodosMedicionController, 'store'])
           .as('periodos.store')
-          .use(middleware.permission('organizacion.editar'))
+          .use(middleware.permission('periodo.crear'))
         router
           .get(':id', [OrganizacionesController, 'show'])
           .as('show')
@@ -248,7 +248,7 @@ router
         router
           .patch(':id', [PeriodosMedicionController, 'update'])
           .as('update')
-          .use(middleware.permission('organizacion.editar'))
+          .use(middleware.permission('periodo.editar'))
       })
       .prefix('periodos')
       .as('periodos')

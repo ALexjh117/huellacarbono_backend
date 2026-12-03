@@ -178,7 +178,14 @@ test.group('Centros, propiedad y periodos', (group) => {
       .put(`/api/v1/roles/${perfilId}/permissions`)
       .bearerToken(tokenCentro)
       .json({
-        codes: ['organizacion.ver', 'organizacion.crear', 'organizacion.editar'],
+        codes: [
+          'organizacion.ver',
+          'organizacion.crear',
+          'organizacion.editar',
+          'periodo.ver',
+          'periodo.crear',
+          'periodo.editar',
+        ],
       })
     permisos.assertStatus(200)
 
@@ -242,6 +249,9 @@ test.group('Centros, propiedad y periodos', (group) => {
           'organizacion.ver',
           'organizacion.crear',
           'organizacion.editar',
+          'periodo.ver',
+          'periodo.crear',
+          'periodo.editar',
           'calculo_carbono.ver',
         ],
       })

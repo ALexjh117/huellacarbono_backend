@@ -106,17 +106,18 @@ export default class OrganizacionService {
     return organizacion
   }
 
-  async create(payload: OrganizacionPayload) {
+  async create(usuarioId: number, payload: OrganizacionPayload) {
     const municipioId = payload.municipioId!
     const nombre = payload.nombre!.trim()
     const nombreCorto = limpiar(payload.nombreCorto) ?? null
 
     await this.assertMunicipioActivo(municipioId)
-    await this.assertNombreLibre(municipioId, nombre)
-    await this.assertCortoLibre(municipioId, nombreCorto)
+    await this.assertNombreLibre(usuarioId, municipioId, nombre)
+    await this.assertCortoLibre(usuarioId, municipioId, nombreCorto)
 
     try {
       const organizacion = await Organizacion.create({
+        usuarioId,
         municipioId,
         nombre,
         nombreCorto,
@@ -133,7 +134,7 @@ export default class OrganizacionService {
         representanteTelefono: limpiar(payload.representanteTelefono) ?? null,
         estado: true,
       })
-      return await this.show(organizacion.id)
+      return await this.show(organizacion.id, usuarioId)
     } catch (error) {
       rethrowDatabaseError(error, 'No se pudo crear la organización')
     }
@@ -163,6 +164,7 @@ export default class OrganizacionService {
       }
     }
 
+    const duenoId = organizacion.usuarioId ?? usuarioId
     const municipioId = payload.municipioId ?? organizacion.municipioId
     const nombre = payload.nombre?.trim() ?? organizacion.nombre
     const nombreCorto =
@@ -174,10 +176,10 @@ export default class OrganizacionService {
       await this.assertMunicipioActivo(municipioId)
     }
     if (payload.nombre !== undefined || payload.municipioId !== undefined) {
-      await this.assertNombreLibre(municipioId, nombre, organizacion.id)
+      await this.assertNombreLibre(duenoId, municipioId, nombre, organizacion.id)
     }
     if (payload.nombreCorto !== undefined || payload.municipioId !== undefined) {
-      await this.assertCortoLibre(municipioId, nombreCorto, organizacion.id)
+      await this.assertCortoLibre(duenoId, municipioId, nombreCorto, organizacion.id)
     }
 
     if (payload.municipioId !== undefined) organizacion.municipioId = municipioId
@@ -238,8 +240,14 @@ export default class OrganizacionService {
     }
   }
 
-  private async assertNombreLibre(municipioId: number, nombre: string, exceptoId?: number) {
+  private async assertNombreLibre(
+    usuarioId: number,
+    municipioId: number,
+    nombre: string,
+    exceptoId?: number
+  ) {
     const consulta = Organizacion.query()
+      .where('usuarioId', usuarioId)
       .where('municipioId', municipioId)
       .whereRaw('lower(nombre) = lower(?)', [nombre])
 
@@ -254,6 +262,7 @@ export default class OrganizacionService {
   }
 
   private async assertCortoLibre(
+    usuarioId: number,
     municipioId: number,
     nombreCorto: string | null,
     exceptoId?: number
@@ -261,6 +270,7 @@ export default class OrganizacionService {
     if (!nombreCorto) return
 
     const consulta = Organizacion.query()
+      .where('usuarioId', usuarioId)
       .where('municipioId', municipioId)
       .whereRaw('lower(nombre_corto) = lower(?)', [nombreCorto])
 
