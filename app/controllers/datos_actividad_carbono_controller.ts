@@ -192,6 +192,12 @@ export default class DatosActividadCarbonoController {
         code: 'E_VALIDATION',
       })
     }
+    if (archivo.hasErrors) {
+      throw new Exception(archivo.errors[0]?.message ?? 'El archivo de soporte no es válido', {
+        status: 422,
+        code: 'E_VALIDATION',
+      })
+    }
     const dato = await new DatoActividadCarbonoService().guardarSoporte(
       resourceId(params.id),
       auth.getUserOrFail().id,

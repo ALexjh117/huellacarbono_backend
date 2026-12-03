@@ -725,13 +725,22 @@ export default class DatoActividadCarbonoService {
       })
     }
 
-    const ext = (archivo.extname ?? '').toLowerCase()
+    const nombreCliente = (archivo.clientName ?? '').trim()
+    const ext =
+      (archivo.extname ?? '').toLowerCase() ||
+      (nombreCliente.toLowerCase().endsWith('.pdf') ? 'pdf' : '')
     const mimeCompleto =
       archivo.type && archivo.subtype
         ? `${archivo.type}/${archivo.subtype}`
         : (archivo.type ?? '')
     const mime = mimeCompleto.toLowerCase()
-    if (ext !== 'pdf' || (mime && !SOPORTE_MIME.has(mime) && mime !== 'pdf')) {
+    const mimeOk =
+      !mime ||
+      SOPORTE_MIME.has(mime) ||
+      mime === 'pdf' ||
+      mime === 'application/octet-stream' ||
+      mime === 'application/x-pdf'
+    if (ext !== 'pdf' || !mimeOk) {
       throw new Exception('Solo se admiten archivos PDF como soporte', {
         status: 422,
         code: 'E_VALIDATION',
@@ -741,16 +750,24 @@ export default class DatoActividadCarbonoService {
     const carpeta = app.makePath(SOPORTE_DIR)
     await mkdir(carpeta, { recursive: true })
     const nombreGuardado = `${dato.id}-${randomUUID()}.pdf`
-    await archivo.move(carpeta, { name: nombreGuardado, overwrite: true })
+    try {
+      await archivo.move(carpeta, { name: nombreGuardado, overwrite: true })
+    } catch (error) {
+      const detalle = error instanceof Error ? error.message : 'error al mover el archivo'
+      throw new Exception(`No fue posible guardar el archivo de soporte (${detalle})`, {
+        status: 500,
+        code: 'E_UPLOAD',
+      })
+    }
     if (archivo.hasErrors || !archivo.fileName) {
-      throw new Exception('No fue posible guardar el archivo de soporte', {
+      throw new Exception('No fue posible guardar el archivo de soporte en el servidor', {
         status: 500,
         code: 'E_UPLOAD',
       })
     }
 
     const rutaAnterior = dato.soporteRuta
-    dato.soporteNombre = limpiar(archivo.clientName)?.slice(0, 255) ?? 'soporte.pdf'
+    dato.soporteNombre = limpiar(nombreCliente)?.slice(0, 255) ?? 'soporte.pdf'
     dato.soporteRuta = nombreGuardado
     dato.soporteMime = 'application/pdf'
     dato.soporteTamano = archivo.size

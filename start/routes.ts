@@ -609,7 +609,8 @@ router
         router
           .post(':id/soporte', [DatosActividadCarbonoController, 'subirSoporte'])
           .as('subirSoporte')
-          .use(middleware.permission('dato_actividad_carbono.editar'))
+          // Misma capacidad que registrar el papel: el PDF se adjunta al crear.
+          .use(middleware.permission('dato_actividad_carbono.crear'))
         router
           .get(':id/soporte', [DatosActividadCarbonoController, 'descargarSoporte'])
           .as('descargarSoporte')
