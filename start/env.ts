@@ -31,6 +31,11 @@ export default await Env.create(new URL('../', import.meta.url), {
   DB_USER: Env.schema.string.optional(),
   DB_PASSWORD: Env.schema.string.optional(),
   DB_DATABASE: Env.schema.string.optional(),
+  // true para Supabase / hosts que exigen TLS
+  DB_SSL: Env.schema.boolean.optional(),
+
+  // Orígenes del frontend en producción, separados por coma
+  CORS_ORIGIN: Env.schema.string.optional(),
 
   // Aislada de DB_* para que NODE_ENV=test nunca herede la conexión local normal.
   TEST_DB_HOST: Env.schema.string.optional({ format: 'host' }),

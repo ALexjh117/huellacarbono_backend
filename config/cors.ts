@@ -1,5 +1,6 @@
 import app from '@adonisjs/core/services/app'
 import { defineConfig } from '@adonisjs/cors'
+import env from '#start/env'
 
 /**
  * Configuration options to tweak the CORS policy. The following
@@ -7,6 +8,22 @@ import { defineConfig } from '@adonisjs/cors'
  *
  * https://docs.adonisjs.com/guides/security/cors
  */
+function resolveCorsOrigin(): boolean | string[] {
+  if (app.inDev) {
+    return true
+  }
+
+  const raw = env.get('CORS_ORIGIN')
+  if (!raw) {
+    return []
+  }
+
+  return raw
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+}
+
 const corsConfig = defineConfig({
   /**
    * Enable or disable CORS handling globally.
@@ -15,10 +32,9 @@ const corsConfig = defineConfig({
 
   /**
    * In development, allow every origin to simplify local front/backend setup.
-   * In production, keep an explicit allowlist (empty by default, so no
-   * cross-origin browser access is allowed until configured).
+   * In production, use CORS_ORIGIN (comma-separated allowlist).
    */
-  origin: app.inDev ? true : [],
+  origin: resolveCorsOrigin(),
 
   /**
    * HTTP methods accepted for cross-origin requests.
