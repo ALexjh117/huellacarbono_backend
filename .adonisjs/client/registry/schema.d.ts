@@ -1477,6 +1477,45 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['destroy']>>>
     }
   }
+  'registroActividad.subirSoporte': {
+    methods: ["POST"]
+    pattern: '/api/v1/activity-data/:id/soporte'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['subirSoporte']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['subirSoporte']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['subirSoporte']>>>
+    }
+  }
+  'registroActividad.descargarSoporte': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/activity-data/:id/soporte'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['descargarSoporte']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['descargarSoporte']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['descargarSoporte']>>>
+    }
+  }
+  'registroActividad.eliminarSoporte': {
+    methods: ["DELETE"]
+    pattern: '/api/v1/activity-data/:id/soporte'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['eliminarSoporte']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['eliminarSoporte']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/registro_actividad_controller').default['eliminarSoporte']>>>
+    }
+  }
   'calculosCarbono.opciones': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/calculos-carbono/opciones'
@@ -1618,6 +1657,149 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/calculos_carbono_controller').default['show']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/calculos_carbono_controller').default['show']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/calculos_carbono_controller').default['show']>>>
+    }
+  }
+  'asistenteLexico.vigente': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/asistente/lexico'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['vigente']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['vigente']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['vigente']>>>
+    }
+  }
+  'asistenteLexico.opciones': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/asistente/lexico/opciones'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['opciones']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['opciones']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['opciones']>>>
+    }
+  }
+  'asistenteLexico.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/asistente/lexico/terminos'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/asistente_lexico').listLexicoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'asistenteLexico.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/asistente/lexico/terminos'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/asistente_lexico').createTerminoValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/asistente_lexico').createTerminoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'asistenteLexico.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/asistente/lexico/terminos/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/asistente_lexico').updateTerminoValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/asistente_lexico').updateTerminoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'asistenteLexico.destroy': {
+    methods: ["DELETE"]
+    pattern: '/api/v1/asistente/lexico/terminos/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['destroy']>>>
+    }
+  }
+  'asistenteLexico.importar': {
+    methods: ["POST"]
+    pattern: '/api/v1/asistente/lexico/importaciones'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/asistente_lexico').importarLexicoValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/asistente_lexico').importarLexicoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['importar']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['importar']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_lexico_controller').default['importar']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'asistenteLexico.noReconocidos.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/asistente/lexico/no-reconocidos'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/asistente_lexico').registrarNoReconocidoValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/asistente_lexico').registrarNoReconocidoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'asistenteLexico.noReconocidos.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/asistente/lexico/no-reconocidos'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/asistente_lexico').listNoReconocidosValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'asistenteLexico.noReconocidos.resolver': {
+    methods: ["POST"]
+    pattern: '/api/v1/asistente/lexico/no-reconocidos/:id/resolver'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/asistente_lexico').resolverNoReconocidoValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/asistente_lexico').resolverNoReconocidoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['resolver']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['resolver']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['resolver']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'asistenteLexico.noReconocidos.descartar': {
+    methods: ["POST"]
+    pattern: '/api/v1/asistente/lexico/no-reconocidos/:id/descartar'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['descartar']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['descartar']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/asistente_no_reconocidos_controller').default['descartar']>>>
     }
   }
 }

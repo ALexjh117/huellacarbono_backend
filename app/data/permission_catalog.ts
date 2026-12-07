@@ -81,6 +81,13 @@ export const PERMISSIONS = [
   { code: 'dato_actividad.crear', name: 'Crear datos de actividad', roles: [ADMIN] },
   { code: 'dato_actividad.editar', name: 'Actualizar datos de actividad', roles: [ADMIN] },
   { code: 'dato_actividad.eliminar', name: 'Eliminar datos de actividad', roles: [ADMIN] },
+  { code: 'asistente_lexico.ver', name: 'Ver léxico del asistente', roles: [ADMIN] },
+  {
+    code: 'asistente_lexico.crear',
+    name: 'Crear e importar términos del asistente',
+    roles: [ADMIN],
+  },
+  { code: 'asistente_lexico.editar', name: 'Actualizar términos del asistente', roles: [ADMIN] },
   { code: 'regional.ver', name: 'Ver regionales', roles: [ADMIN] },
   { code: 'regional.crear', name: 'Crear regionales', roles: [ADMIN] },
   { code: 'regional.editar', name: 'Actualizar regionales', roles: [ADMIN] },

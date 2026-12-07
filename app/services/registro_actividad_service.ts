@@ -313,6 +313,13 @@ export default class RegistroActividadService {
       quantity: String(dato.cantidad),
       whatToCopy: dato.queSeCopia ?? '',
       document: dato.fuenteDato ?? '',
+      soporte: dato.soporteRuta
+        ? {
+            nombre: dato.soporteNombre ?? 'soporte.pdf',
+            mime: dato.soporteMime ?? 'application/pdf',
+            tamano: dato.soporteTamano,
+          }
+        : null,
       status: dato.estadoRegistro,
       dataDate: fechaTexto(dato.fechaDato),
       registeredBy: dato.usuarioRegistro

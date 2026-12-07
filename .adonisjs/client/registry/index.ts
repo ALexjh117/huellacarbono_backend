@@ -686,6 +686,24 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"activity-data"],[1,"id"]],
     types: placeholder as Registry['registroActividad.destroy']['types'],
   },
+  'registroActividad.subirSoporte': {
+    methods: ["POST"],
+    pattern: '/api/v1/activity-data/:id/soporte',
+    tokens: [[0,"api"],[0,"v1"],[0,"activity-data"],[1,"id"],[0,"soporte"]],
+    types: placeholder as Registry['registroActividad.subirSoporte']['types'],
+  },
+  'registroActividad.descargarSoporte': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/activity-data/:id/soporte',
+    tokens: [[0,"api"],[0,"v1"],[0,"activity-data"],[1,"id"],[0,"soporte"]],
+    types: placeholder as Registry['registroActividad.descargarSoporte']['types'],
+  },
+  'registroActividad.eliminarSoporte': {
+    methods: ["DELETE"],
+    pattern: '/api/v1/activity-data/:id/soporte',
+    tokens: [[0,"api"],[0,"v1"],[0,"activity-data"],[1,"id"],[0,"soporte"]],
+    types: placeholder as Registry['registroActividad.eliminarSoporte']['types'],
+  },
   'calculosCarbono.opciones': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/calculos-carbono/opciones',
@@ -751,6 +769,72 @@ const routes = {
     pattern: '/api/v1/calculos-carbono/:id',
     tokens: [[0,"api"],[0,"v1"],[0,"calculos-carbono"],[1,"id"]],
     types: placeholder as Registry['calculosCarbono.show']['types'],
+  },
+  'asistenteLexico.vigente': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/asistente/lexico',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"]],
+    types: placeholder as Registry['asistenteLexico.vigente']['types'],
+  },
+  'asistenteLexico.opciones': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/asistente/lexico/opciones',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"opciones"]],
+    types: placeholder as Registry['asistenteLexico.opciones']['types'],
+  },
+  'asistenteLexico.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/asistente/lexico/terminos',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"terminos"]],
+    types: placeholder as Registry['asistenteLexico.index']['types'],
+  },
+  'asistenteLexico.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/asistente/lexico/terminos',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"terminos"]],
+    types: placeholder as Registry['asistenteLexico.store']['types'],
+  },
+  'asistenteLexico.update': {
+    methods: ["PATCH"],
+    pattern: '/api/v1/asistente/lexico/terminos/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"terminos"],[1,"id"]],
+    types: placeholder as Registry['asistenteLexico.update']['types'],
+  },
+  'asistenteLexico.destroy': {
+    methods: ["DELETE"],
+    pattern: '/api/v1/asistente/lexico/terminos/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"terminos"],[1,"id"]],
+    types: placeholder as Registry['asistenteLexico.destroy']['types'],
+  },
+  'asistenteLexico.importar': {
+    methods: ["POST"],
+    pattern: '/api/v1/asistente/lexico/importaciones',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"importaciones"]],
+    types: placeholder as Registry['asistenteLexico.importar']['types'],
+  },
+  'asistenteLexico.noReconocidos.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/asistente/lexico/no-reconocidos',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"no-reconocidos"]],
+    types: placeholder as Registry['asistenteLexico.noReconocidos.store']['types'],
+  },
+  'asistenteLexico.noReconocidos.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/asistente/lexico/no-reconocidos',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"no-reconocidos"]],
+    types: placeholder as Registry['asistenteLexico.noReconocidos.index']['types'],
+  },
+  'asistenteLexico.noReconocidos.resolver': {
+    methods: ["POST"],
+    pattern: '/api/v1/asistente/lexico/no-reconocidos/:id/resolver',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"no-reconocidos"],[1,"id"],[0,"resolver"]],
+    types: placeholder as Registry['asistenteLexico.noReconocidos.resolver']['types'],
+  },
+  'asistenteLexico.noReconocidos.descartar': {
+    methods: ["POST"],
+    pattern: '/api/v1/asistente/lexico/no-reconocidos/:id/descartar',
+    tokens: [[0,"api"],[0,"v1"],[0,"asistente"],[0,"lexico"],[0,"no-reconocidos"],[1,"id"],[0,"descartar"]],
+    types: placeholder as Registry['asistenteLexico.noReconocidos.descartar']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 

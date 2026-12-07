@@ -1,0 +1,707 @@
+termino,fuente,entidades,confianza
+televisor,electricidad,todas,alta
+televisores,electricidad,todas,alta
+television,electricidad,todas,alta
+tv,electricidad,todas,alta
+tele ,electricidad,todas,alta
+nevera,electricidad,todas,alta
+neveras,electricidad,todas,alta
+refrigerador,electricidad,todas,alta
+heladera,electricidad,todas,alta
+congelador,electricidad,todas,alta
+lavadora,electricidad,todas,alta
+lavadoras,electricidad,todas,alta
+lavavajillas,electricidad,todas,alta
+secadora de ropa,electricidad,todas,media
+microondas,electricidad,todas,alta
+licuadora,electricidad,todas,alta
+batidora,electricidad,todas,alta
+cafetera,electricidad,todas,alta
+tostadora,electricidad,todas,alta
+hervidor,electricidad,todas,alta
+olla arrocera,electricidad,todas,alta
+freidora,electricidad,todas,alta
+extractor de olores,electricidad,todas,alta
+campana extractora,electricidad,todas,alta
+plancha,electricidad,todas,alta
+aspiradora,electricidad,todas,alta
+ventilador,electricidad,todas,alta
+ventiladores,electricidad,todas,alta
+bombillo,electricidad,todas,alta
+bombillos,electricidad,todas,alta
+bombilla,electricidad,todas,alta
+lampara,electricidad,todas,alta
+lamparas,electricidad,todas,alta
+luminaria,electricidad,todas,alta
+luminarias,electricidad,todas,alta
+led,electricidad,todas,media
+alumbrado,electricidad,todas,alta
+iluminacion,electricidad,todas,alta
+luces,electricidad,todas,media
+consola,electricidad,hogar,alta
+videojuegos,electricidad,hogar,alta
+playstation,electricidad,hogar,alta
+xbox,electricidad,hogar,alta
+parlante,electricidad,todas,alta
+parlantes,electricidad,todas,alta
+equipo de sonido,electricidad,todas,alta
+sonido,electricidad,proyecto,alta
+ducha electrica,electricidad,todas,alta
+calentador electrico,electricidad,todas,alta
+estufa electrica,electricidad,todas,alta
+estufa de induccion,electricidad,todas,alta
+induccion,electricidad,hogar,media
+cargador,electricidad,todas,media
+celular,electricidad,hogar,media
+celulares,electricidad,todas,media
+tablet,electricidad,todas,media
+computador,electricidad,todas,alta
+computadores,electricidad,todas,alta
+computadora,electricidad,todas,alta
+computadoras,electricidad,todas,alta
+portatil,electricidad,todas,alta
+portatiles,electricidad,todas,alta
+laptop,electricidad,todas,alta
+laptops,electricidad,todas,alta
+pc,electricidad,todas,alta
+monitor,electricidad,todas,alta
+monitores,electricidad,todas,alta
+impresora,electricidad,todas,alta
+impresoras,electricidad,todas,alta
+fotocopiadora,electricidad,todas,alta
+fotocopiadoras,electricidad,todas,alta
+escaner,electricidad,todas,alta
+proyector,electricidad,todas,alta
+proyectores,electricidad,todas,alta
+video beam,electricidad,todas,alta
+videobeam,electricidad,todas,alta
+tablero digital,electricidad,todas,alta
+pantallas,electricidad,todas,media
+servidor,electricidad,todas,alta
+servidores,electricidad,todas,alta
+data center,electricidad,todas,alta
+centro de datos,electricidad,todas,alta
+sala de computo,electricidad,todas,alta
+salas de computo,electricidad,todas,alta
+sala de sistemas,electricidad,todas,alta
+router,electricidad,todas,alta
+wifi,electricidad,todas,media
+camaras de seguridad,electricidad,todas,alta
+cctv,electricidad,todas,alta
+alarma,electricidad,todas,media
+ascensor,electricidad,todas,alta
+ascensores,electricidad,todas,alta
+elevador,electricidad,todas,alta
+escalera electrica,electricidad,todas,alta
+escaleras electricas,electricidad,todas,alta
+bomba de agua,electricidad,todas,alta
+motobomba,electricidad,todas,media
+bombas,electricidad,empresa|organizacion,media
+hidroflo,electricidad,todas,alta
+hidropack,electricidad,todas,alta
+piscina,electricidad,todas,media
+compresor,electricidad,empresa|organizacion,alta
+compresores,electricidad,empresa|organizacion,alta
+aire comprimido,electricidad,empresa|organizacion,alta
+soldadora,electricidad,empresa|organizacion,alta
+torno,electricidad,empresa,alta
+tornos,electricidad,empresa,alta
+fresadora,electricidad,empresa,alta
+taladro,electricidad,todas,media
+sierra electrica,electricidad,todas,alta
+sierra circular,electricidad,empresa,alta
+cepilladora,electricidad,empresa,alta
+router cnc,electricidad,empresa,alta
+cnc,electricidad,empresa,alta
+maquina de coser,electricidad,empresa,alta
+maquinas de coser,electricidad,empresa,alta
+cortadora,electricidad,empresa,media
+banda transportadora,electricidad,empresa,alta
+bandas transportadoras,electricidad,empresa,alta
+montacargas electrico,electricidad,empresa,alta
+motor electrico,electricidad,empresa,alta
+motores electricos,electricidad,empresa,alta
+maquinaria electrica,electricidad,empresa|organizacion,alta
+equipos electricos,electricidad,todas,alta
+electrodomesticos,electricidad,todas,alta
+electrodomestico,electricidad,todas,alta
+aparatos electricos,electricidad,todas,alta
+aparatos electronicos,electricidad,todas,alta
+equipos electronicos,electricidad,todas,alta
+bicicleta electrica,electricidad,todas,alta
+patineta electrica,electricidad,todas,alta
+scooter electrico,electricidad,todas,alta
+carro electrico,electricidad,todas,alta
+vehiculo electrico,electricidad,todas,alta
+vehiculos electricos,electricidad,todas,alta
+moto electrica,electricidad,todas,alta
+bus electrico,electricidad,todas,alta
+buses electricos,electricidad,todas,alta
+punto de carga,electricidad,todas,alta
+estacion de carga,electricidad,todas,alta
+paneles solares,electricidad,todas,alta
+panel solar,electricidad,todas,alta
+energia solar,electricidad,todas,alta
+subestacion,electricidad,empresa|organizacion,alta
+transformador,electricidad,empresa|organizacion,alta
+contador de energia,electricidad,todas,alta
+factura de energia,electricidad,todas,alta
+recibo de energia,electricidad,todas,alta
+recibo de luz,electricidad,todas,alta
+factura de luz,electricidad,todas,alta
+codensa,electricidad,todas,alta
+epm,electricidad,todas,media
+enel,electricidad,todas,media
+celsia,electricidad,todas,media
+air-e,electricidad,todas,media
+electrificadora,electricidad,todas,alta
+aulas,electricidad,organizacion,media
+salones,electricidad,organizacion,media
+laboratorio,electricidad,empresa|organizacion,media
+laboratorios,electricidad,empresa|organizacion,media
+biblioteca,electricidad,organizacion,media
+coliseo,electricidad,organizacion,media
+auditorio,electricidad,organizacion|proyecto,media
+oficinas,electricidad,empresa|organizacion,media
+oficina,electricidad,empresa|organizacion,media
+bodega,electricidad,empresa,media
+bodegas,electricidad,empresa,media
+planta de produccion,electricidad,empresa,media
+sede,electricidad,organizacion,media
+sedes,electricidad,organizacion,media
+tarima,electricidad,proyecto,media
+escenario,electricidad,proyecto,media
+luces y sonido,electricidad,proyecto,alta
+pantallas led,electricidad,proyecto,alta
+carro,vehiculos,todas,alta
+carros,vehiculos,todas,alta
+auto,vehiculos,todas,media
+autos,vehiculos,todas,media
+automovil,vehiculos,todas,alta
+automoviles,vehiculos,todas,alta
+camioneta,vehiculos,todas,alta
+camionetas,vehiculos,todas,alta
+pickup,vehiculos,todas,alta
+pick up,vehiculos,todas,alta
+camion,vehiculos,todas,alta
+camiones,vehiculos,todas,alta
+furgon,vehiculos,todas,alta
+furgones,vehiculos,todas,alta
+furgoneta,vehiculos,todas,alta
+van,vehiculos,todas,media
+volqueta,vehiculos,empresa|organizacion,alta
+volquetas,vehiculos,empresa|organizacion,alta
+tractocamion,vehiculos,empresa,alta
+tractomula,vehiculos,empresa,alta
+tractomulas,vehiculos,empresa,alta
+moto,vehiculos,todas,alta
+motos,vehiculos,todas,alta
+motocicleta,vehiculos,todas,alta
+motocicletas,vehiculos,todas,alta
+mototaxi,vehiculos,todas,alta
+bus,vehiculos,todas,alta
+buses,vehiculos,todas,alta
+buseta,vehiculos,todas,alta
+busetas,vehiculos,todas,alta
+microbus,vehiculos,todas,alta
+bus escolar,vehiculos,organizacion,alta
+buses escolares,vehiculos,organizacion,alta
+ruta escolar,vehiculos,organizacion,media
+rutas escolares,vehiculos,organizacion,media
+ambulancia,vehiculos,organizacion|empresa,alta
+ambulancias,vehiculos,organizacion|empresa,alta
+patrulla,vehiculos,organizacion,alta
+patrullas,vehiculos,organizacion,alta
+vehiculo oficial,vehiculos,organizacion,alta
+vehiculos oficiales,vehiculos,organizacion,alta
+parque automotor,vehiculos,organizacion|empresa,alta
+flotilla,vehiculos,empresa|organizacion,alta
+flota propia,vehiculos,empresa|organizacion,alta
+retroexcavadora,vehiculos,empresa|organizacion,alta
+excavadora,vehiculos,empresa|organizacion,alta
+bulldozer,vehiculos,empresa|organizacion,alta
+cargador frontal,vehiculos,empresa|organizacion,alta
+montacargas,vehiculos,empresa,media
+montacarga,vehiculos,empresa,media
+tractor,vehiculos,empresa|organizacion,alta
+tractores,vehiculos,empresa|organizacion,alta
+cosechadora,vehiculos,empresa,alta
+maquinaria agricola,vehiculos,empresa,alta
+maquinaria pesada,combustion_fija,empresa|organizacion,media
+lancha,vehiculos,todas,alta
+lanchas,vehiculos,todas,alta
+embarcacion,vehiculos,todas,alta
+embarcaciones,vehiculos,todas,alta
+barco,vehiculos,empresa,alta
+barcos,vehiculos,empresa,alta
+helicoptero,vehiculos,empresa|organizacion,alta
+gasolina,vehiculos,todas,media
+tanqueo,vehiculos,todas,media
+tanqueamos,vehiculos,todas,media
+tanqueamos el carro,vehiculos,todas,alta
+renting,vehiculos,todas,media
+leasing de vehiculos,vehiculos,todas,media
+vehiculos alquilados,vehiculos,todas,media
+vehiculo particular,vehiculos,todas,alta
+carro particular,vehiculos,hogar,alta
+carro propio,vehiculos,todas,alta
+moto propia,vehiculos,todas,alta
+gas natural,combustion_fija,todas,alta
+gas natural vehicular,vehiculos,todas,media
+gnv,vehiculos,todas,media
+gas de cilindro,combustion_fija,todas,alta
+gas en cilindro,combustion_fija,todas,alta
+cilindro de gas,combustion_fija,todas,alta
+cilindros de gas,combustion_fija,todas,alta
+pipeta,combustion_fija,todas,alta
+pipetas,combustion_fija,todas,alta
+pipeta de gas,combustion_fija,todas,alta
+gas propano,combustion_fija,todas,alta
+gas domiciliario,combustion_fija,todas,alta
+gas de red,combustion_fija,todas,alta
+gas licuado,combustion_fija,todas,alta
+estufa de gas,combustion_fija,todas,alta
+estufa a gas,combustion_fija,todas,alta
+cocina a gas,combustion_fija,todas,alta
+cocina de gas,combustion_fija,todas,alta
+gasodomestico,combustion_fija,todas,alta
+gasodomesticos,combustion_fija,todas,alta
+calentador de agua,combustion_fija,todas,media
+calentador a gas,combustion_fija,todas,alta
+calentador de paso,combustion_fija,hogar,alta
+secadora a gas,combustion_fija,todas,alta
+lena,combustion_fija,todas,alta
+fogon,combustion_fija,todas,alta
+fogones,combustion_fija,todas,alta
+fogon de lena,combustion_fija,todas,alta
+chimenea,combustion_fija,todas,alta
+carbon,combustion_fija,todas,media
+carbon vegetal,combustion_fija,todas,alta
+carbon mineral,combustion_fija,empresa|organizacion,alta
+asadero,combustion_fija,todas,media
+parrilla,combustion_fija,todas,media
+biomasa,combustion_fija,empresa|organizacion,alta
+pellets,combustion_fija,empresa|organizacion,alta
+bagazo,combustion_fija,empresa,alta
+cascarilla,combustion_fija,empresa,media
+cuesco,combustion_fija,empresa,media
+caldera,combustion_fija,empresa|organizacion,alta
+calderas,combustion_fija,empresa|organizacion,alta
+calderin,combustion_fija,empresa|organizacion,alta
+horno,combustion_fija,todas,alta
+hornos,combustion_fija,todas,alta
+horno de gas,combustion_fija,todas,alta
+horno de panaderia,combustion_fija,empresa,alta
+panaderia,combustion_fija,empresa,media
+secador,combustion_fija,empresa,media
+planta electrica,combustion_fija,todas,alta
+planta de emergencia,combustion_fija,todas,alta
+plantas de emergencia,combustion_fija,todas,alta
+planta diesel,combustion_fija,todas,alta
+grupo electrogeno,combustion_fija,todas,alta
+generador,combustion_fija,todas,alta
+generadores,combustion_fija,todas,alta
+diesel,combustion_fija,todas,alta
+acpm,combustion_fija,todas,alta
+fuel oil,combustion_fija,empresa|organizacion,alta
+combustoleo,combustion_fija,empresa|organizacion,alta
+queroseno,combustion_fija,todas,alta
+incinerador,combustion_fija,empresa|organizacion,alta
+incineracion,combustion_fija,empresa|organizacion,media
+soplete,combustion_fija,empresa,alta
+acetileno,combustion_fija,empresa,alta
+soldadura,combustion_fija,empresa,media
+quema,combustion_fija,empresa|organizacion,media
+quemador,combustion_fija,empresa|organizacion,alta
+quemadores,combustion_fija,empresa|organizacion,alta
+calefaccion,combustion_fija,todas,media
+motor de combustion,combustion_fija,empresa|organizacion,alta
+maquinaria a diesel,combustion_fija,empresa|organizacion,alta
+guadana,combustion_fija,todas,media
+guadanadora,combustion_fija,todas,media
+motosierra,combustion_fija,todas,media
+aire acondicionado,refrigerantes,todas,alta
+aires acondicionados,refrigerantes,todas,alta
+aire acondicionado split,refrigerantes,todas,alta
+a/c,refrigerantes,todas,alta
+minisplit,refrigerantes,todas,alta
+mini split,refrigerantes,todas,alta
+split,refrigerantes,todas,media
+climatizador,refrigerantes,todas,alta
+climatizacion,refrigerantes,todas,alta
+hvac,refrigerantes,empresa|organizacion,alta
+enfriador,refrigerantes,todas,media
+enfriadores,refrigerantes,todas,media
+chiller,refrigerantes,empresa|organizacion,alta
+chillers,refrigerantes,empresa|organizacion,alta
+torre de enfriamiento,refrigerantes,empresa|organizacion,media
+bomba de calor,refrigerantes,todas,alta
+nevera,refrigerantes,empresa|organizacion|proyecto,media
+neveras,refrigerantes,empresa|organizacion|proyecto,media
+refrigerador,refrigerantes,empresa|organizacion|proyecto,media
+congelador,refrigerantes,empresa|organizacion|proyecto,media
+cuarto frio,refrigerantes,empresa|organizacion,alta
+cuartos frios,refrigerantes,empresa|organizacion,alta
+camara frigorifica,refrigerantes,empresa|organizacion,alta
+camaras frigorificas,refrigerantes,empresa|organizacion,alta
+camara de frio,refrigerantes,empresa|organizacion,alta
+camaras de refrigeracion,refrigerantes,empresa|organizacion,alta
+refrigeracion comercial,refrigerantes,empresa|organizacion,alta
+vitrina refrigerada,refrigerantes,empresa|organizacion,alta
+vitrinas refrigeradas,refrigerantes,empresa|organizacion,alta
+nevera industrial,refrigerantes,empresa|organizacion,alta
+dispensador de agua,refrigerantes,empresa|organizacion|proyecto,media
+fabrica de hielo,refrigerantes,empresa|organizacion,alta
+maquina de hielo,refrigerantes,empresa|organizacion,alta
+gas refrigerante,refrigerantes,todas,alta
+gases refrigerantes,refrigerantes,todas,alta
+recarga de gas,refrigerantes,todas,media
+fuga de gas refrigerante,refrigerantes,todas,alta
+freon,refrigerantes,todas,alta
+r410,refrigerantes,todas,alta
+r-410,refrigerantes,todas,alta
+r22,refrigerantes,todas,alta
+r-22,refrigerantes,todas,alta
+r134,refrigerantes,todas,alta
+r-134,refrigerantes,todas,alta
+r404,refrigerantes,todas,alta
+r600,refrigerantes,todas,alta
+hfc,refrigerantes,todas,alta
+hcfc,refrigerantes,todas,alta
+sf6,refrigerantes,empresa|organizacion,alta
+extintor,refrigerantes,todas,media
+extintores,refrigerantes,todas,media
+vapor adquirido,calor_vapor,empresa|organizacion,alta
+vapor comprado,calor_vapor,empresa|organizacion,alta
+compramos vapor,calor_vapor,empresa|organizacion,alta
+calefaccion central,calor_vapor,empresa|organizacion,media
+agua caliente de red,calor_vapor,empresa|organizacion,alta
+agua helada,calor_vapor,empresa|organizacion,alta
+calor residual,calor_vapor,empresa|organizacion,media
+cogeneracion,calor_vapor,empresa|organizacion,media
+distrito termico,calor_vapor,empresa|organizacion,alta
+cemento,procesos,empresa,alta
+clinker,procesos,empresa,alta
+cal viva,procesos,empresa,alta
+yeso,procesos,empresa,media
+aluminio,procesos,empresa,media
+fundicion,procesos,empresa,alta
+fundicion de metales,procesos,empresa,alta
+altos hornos,procesos,empresa,alta
+acero,procesos,empresa,media
+hierro,procesos,empresa,media
+siderurgica,procesos,empresa,alta
+siderurgia,procesos,empresa,alta
+metalurgia,procesos,empresa,media
+vidrio,procesos,empresa,media
+ceramica,procesos,empresa,alta
+ladrillo,procesos,empresa,media
+ladrillera,procesos,empresa,alta
+ladrilleras,procesos,empresa,alta
+cerveceria,procesos,empresa,alta
+destileria,procesos,empresa,alta
+fermentacion,procesos,empresa,alta
+amoniaco,procesos,empresa,alta
+fertilizante,procesos,empresa,media
+fertilizantes,procesos,empresa,media
+urea,procesos,empresa,media
+acido nitrico,procesos,empresa,alta
+petroquimica,procesos,empresa,alta
+refineria,procesos,empresa,alta
+quimica,procesos,empresa,media
+farmaceutica,procesos,empresa,media
+reaccion quimica,procesos,empresa,alta
+reacciones quimicas,procesos,empresa,alta
+calcinacion,procesos,empresa,alta
+flete,transporte_contratado,empresa|organizacion|proyecto,alta
+fletes,transporte_contratado,empresa|organizacion|proyecto,alta
+mensajeria,transporte_contratado,empresa|organizacion|proyecto,alta
+envio,transporte_contratado,empresa|organizacion,media
+envios,transporte_contratado,empresa|organizacion,media
+domicilio,transporte_contratado,empresa|organizacion,alta
+domicilios,transporte_contratado,empresa|organizacion,alta
+paqueteria,transporte_contratado,empresa|organizacion,alta
+courier,transporte_contratado,empresa|organizacion,alta
+encomienda,transporte_contratado,empresa|organizacion,alta
+encomiendas,transporte_contratado,empresa|organizacion,alta
+transportadora,transporte_contratado,empresa|organizacion|proyecto,alta
+transportadoras,transporte_contratado,empresa|organizacion|proyecto,alta
+transportista,transporte_contratado,empresa|organizacion|proyecto,alta
+transportistas,transporte_contratado,empresa|organizacion|proyecto,alta
+operador logistico,transporte_contratado,empresa|organizacion,alta
+logistica,transporte_contratado,empresa|organizacion|proyecto,alta
+distribucion,transporte_contratado,empresa|organizacion,media
+distribuidor,transporte_contratado,empresa|organizacion,media
+distribuidores,transporte_contratado,empresa|organizacion,media
+despacho,transporte_contratado,empresa|organizacion,media
+despachamos,transporte_contratado,empresa|organizacion,media
+tercerizamos,transporte_contratado,empresa|organizacion|proyecto,alta
+tercerizado,transporte_contratado,empresa|organizacion|proyecto,alta
+contratamos el transporte,transporte_contratado,empresa|organizacion|proyecto,alta
+transporte contratado,transporte_contratado,empresa|organizacion|proyecto,alta
+transporte de terceros,transporte_contratado,empresa|organizacion|proyecto,alta
+camiones de terceros,transporte_contratado,empresa|organizacion,alta
+buses contratados,transporte_contratado,organizacion|proyecto,alta
+bus contratado,transporte_contratado,organizacion|proyecto,alta
+ruta contratada,transporte_contratado,organizacion,alta
+rutas contratadas,transporte_contratado,organizacion,alta
+transporte escolar contratado,transporte_contratado,organizacion,alta
+mudanza,transporte_contratado,empresa|organizacion,media
+uber,transporte_contratado,empresa|organizacion|proyecto,media
+rappi,transporte_contratado,empresa|organizacion,media
+mercado libre,transporte_contratado,empresa,media
+materia prima,compras,empresa|organizacion,alta
+materias primas,compras,empresa|organizacion,alta
+insumo,compras,empresa|organizacion|proyecto,alta
+insumos,compras,empresa|organizacion|proyecto,alta
+suministros,compras,empresa|organizacion|proyecto,media
+compramos,compras,empresa|organizacion|proyecto,media
+compras,compras,empresa|organizacion|proyecto,media
+proveedor,compras,empresa|organizacion|proyecto,media
+proveedores,compras,empresa|organizacion|proyecto,media
+papeleria,compras,empresa|organizacion|proyecto,alta
+resma,compras,empresa|organizacion,alta
+resmas,compras,empresa|organizacion,alta
+papel,compras,empresa|organizacion|proyecto,alta
+carton,compras,empresa|organizacion|proyecto,alta
+cartulina,compras,organizacion,alta
+plastico,compras,empresa|organizacion|proyecto,alta
+plasticos,compras,empresa|organizacion|proyecto,alta
+polietileno,compras,empresa,alta
+pvc,compras,empresa,alta
+empaque,compras,empresa|organizacion|proyecto,alta
+empaques,compras,empresa|organizacion|proyecto,alta
+embalaje,compras,empresa,alta
+envase,compras,empresa,alta
+envases,compras,empresa,alta
+botellas,compras,empresa|proyecto,media
+bolsas,compras,empresa|organizacion|proyecto,media
+madera,compras,empresa|organizacion,alta
+tableros,compras,empresa,media
+mdf,compras,empresa,alta
+triplex,compras,empresa,alta
+tela,compras,empresa,alta
+telas,compras,empresa,alta
+textil,compras,empresa,alta
+textiles,compras,empresa,alta
+algodon,compras,empresa,media
+cuero,compras,empresa,alta
+lana,compras,empresa,media
+hilo,compras,empresa,media
+metal,compras,empresa,media
+laminas,compras,empresa,media
+tubos,compras,empresa,media
+tornillos,compras,empresa,media
+pintura,compras,empresa|organizacion,alta
+pinturas,compras,empresa|organizacion,alta
+barniz,compras,empresa,alta
+pegante,compras,empresa,alta
+adhesivos,compras,empresa,media
+tinta,compras,empresa|organizacion,alta
+toner,compras,empresa|organizacion,alta
+cartuchos,compras,empresa|organizacion,media
+quimicos de limpieza,compras,empresa|organizacion|proyecto,alta
+productos de aseo,compras,empresa|organizacion|proyecto,alta
+detergente,compras,empresa|organizacion,media
+insumos de laboratorio,compras,empresa|organizacion,alta
+reactivos,compras,empresa|organizacion,alta
+medicamentos,compras,empresa|organizacion,alta
+material medico,compras,empresa|organizacion,alta
+insumos medicos,compras,empresa|organizacion,alta
+libros,compras,organizacion,media
+textos escolares,compras,organizacion,alta
+uniformes,compras,empresa|organizacion,alta
+dotacion,compras,empresa|organizacion,alta
+mobiliario,compras,empresa|organizacion|proyecto,media
+alimentos,compras,empresa|organizacion,alta
+ingredientes,compras,empresa,alta
+harina,compras,empresa,alta
+azucar,compras,empresa,media
+leche,compras,empresa,media
+carne,compras,empresa,media
+verduras,compras,empresa|organizacion,media
+frutas,compras,empresa|organizacion,media
+granos,compras,empresa,media
+agua embotellada,compras,empresa|organizacion|proyecto,alta
+bidones,compras,empresa|organizacion,media
+servicios contratados,compras,empresa|organizacion|proyecto,alta
+consultoria,compras,empresa|organizacion,media
+outsourcing,compras,empresa|organizacion,alta
+vigilancia,compras,empresa|organizacion,media
+publicidad,compras,empresa|organizacion|proyecto,media
+software,compras,empresa|organizacion,media
+licencias,compras,empresa|organizacion,media
+servicios en la nube,compras,empresa|organizacion,media
+viaje,viajes,todas,alta
+viajes,viajes,todas,alta
+viajamos,viajes,todas,alta
+viajan,viajes,todas,alta
+viajo,viajes,todas,alta
+viajar,viajes,todas,alta
+avion,viajes,todas,alta
+aviones,viajes,todas,alta
+vuelo,viajes,todas,alta
+vuelos,viajes,todas,alta
+volamos,viajes,todas,alta
+tiquete,viajes,todas,alta
+tiquetes,viajes,todas,alta
+tiquete aereo,viajes,todas,alta
+tiquetes aereos,viajes,todas,alta
+boleto aereo,viajes,todas,alta
+pasaje aereo,viajes,todas,alta
+pasajes aereos,viajes,todas,alta
+aeropuerto,viajes,todas,media
+aerolinea,viajes,todas,alta
+viatico,viajes,empresa|organizacion,alta
+viaticos,viajes,empresa|organizacion,alta
+comision de servicio,viajes,organizacion,alta
+comisiones de servicio,viajes,organizacion,alta
+visita a clientes,viajes,empresa|organizacion,alta
+visitas a clientes,viajes,empresa|organizacion,alta
+viajes de negocios,viajes,empresa|organizacion,alta
+viaje de trabajo,viajes,empresa|organizacion,alta
+viajes de trabajo,viajes,empresa|organizacion,alta
+gira,viajes,organizacion,media
+giras,viajes,organizacion,media
+salida pedagogica,viajes,organizacion,alta
+salidas pedagogicas,viajes,organizacion,alta
+excursion,viajes,organizacion|hogar,alta
+excursiones,viajes,organizacion|hogar,alta
+paseo,viajes,hogar,media
+paseos,viajes,hogar,media
+vacaciones,viajes,hogar,alta
+crucero,viajes,hogar,alta
+tren,viajes,todas,media
+bus intermunicipal,viajes,todas,alta
+buses intermunicipales,viajes,todas,alta
+bus interdepartamental,viajes,todas,alta
+transporte de personal,desplazamiento,empresa|organizacion,alta
+ruta de personal,desplazamiento,empresa|organizacion,alta
+bus de personal,desplazamiento,empresa|organizacion,alta
+rutas de empleados,desplazamiento,empresa|organizacion,alta
+empleados llegan,desplazamiento,empresa|organizacion,alta
+trabajadores llegan,desplazamiento,empresa|organizacion,alta
+colaboradores llegan,desplazamiento,empresa|organizacion,alta
+como llegan los empleados,desplazamiento,empresa|organizacion,alta
+como llegan los estudiantes,desplazamiento,organizacion,alta
+estudiantes llegan,desplazamiento,organizacion,alta
+alumnos llegan,desplazamiento,organizacion,alta
+docentes llegan,desplazamiento,organizacion,alta
+profesores llegan,desplazamiento,organizacion,alta
+transporte publico,desplazamiento,empresa|organizacion,media
+transmilenio,desplazamiento,empresa|organizacion,media
+sitp,desplazamiento,empresa|organizacion,media
+metro,desplazamiento,empresa|organizacion,media
+teletrabajo,desplazamiento,empresa|organizacion,alta
+trabajo remoto,desplazamiento,empresa|organizacion,alta
+trabajo en casa,desplazamiento,empresa|organizacion,alta
+home office,desplazamiento,empresa|organizacion,alta
+trabajo hibrido,desplazamiento,empresa|organizacion,alta
+trabajo presencial,desplazamiento,empresa|organizacion,media
+empleados,desplazamiento,empresa|organizacion,media
+trabajadores,desplazamiento,empresa|organizacion,media
+colaboradores,desplazamiento,empresa|organizacion,media
+funcionarios,desplazamiento,organizacion,media
+estudiantes,desplazamiento,organizacion,media
+alumnos,desplazamiento,organizacion,media
+docentes,desplazamiento,organizacion,media
+profesores,desplazamiento,organizacion,media
+planta de personal,desplazamiento,organizacion,media
+residuo,residuos,todas,alta
+residuos,residuos,todas,alta
+residuos solidos,residuos,todas,alta
+residuos organicos,residuos,todas,alta
+residuos ordinarios,residuos,todas,alta
+residuos peligrosos,residuos,empresa|organizacion,alta
+respel,residuos,empresa|organizacion,alta
+residuos hospitalarios,residuos,empresa|organizacion,alta
+biosanitarios,residuos,empresa|organizacion,alta
+residuos electronicos,residuos,todas,alta
+raee,residuos,todas,alta
+basura,residuos,todas,alta
+basuras,residuos,todas,alta
+desecho,residuos,todas,alta
+desechos,residuos,todas,alta
+escombro,residuos,empresa|organizacion|proyecto,alta
+escombros,residuos,empresa|organizacion|proyecto,alta
+reciclaje,residuos,todas,alta
+reciclamos,residuos,todas,alta
+reciclable,residuos,todas,alta
+reciclables,residuos,todas,alta
+chatarra,residuos,empresa|organizacion,alta
+aserrin,residuos,empresa,alta
+viruta,residuos,empresa,alta
+retal,residuos,empresa,alta
+retales,residuos,empresa,alta
+sobrantes,residuos,empresa,media
+desperdicio,residuos,todas,media
+desperdicios,residuos,todas,media
+relleno sanitario,residuos,todas,alta
+botadero,residuos,todas,alta
+compost,residuos,todas,alta
+compostaje,residuos,todas,alta
+restos de comida,residuos,todas,alta
+sobras de comida,residuos,todas,alta
+lodos,residuos,empresa|organizacion,alta
+aguas residuales,residuos,todas,alta
+agua residual,residuos,todas,alta
+vertimiento,residuos,empresa|organizacion,alta
+vertimientos,residuos,empresa|organizacion,alta
+ptar,residuos,empresa|organizacion,alta
+planta de tratamiento,residuos,empresa|organizacion,media
+alcantarillado,residuos,todas,media
+pozo septico,residuos,todas,alta
+aceite usado,residuos,todas,alta
+aceites usados,residuos,todas,alta
+pilas,residuos,todas,media
+recolector,residuos,todas,media
+recoleccion de basura,residuos,todas,alta
+asistentes,asistentes,proyecto,alta
+asistente,asistentes,proyecto,media
+participantes,asistentes,proyecto,alta
+participante,asistentes,proyecto,alta
+invitados,asistentes,proyecto,alta
+conferencistas,asistentes,proyecto,alta
+ponentes,asistentes,proyecto,alta
+expositores,asistentes,proyecto,alta
+voluntarios,asistentes,proyecto,alta
+delegados,asistentes,proyecto,alta
+visitantes,asistentes,proyecto,alta
+publico,asistentes,proyecto,media
+aforo,asistentes,proyecto,alta
+personas por dia,asistentes,proyecto,alta
+inscritos,asistentes,proyecto,alta
+catering,alimentacion,proyecto,alta
+coffee break,alimentacion,proyecto,alta
+break,alimentacion,proyecto,media
+refrigerio,alimentacion,proyecto,alta
+refrigerios,alimentacion,proyecto,alta
+almuerzo,alimentacion,proyecto,alta
+almuerzos,alimentacion,proyecto,alta
+desayuno,alimentacion,proyecto,alta
+desayunos,alimentacion,proyecto,alta
+cena,alimentacion,proyecto,alta
+cenas,alimentacion,proyecto,alta
+buffet,alimentacion,proyecto,alta
+coctel,alimentacion,proyecto,alta
+cocteles,alimentacion,proyecto,alta
+comida,alimentacion,proyecto,alta
+comidas,alimentacion,proyecto,alta
+alimentacion,alimentacion,proyecto,alta
+bebidas,alimentacion,proyecto,media
+restaurante,alimentacion,proyecto,alta
+cafeteria,alimentacion,proyecto,alta
+food truck,alimentacion,proyecto,alta
+puestos de comida,alimentacion,proyecto,alta
+hotel,alojamiento,proyecto,alta
+hoteles,alojamiento,proyecto,alta
+hospedaje,alojamiento,proyecto,alta
+alojamiento,alojamiento,proyecto,alta
+hostal,alojamiento,proyecto,alta
+hostales,alojamiento,proyecto,alta
+airbnb,alojamiento,proyecto,alta
+habitaciones,alojamiento,proyecto,alta
+noches,alojamiento,proyecto,media
+noches de hotel,alojamiento,proyecto,alta
+pernoctan,alojamiento,proyecto,alta
+cabanas,alojamiento,proyecto,media

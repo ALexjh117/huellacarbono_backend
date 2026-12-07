@@ -117,6 +117,9 @@ export type ScannedRoutes = {
     'registroActividad.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.subirSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.descargarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.eliminarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.opciones': { paramsTuple?: []; params?: {} }
     'calculosCarbono.index': { paramsTuple?: []; params?: {} }
     'calculosCarbono.resumen': { paramsTuple?: []; params?: {} }
@@ -128,6 +131,17 @@ export type ScannedRoutes = {
     'calculosCarbono.reduccion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.guardarReduccion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'asistenteLexico.vigente': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.opciones': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.index': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.store': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'asistenteLexico.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'asistenteLexico.importar': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.noReconocidos.store': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.noReconocidos.index': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.noReconocidos.resolver': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'asistenteLexico.noReconocidos.descartar': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   GET: {
     'account.show': { paramsTuple?: []; params?: {} }
@@ -186,6 +200,7 @@ export type ScannedRoutes = {
     'registroActividad.emissionScopes': { paramsTuple?: []; params?: {} }
     'registroActividad.index': { paramsTuple?: []; params?: {} }
     'registroActividad.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.descargarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.opciones': { paramsTuple?: []; params?: {} }
     'calculosCarbono.index': { paramsTuple?: []; params?: {} }
     'calculosCarbono.resumen': { paramsTuple?: []; params?: {} }
@@ -195,6 +210,10 @@ export type ScannedRoutes = {
     'calculosCarbono.informe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.reduccion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'asistenteLexico.vigente': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.opciones': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.index': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.noReconocidos.index': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'account.show': { paramsTuple?: []; params?: {} }
@@ -253,6 +272,7 @@ export type ScannedRoutes = {
     'registroActividad.emissionScopes': { paramsTuple?: []; params?: {} }
     'registroActividad.index': { paramsTuple?: []; params?: {} }
     'registroActividad.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.descargarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.opciones': { paramsTuple?: []; params?: {} }
     'calculosCarbono.index': { paramsTuple?: []; params?: {} }
     'calculosCarbono.resumen': { paramsTuple?: []; params?: {} }
@@ -262,6 +282,10 @@ export type ScannedRoutes = {
     'calculosCarbono.informe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.reduccion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'asistenteLexico.vigente': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.opciones': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.index': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.noReconocidos.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.login': { paramsTuple?: []; params?: {} }
@@ -293,7 +317,13 @@ export type ScannedRoutes = {
     'datosActividadCarbono.store': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.subirSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.store': { paramsTuple?: []; params?: {} }
+    'registroActividad.subirSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosCarbono.store': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.store': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.importar': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.noReconocidos.store': { paramsTuple?: []; params?: {} }
+    'asistenteLexico.noReconocidos.resolver': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'asistenteLexico.noReconocidos.descartar': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PUT: {
     'users.roles': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -324,11 +354,14 @@ export type ScannedRoutes = {
     'parametrosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'asistenteLexico.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   DELETE: {
     'measurement-units.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.eliminarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'registroActividad.eliminarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'asistenteLexico.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

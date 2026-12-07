@@ -175,6 +175,9 @@ export interface ApiDefinition {
     show: typeof routes['registroActividad.show']
     update: typeof routes['registroActividad.update']
     destroy: typeof routes['registroActividad.destroy']
+    subirSoporte: typeof routes['registroActividad.subirSoporte']
+    descargarSoporte: typeof routes['registroActividad.descargarSoporte']
+    eliminarSoporte: typeof routes['registroActividad.eliminarSoporte']
   }
   calculosCarbono: {
     opciones: typeof routes['calculosCarbono.opciones']
@@ -188,5 +191,20 @@ export interface ApiDefinition {
     reduccion: typeof routes['calculosCarbono.reduccion']
     guardarReduccion: typeof routes['calculosCarbono.guardarReduccion']
     show: typeof routes['calculosCarbono.show']
+  }
+  asistenteLexico: {
+    vigente: typeof routes['asistenteLexico.vigente']
+    opciones: typeof routes['asistenteLexico.opciones']
+    index: typeof routes['asistenteLexico.index']
+    store: typeof routes['asistenteLexico.store']
+    update: typeof routes['asistenteLexico.update']
+    destroy: typeof routes['asistenteLexico.destroy']
+    importar: typeof routes['asistenteLexico.importar']
+    noReconocidos: {
+      store: typeof routes['asistenteLexico.noReconocidos.store']
+      index: typeof routes['asistenteLexico.noReconocidos.index']
+      resolver: typeof routes['asistenteLexico.noReconocidos.resolver']
+      descartar: typeof routes['asistenteLexico.noReconocidos.descartar']
+    }
   }
 }

@@ -767,10 +767,13 @@ export default class DatoActividadCarbonoService {
     }
 
     const rutaAnterior = dato.soporteRuta
-    dato.soporteNombre = limpiar(nombreCliente)?.slice(0, 255) ?? 'soporte.pdf'
+    const nombreLimpio = limpiar(nombreCliente)?.slice(0, 255)
+    dato.soporteNombre =
+      nombreLimpio && nombreLimpio.toLowerCase() !== 'blob' ? nombreLimpio : 'soporte.pdf'
     dato.soporteRuta = nombreGuardado
     dato.soporteMime = 'application/pdf'
-    dato.soporteTamano = archivo.size
+    const tamano = Number(archivo.size)
+    dato.soporteTamano = Number.isFinite(tamano) && tamano >= 0 ? Math.trunc(tamano) : null
 
     try {
       await dato.save()

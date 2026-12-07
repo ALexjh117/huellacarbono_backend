@@ -7,6 +7,9 @@
 import type { InferData, InferVariants } from '@adonisjs/core/types/transformers'
 import type ActividadTransformer from '#transformers/actividad_transformer'
 import type AlcanceEmisionTransformer from '#transformers/alcance_emision_transformer'
+import type AsistenteLexicoTransformer from '#transformers/asistente_lexico_transformer'
+import type AsistenteLexicoVigenteTransformer from '#transformers/asistente_lexico_vigente_transformer'
+import type AsistenteTextoNoReconocidoTransformer from '#transformers/asistente_texto_no_reconocido_transformer'
 import type CalculoCarbonoTransformer from '#transformers/calculo_carbono_transformer'
 import type CatalogoEmisionTransformer from '#transformers/catalogo_emision_transformer'
 import type CentroFormacionTransformer from '#transformers/centro_formacion_transformer'
@@ -37,6 +40,18 @@ export namespace Data {
   export type AlcanceEmision = InferData<AlcanceEmisionTransformer>
   export namespace AlcanceEmision {
     export type Variants = InferVariants<AlcanceEmisionTransformer>
+  }
+  export type AsistenteLexico = InferData<AsistenteLexicoTransformer>
+  export namespace AsistenteLexico {
+    export type Variants = InferVariants<AsistenteLexicoTransformer>
+  }
+  export type AsistenteLexicoVigente = InferData<AsistenteLexicoVigenteTransformer>
+  export namespace AsistenteLexicoVigente {
+    export type Variants = InferVariants<AsistenteLexicoVigenteTransformer>
+  }
+  export type AsistenteTextoNoReconocido = InferData<AsistenteTextoNoReconocidoTransformer>
+  export namespace AsistenteTextoNoReconocido {
+    export type Variants = InferVariants<AsistenteTextoNoReconocidoTransformer>
   }
   export type CalculoCarbono = InferData<CalculoCarbonoTransformer>
   export namespace CalculoCarbono {

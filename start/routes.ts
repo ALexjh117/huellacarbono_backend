@@ -5,6 +5,9 @@ import router from '@adonisjs/core/services/router'
 import { controllers } from '#generated/controllers'
 
 const AccessTokensController = () => import('#controllers/access_tokens_controller')
+const AsistenteLexicoController = () => import('#controllers/asistente_lexico_controller')
+const AsistenteNoReconocidosController = () =>
+  import('#controllers/asistente_no_reconocidos_controller')
 const CalculosCarbonoController = () => import('#controllers/calculos_carbono_controller')
 const DatosActividadCarbonoController = () =>
   import('#controllers/datos_actividad_carbono_controller')
@@ -667,6 +670,18 @@ router
           .delete('activity-data/:id', [RegistroActividadController, 'destroy'])
           .as('destroy')
           .use(middleware.permission('dato_actividad.eliminar'))
+        router
+          .post('activity-data/:id/soporte', [RegistroActividadController, 'subirSoporte'])
+          .as('subirSoporte')
+          .use(middleware.permission('dato_actividad.crear'))
+        router
+          .get('activity-data/:id/soporte', [RegistroActividadController, 'descargarSoporte'])
+          .as('descargarSoporte')
+          .use(middleware.permission('dato_actividad.ver'))
+        router
+          .delete('activity-data/:id/soporte', [RegistroActividadController, 'eliminarSoporte'])
+          .as('eliminarSoporte')
+          .use(middleware.permission('dato_actividad.editar'))
       })
       .as('registroActividad')
       .use(middleware.auth())
@@ -722,6 +737,60 @@ router
       })
       .prefix('calculos-carbono')
       .as('calculosCarbono')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    // Léxico de la guía de caracterización: lo lee quien calcula y lo alimenta el administrador.
+    router
+      .group(() => {
+        router
+          .get('/', [AsistenteLexicoController, 'vigente'])
+          .as('vigente')
+          .use(middleware.permission('calculo_carbono.ver'))
+        router
+          .get('opciones', [AsistenteLexicoController, 'opciones'])
+          .as('opciones')
+          .use(middleware.permission('asistente_lexico.ver'))
+        router
+          .get('terminos', [AsistenteLexicoController, 'index'])
+          .as('index')
+          .use(middleware.permission('asistente_lexico.ver'))
+        router
+          .post('terminos', [AsistenteLexicoController, 'store'])
+          .as('store')
+          .use(middleware.permission('asistente_lexico.crear'))
+        router
+          .patch('terminos/:id', [AsistenteLexicoController, 'update'])
+          .as('update')
+          .use(middleware.permission('asistente_lexico.editar'))
+        router
+          .delete('terminos/:id', [AsistenteLexicoController, 'destroy'])
+          .as('destroy')
+          .use(middleware.permission('asistente_lexico.editar'))
+        router
+          .post('importaciones', [AsistenteLexicoController, 'importar'])
+          .as('importar')
+          .use(middleware.permission('asistente_lexico.crear'))
+        // Textos que la guía no entendió: la guía los reporta y el administrador los resuelve.
+        router
+          .post('no-reconocidos', [AsistenteNoReconocidosController, 'store'])
+          .as('noReconocidos.store')
+          .use(middleware.permission('calculo_carbono.crear'))
+        router
+          .get('no-reconocidos', [AsistenteNoReconocidosController, 'index'])
+          .as('noReconocidos.index')
+          .use(middleware.permission('asistente_lexico.ver'))
+        router
+          .post('no-reconocidos/:id/resolver', [AsistenteNoReconocidosController, 'resolver'])
+          .as('noReconocidos.resolver')
+          .use(middleware.permission('asistente_lexico.crear'))
+        router
+          .post('no-reconocidos/:id/descartar', [AsistenteNoReconocidosController, 'descartar'])
+          .as('noReconocidos.descartar')
+          .use(middleware.permission('asistente_lexico.editar'))
+      })
+      .prefix('asistente/lexico')
+      .as('asistenteLexico')
       .use(middleware.auth())
       .use(middleware.account())
   })
