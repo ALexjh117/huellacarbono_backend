@@ -11,12 +11,16 @@ import type AsistenteLexicoTransformer from '#transformers/asistente_lexico_tran
 import type AsistenteLexicoVigenteTransformer from '#transformers/asistente_lexico_vigente_transformer'
 import type AsistenteTextoNoReconocidoTransformer from '#transformers/asistente_texto_no_reconocido_transformer'
 import type CalculoCarbonoTransformer from '#transformers/calculo_carbono_transformer'
+import type CalculoHidricoTransformer from '#transformers/calculo_hidrico_transformer'
 import type CatalogoEmisionTransformer from '#transformers/catalogo_emision_transformer'
 import type CentroFormacionTransformer from '#transformers/centro_formacion_transformer'
 import type ComponenteHidricoTransformer from '#transformers/componente_hidrico_transformer'
 import type DatoActividadCarbonoTransformer from '#transformers/dato_actividad_carbono_transformer'
+import type DatoHidricoProductoTransformer from '#transformers/dato_hidrico_producto_transformer'
+import type DatoHidricoTransformer from '#transformers/dato_hidrico_transformer'
 import type DepartamentoTransformer from '#transformers/departamento_transformer'
 import type FactorEmisionTransformer from '#transformers/factor_emision_transformer'
+import type FactorHidricoProductoTransformer from '#transformers/factor_hidrico_producto_transformer'
 import type ImportacionFactorTransformer from '#transformers/importacion_factor_transformer'
 import type MetodologiaTransformer from '#transformers/metodologia_transformer'
 import type MetodologiaVersionTransformer from '#transformers/metodologia_version_transformer'
@@ -25,6 +29,7 @@ import type OrganizacionTransformer from '#transformers/organizacion_transformer
 import type ParametroHidricoTransformer from '#transformers/parametro_hidrico_transformer'
 import type PeriodoMedicionTransformer from '#transformers/periodo_medicion_transformer'
 import type ProcesoTransformer from '#transformers/proceso_transformer'
+import type ProductoHidricoTransformer from '#transformers/producto_hidrico_transformer'
 import type RegionalTransformer from '#transformers/regional_transformer'
 import type RolTransformer from '#transformers/rol_transformer'
 import type SedeTransformer from '#transformers/sede_transformer'
@@ -57,6 +62,10 @@ export namespace Data {
   export namespace CalculoCarbono {
     export type Variants = InferVariants<CalculoCarbonoTransformer>
   }
+  export type CalculoHidrico = InferData<CalculoHidricoTransformer>
+  export namespace CalculoHidrico {
+    export type Variants = InferVariants<CalculoHidricoTransformer>
+  }
   export type CatalogoEmision = InferData<CatalogoEmisionTransformer>
   export namespace CatalogoEmision {
     export type Variants = InferVariants<CatalogoEmisionTransformer>
@@ -73,6 +82,14 @@ export namespace Data {
   export namespace DatoActividadCarbono {
     export type Variants = InferVariants<DatoActividadCarbonoTransformer>
   }
+  export type DatoHidricoProducto = InferData<DatoHidricoProductoTransformer>
+  export namespace DatoHidricoProducto {
+    export type Variants = InferVariants<DatoHidricoProductoTransformer>
+  }
+  export type DatoHidrico = InferData<DatoHidricoTransformer>
+  export namespace DatoHidrico {
+    export type Variants = InferVariants<DatoHidricoTransformer>
+  }
   export type Departamento = InferData<DepartamentoTransformer>
   export namespace Departamento {
     export type Variants = InferVariants<DepartamentoTransformer>
@@ -80,6 +97,10 @@ export namespace Data {
   export type FactorEmision = InferData<FactorEmisionTransformer>
   export namespace FactorEmision {
     export type Variants = InferVariants<FactorEmisionTransformer>
+  }
+  export type FactorHidricoProducto = InferData<FactorHidricoProductoTransformer>
+  export namespace FactorHidricoProducto {
+    export type Variants = InferVariants<FactorHidricoProductoTransformer>
   }
   export type ImportacionFactor = InferData<ImportacionFactorTransformer>
   export namespace ImportacionFactor {
@@ -112,6 +133,10 @@ export namespace Data {
   export type Proceso = InferData<ProcesoTransformer>
   export namespace Proceso {
     export type Variants = InferVariants<ProcesoTransformer>
+  }
+  export type ProductoHidrico = InferData<ProductoHidricoTransformer>
+  export namespace ProductoHidrico {
+    export type Variants = InferVariants<ProductoHidricoTransformer>
   }
   export type Regional = InferData<RegionalTransformer>
   export namespace Regional {

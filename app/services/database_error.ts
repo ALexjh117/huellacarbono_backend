@@ -24,7 +24,7 @@ export function rethrowDatabaseError(error: unknown, fallbackMessage: string): n
     })
   }
 
-  throw error instanceof Exception
-    ? error
-    : new Exception(fallbackMessage, { status: 500, code: 'E_DATABASE_ERROR' })
+  if (error instanceof Exception) throw error
+
+  throw new Exception(fallbackMessage, { status: 500, code: 'E_DATABASE_ERROR' })
 }

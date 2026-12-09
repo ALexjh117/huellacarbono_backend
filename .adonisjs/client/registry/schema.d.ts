@@ -1230,6 +1230,240 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/parametros_hidricos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'datosHidricos.opciones': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/datos-hidricos/opciones'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/dato_hidrico').opcionesDatoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['opciones']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['opciones']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['opciones']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'datosHidricos.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/datos-hidricos'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/dato_hidrico').listDatoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'datosHidricos.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/datos-hidricos'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/dato_hidrico').createDatoHidricoValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/dato_hidrico').createDatoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'datosHidricos.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/datos-hidricos/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['show']>>>
+    }
+  }
+  'datosHidricos.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/datos-hidricos/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/dato_hidrico').updateDatoHidricoValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/dato_hidrico').updateDatoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'productosHidricos.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/productos-hidricos'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/producto_hidrico').listProductoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'productosHidricos.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/productos-hidricos'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/producto_hidrico').createProductoHidricoValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/producto_hidrico').createProductoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'productosHidricos.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/productos-hidricos/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['show']>>>
+    }
+  }
+  'productosHidricos.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/productos-hidricos/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/producto_hidrico').updateProductoHidricoValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/producto_hidrico').updateProductoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/productos_hidricos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'datosHidricosProductos.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/datos-hidricos-productos'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/dato_hidrico_producto').listDatoHidricoProductoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_productos_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_productos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_productos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'datosHidricosProductos.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/datos-hidricos-productos'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/dato_hidrico_producto').createDatoHidricoProductoValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/dato_hidrico_producto').createDatoHidricoProductoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_productos_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_productos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_productos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'factoresHidricosProductos.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/factores-hidricos-productos'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/factor_hidrico_producto').listFactorHidricoProductoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'factoresHidricosProductos.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/factores-hidricos-productos'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/factor_hidrico_producto').createFactorHidricoProductoValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/factor_hidrico_producto').createFactorHidricoProductoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'factoresHidricosProductos.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/factores-hidricos-productos/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['show']>>>
+    }
+  }
+  'factoresHidricosProductos.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/factores-hidricos-productos/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/factor_hidrico_producto').updateFactorHidricoProductoValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/factor_hidrico_producto').updateFactorHidricoProductoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'calculosHidricos.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/calculos-hidricos'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/calculo_hidrico').listCalculoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'calculosHidricos.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/calculos-hidricos'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/calculo_hidrico').createCalculoHidricoValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/calculo_hidrico').createCalculoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'calculosHidricos.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/calculos-hidricos/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['show']>>>
+    }
+  }
   'datosActividadCarbono.opciones': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/datos-actividad-carbono/opciones'

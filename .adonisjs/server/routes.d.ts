@@ -98,6 +98,24 @@ export type ScannedRoutes = {
     'parametrosHidricos.store': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'parametrosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.opciones': { paramsTuple?: []; params?: {} }
+    'datosHidricos.index': { paramsTuple?: []; params?: {} }
+    'datosHidricos.store': { paramsTuple?: []; params?: {} }
+    'datosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'productosHidricos.index': { paramsTuple?: []; params?: {} }
+    'productosHidricos.store': { paramsTuple?: []; params?: {} }
+    'productosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'productosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricosProductos.index': { paramsTuple?: []; params?: {} }
+    'datosHidricosProductos.store': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.index': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.store': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'factoresHidricosProductos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'calculosHidricos.index': { paramsTuple?: []; params?: {} }
+    'calculosHidricos.store': { paramsTuple?: []; params?: {} }
+    'calculosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.equivalencia': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.index': { paramsTuple?: []; params?: {} }
@@ -189,6 +207,16 @@ export type ScannedRoutes = {
     'parametrosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.index': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.opciones': { paramsTuple?: []; params?: {} }
+    'datosHidricos.index': { paramsTuple?: []; params?: {} }
+    'datosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'productosHidricos.index': { paramsTuple?: []; params?: {} }
+    'productosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricosProductos.index': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.index': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'calculosHidricos.index': { paramsTuple?: []; params?: {} }
+    'calculosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.index': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -261,6 +289,16 @@ export type ScannedRoutes = {
     'parametrosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.index': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.opciones': { paramsTuple?: []; params?: {} }
+    'datosHidricos.index': { paramsTuple?: []; params?: {} }
+    'datosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'productosHidricos.index': { paramsTuple?: []; params?: {} }
+    'productosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricosProductos.index': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.index': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'calculosHidricos.index': { paramsTuple?: []; params?: {} }
+    'calculosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.index': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -313,6 +351,11 @@ export type ScannedRoutes = {
     'factoresEmision.importaciones.rechazar': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'factoresEmision.store': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.store': { paramsTuple?: []; params?: {} }
+    'datosHidricos.store': { paramsTuple?: []; params?: {} }
+    'productosHidricos.store': { paramsTuple?: []; params?: {} }
+    'datosHidricosProductos.store': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.store': { paramsTuple?: []; params?: {} }
+    'calculosHidricos.store': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.equivalencia': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.store': { paramsTuple?: []; params?: {} }
     'datosActividadCarbono.subirSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -352,6 +395,9 @@ export type ScannedRoutes = {
     'metodologias.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'factoresEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'parametrosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'productosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'factoresHidricosProductos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'asistenteLexico.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

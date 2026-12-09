@@ -153,6 +153,34 @@ export interface ApiDefinition {
     show: typeof routes['parametrosHidricos.show']
     update: typeof routes['parametrosHidricos.update']
   }
+  datosHidricos: {
+    opciones: typeof routes['datosHidricos.opciones']
+    index: typeof routes['datosHidricos.index']
+    store: typeof routes['datosHidricos.store']
+    show: typeof routes['datosHidricos.show']
+    update: typeof routes['datosHidricos.update']
+  }
+  productosHidricos: {
+    index: typeof routes['productosHidricos.index']
+    store: typeof routes['productosHidricos.store']
+    show: typeof routes['productosHidricos.show']
+    update: typeof routes['productosHidricos.update']
+  }
+  datosHidricosProductos: {
+    index: typeof routes['datosHidricosProductos.index']
+    store: typeof routes['datosHidricosProductos.store']
+  }
+  factoresHidricosProductos: {
+    index: typeof routes['factoresHidricosProductos.index']
+    store: typeof routes['factoresHidricosProductos.store']
+    show: typeof routes['factoresHidricosProductos.show']
+    update: typeof routes['factoresHidricosProductos.update']
+  }
+  calculosHidricos: {
+    index: typeof routes['calculosHidricos.index']
+    store: typeof routes['calculosHidricos.store']
+    show: typeof routes['calculosHidricos.show']
+  }
   datosActividadCarbono: {
     opciones: typeof routes['datosActividadCarbono.opciones']
     equivalencia: typeof routes['datosActividadCarbono.equivalencia']

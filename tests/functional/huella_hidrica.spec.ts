@@ -1,0 +1,526 @@
+import { test } from '@japa/runner'
+import { PERMISSIONS, SYSTEM_ROLE_SEEDS } from '#data/permission_catalog'
+import Actividad from '#models/actividad'
+import ComponenteHidrico from '#models/componente_hidrico'
+import ContaminanteHidrico from '#models/contaminante_hidrico'
+import Departamento from '#models/departamento'
+import Metodologia from '#models/metodologia'
+import MetodologiaVersion from '#models/metodologia_version'
+import Municipio from '#models/municipio'
+import Organizacion from '#models/organizacion'
+import PeriodoMedicion from '#models/periodo_medicion'
+import Permiso from '#models/permiso'
+import Proceso from '#models/proceso'
+import Rol from '#models/rol'
+import Sede from '#models/sede'
+import UnidadMedida from '#models/unidad_medida'
+import Usuario from '#models/usuario'
+import testUtils from '@adonisjs/core/services/test_utils'
+import type { ApiClient } from '@japa/api-client'
+import { DateTime } from 'luxon'
+
+const PASSWORD = 'Clave1234'
+
+function data<T>(response: { body: () => unknown }): T {
+  return (response.body() as { data: T }).data
+}
+
+async function prepararAdmin(client: ApiClient, email: string) {
+  for (const seed of SYSTEM_ROLE_SEEDS) {
+    const existing = await Rol.findBy('nombre', seed.nombre)
+    if (!existing) await Rol.create({ ...seed, estado: true })
+  }
+  for (const permission of PERMISSIONS) {
+    const existing = await Permiso.findBy('codigo', permission.code)
+    if (!existing) await Permiso.create({ codigo: permission.code, nombre: permission.name })
+  }
+  const rol = (await Rol.findByOrFail('nombre', 'ADMINISTRADOR')) as Rol
+  const permisos = await Permiso.query().whereIn(
+    'codigo',
+    PERMISSIONS.filter((p) => (p.roles as readonly string[]).includes('ADMINISTRADOR')).map(
+      (p) => p.code
+    )
+  )
+  await rol.load('permisos')
+  const asignados = new Set(rol.permisos.map((p) => p.codigo))
+  const faltantes = permisos.filter((p) => !asignados.has(p.codigo))
+  if (faltantes.length) await rol.related('permisos').attach(faltantes.map((p) => p.id))
+
+  const user = await Usuario.create({
+    nombres: 'Alex',
+    apellidos: 'Hidrica',
+    email,
+    password: PASSWORD,
+    estado: true,
+  })
+  await user.related('roles').attach([rol.id])
+  const login = await client.post('/api/v1/auth/login').json({ email, password: PASSWORD })
+  login.assertStatus(200)
+  return {
+    token: (login.body() as { data: { token: string } }).data.token,
+    usuario: user,
+  }
+}
+
+async function codigoDepartamentoLibre() {
+  const departamentos = await Departamento.all()
+  const usados = new Set(departamentos.map((item) => item.codigo))
+  for (let indice = 0; indice < 100; indice += 1) {
+    const candidato = String(indice).padStart(2, '0')
+    if (!usados.has(candidato)) return candidato
+  }
+  return String(Date.now()).slice(-2)
+}
+
+async function fixtures(usuarioId: number) {
+  const stamp = String(Date.now()).slice(-6)
+  const codigo = await codigoDepartamentoLibre()
+  const departamento = await Departamento.create({
+    codigo,
+    nombre: `Depto hidrico ${stamp}`,
+    estado: true,
+  })
+  const municipio = await Municipio.create({
+    departamentoId: departamento.id,
+    codigo: `${codigo}9${stamp.slice(0, 2)}`,
+    nombre: `Mun hidrico ${stamp}`,
+    estado: true,
+  })
+  const organizacion = await Organizacion.create({
+    municipioId: municipio.id,
+    nombre: `Org hidrica ${stamp}`,
+    nit: `9${stamp}${usuarioId}`,
+    tipo: 'EMPRESA',
+    estado: true,
+  })
+  const sede = await Sede.create({
+    organizacionId: organizacion.id,
+    nombre: 'Planta Principal',
+    codigo: `H${stamp.slice(0, 3)}`,
+    estado: true,
+  })
+  const proceso = await Proceso.create({
+    sedeId: sede.id,
+    nombre: 'Proceso agricola',
+    estado: true,
+  })
+  const actividad = await Actividad.create({
+    procesoId: proceso.id,
+    nombre: 'Cultivo de cafe',
+    estado: true,
+  })
+  const periodo = await PeriodoMedicion.create({
+    organizacionId: organizacion.id,
+    nombre: '2026',
+    fechaInicio: DateTime.fromISO('2026-01-01'),
+    fechaFin: DateTime.fromISO('2026-12-31'),
+    estado: 'ABIERTO',
+  })
+
+  const m3 =
+    (await UnidadMedida.findBy('simbolo', 'm³')) ??
+    (await UnidadMedida.create({
+      codigo: `UM-M3-${stamp}`,
+      nombre: 'Metro cubico',
+      simbolo: 'm³',
+      magnitud: 'Volumen',
+      factorBase: '1000',
+      estado: true,
+    }))
+  const ha =
+    (await UnidadMedida.findBy('simbolo', 'ha')) ??
+    (await UnidadMedida.create({
+      codigo: `UM-HA-${stamp}`,
+      nombre: 'Hectarea',
+      simbolo: 'ha',
+      magnitud: 'Área',
+      factorBase: '10000',
+      estado: true,
+    }))
+  const kg =
+    (await UnidadMedida.findBy('simbolo', 'kg')) ??
+    (await UnidadMedida.create({
+      codigo: `UM-KG-${stamp}`,
+      nombre: 'Kilogramo',
+      simbolo: 'kg',
+      magnitud: 'Masa',
+      factorBase: '1',
+      estado: true,
+    }))
+  const litro =
+    (await UnidadMedida.findBy('simbolo', 'L')) ??
+    (await UnidadMedida.create({
+      codigo: `UM-L-${stamp}`,
+      nombre: 'Litro',
+      simbolo: 'L',
+      magnitud: 'Volumen',
+      factorBase: '1',
+      estado: true,
+    }))
+  const mgL =
+    (await UnidadMedida.findBy('simbolo', 'mg/L')) ??
+    (await UnidadMedida.create({
+      codigo: `UM-MG-L-${stamp}`,
+      nombre: 'Miligramo por litro',
+      simbolo: 'mg/L',
+      magnitud: 'Concentración',
+      factorBase: '0.001',
+      estado: true,
+    }))
+  const kgM3 =
+    (await UnidadMedida.findBy('codigo', 'UM-KG-M3-C')) ??
+    (await UnidadMedida.create({
+      codigo: `UM-KG-M3-C-${stamp}`,
+      nombre: 'kg/m3 concentracion',
+      simbolo: 'kg/m³',
+      magnitud: 'Concentración',
+      factorBase: '1',
+      estado: true,
+    }))
+
+  for (const item of [
+    ['VERDE', 'Huella hídrica verde'],
+    ['AZUL', 'Huella hídrica azul'],
+    ['GRIS', 'Huella hídrica gris'],
+  ] as const) {
+    const existing = await ComponenteHidrico.findBy('codigo', item[0])
+    if (!existing) {
+      await ComponenteHidrico.create({
+        codigo: item[0],
+        nombre: item[1],
+        descripcion: item[1],
+        estado: true,
+      })
+    }
+  }
+
+  const contaminante =
+    (await ContaminanteHidrico.findBy('codigo', 'DQO')) ??
+    (await ContaminanteHidrico.create({
+      codigo: 'DQO',
+      nombre: 'Demanda quimica de oxigeno',
+      estado: true,
+    }))
+
+  const metodologia = await Metodologia.create({
+    codigo: `WFN-${stamp}`,
+    nombre: `Water Footprint ${stamp}`,
+    tipo: 'HIDRICA',
+    descripcion: 'Prueba',
+    estado: true,
+  })
+  const version = await MetodologiaVersion.create({
+    metodologiaId: metodologia.id,
+    numeroVersion: '1.0',
+    fechaInicioVigencia: DateTime.fromISO('2020-01-01'),
+    estado: true,
+  })
+
+  return {
+    organizacion,
+    sede,
+    actividad,
+    periodo,
+    version,
+    m3,
+    ha,
+    kg,
+    litro,
+    mgL,
+    kgM3,
+    contaminante,
+  }
+}
+
+test.group('Huella hidrica API', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+
+  test('1) opciones de datos hidricos', async ({ client, assert }) => {
+    const { token, usuario } = await prepararAdmin(client, `hidrica.opciones.${Date.now()}@test.local`)
+    const fx = await fixtures(usuario.id)
+
+    const response = await client
+      .get('/api/v1/datos-hidricos/opciones')
+      .qs({ organizacionId: fx.organizacion.id, sedeId: fx.sede.id })
+      .bearerToken(token)
+
+    response.assertStatus(200)
+    const body = data<{
+      actividades: { id: number }[]
+      periodos: { id: number }[]
+      componentes: { codigo: string }[]
+    }>(response)
+    assert.isAbove(body.actividades.length, 0)
+    assert.isAbove(body.periodos.length, 0)
+    assert.include(
+      body.componentes.map((c) => c.codigo),
+      'VERDE'
+    )
+  })
+
+  test('2) crear y consultar dato cultivo (verde)', async ({ client, assert }) => {
+    const { token, usuario } = await prepararAdmin(client, `hidrica.verde.${Date.now()}@test.local`)
+    const fx = await fixtures(usuario.id)
+
+    const crear = await client
+      .post('/api/v1/datos-hidricos')
+      .bearerToken(token)
+      .json({
+        actividadId: fx.actividad.id,
+        periodoId: fx.periodo.id,
+        tipoRegistro: 'CULTIVO',
+        unidadId: fx.ha.id,
+        cantidad: '4',
+        fechaDato: '2026-06-01',
+        detalleCultivo: {
+          cultivo: 'Cafe',
+          areaCultivada: '4',
+          unidadAreaId: fx.ha.id,
+          etVerde: '180',
+        },
+      })
+    crear.assertStatus(200)
+    const creado = data<{ id: number; tipoRegistro: string; detalleCultivo: { etVerde: string } }>(
+      crear
+    )
+    assert.equal(creado.tipoRegistro, 'CULTIVO')
+    assert.equal(creado.detalleCultivo.etVerde, '180')
+
+    const show = await client.get(`/api/v1/datos-hidricos/${creado.id}`).bearerToken(token)
+    show.assertStatus(200)
+    assert.equal(data<{ id: number }>(show).id, creado.id)
+  })
+
+  test('3) crear producto y factor hidrico', async ({ client, assert }) => {
+    const { token } = await prepararAdmin(client, `hidrica.producto.${Date.now()}@test.local`)
+    const stamp = Date.now()
+
+    const productoRes = await client
+      .post('/api/v1/productos-hidricos')
+      .bearerToken(token)
+      .json({
+        codigo: `ARROZ-${stamp}`,
+        nombre: 'Arroz partido',
+        categoria: 'ALIMENTO',
+      })
+    productoRes.assertStatus(200)
+    const producto = data<{ id: number }>(productoRes)
+
+    const kg =
+      (await UnidadMedida.findBy('simbolo', 'kg')) ??
+      (await UnidadMedida.create({
+        codigo: `KG-${stamp}`,
+        nombre: 'Kilogramo',
+        simbolo: 'kg',
+        magnitud: 'Masa',
+        factorBase: '1',
+        estado: true,
+      }))
+    const litro =
+      (await UnidadMedida.findBy('simbolo', 'L')) ??
+      (await UnidadMedida.create({
+        codigo: `L-${stamp}`,
+        nombre: 'Litro',
+        simbolo: 'L',
+        magnitud: 'Volumen',
+        factorBase: '1',
+        estado: true,
+      }))
+
+    const factorRes = await client
+      .post('/api/v1/factores-hidricos-productos')
+      .bearerToken(token)
+      .json({
+        productoHidricoId: producto.id,
+        unidadFuncionalId: kg.id,
+        unidadFactorId: litro.id,
+        factorTotal: '2497',
+        fuenteBibliografica: 'WFN referencia historica global',
+        fechaInicioVigencia: '2020-01-01',
+        estadoAprobacion: 'APROBADO',
+        esReferenciaGlobal: true,
+      })
+    factorRes.assertStatus(200)
+    const factor = data<{ id: number; factorTotal: string | null; factorVerde: string | null }>(
+      factorRes
+    )
+    assert.equal(factor.factorTotal, '2497')
+    assert.isNull(factor.factorVerde)
+  })
+
+  test('4) calculo completo ejemplo documentacion', async ({ client, assert }) => {
+    const { token, usuario } = await prepararAdmin(client, `hidrica.calc.${Date.now()}@test.local`)
+    const fx = await fixtures(usuario.id)
+
+    const verde = await client
+      .post('/api/v1/datos-hidricos')
+      .bearerToken(token)
+      .json({
+        actividadId: fx.actividad.id,
+        periodoId: fx.periodo.id,
+        tipoRegistro: 'CULTIVO',
+        unidadId: fx.ha.id,
+        cantidad: '4',
+        fechaDato: '2026-03-01',
+        detalleCultivo: {
+          cultivo: 'Cafe',
+          areaCultivada: '4',
+          unidadAreaId: fx.ha.id,
+          etVerde: '180',
+        },
+      })
+    verde.assertStatus(200)
+
+    const azul = await client
+      .post('/api/v1/datos-hidricos')
+      .bearerToken(token)
+      .json({
+        actividadId: fx.actividad.id,
+        periodoId: fx.periodo.id,
+        tipoRegistro: 'BALANCE',
+        unidadId: fx.m3.id,
+        cantidad: '4000',
+        fechaDato: '2026-04-01',
+        detalleBalance: {
+          cantidadCaptada: '4000',
+          cantidadRetornada: '700',
+          unidadVolumenId: fx.m3.id,
+          retornoValido: true,
+          cuencaOrigen: 'Cuenca A',
+          cuencaDestino: 'Cuenca A',
+        },
+      })
+    azul.assertStatus(200)
+
+    const gris = await client
+      .post('/api/v1/datos-hidricos')
+      .bearerToken(token)
+      .json({
+        actividadId: fx.actividad.id,
+        periodoId: fx.periodo.id,
+        tipoRegistro: 'VERTIMIENTO',
+        unidadId: fx.m3.id,
+        cantidad: '1',
+        fechaDato: '2026-05-01',
+        detalleVertimiento: {
+          contaminanteHidricoId: fx.contaminante.id,
+          volumenDescarga: '1',
+          unidadVolumenId: fx.m3.id,
+          concentracionEfluente: '10000',
+          concentracionNatural: '1',
+          concentracionMaxima: '15',
+          unidadConcentracionId: fx.mgL.id,
+          cargaContaminante: '10',
+          cuerpoReceptor: 'Rio ejemplo',
+          fuenteCriterio: 'Criterio de prueba',
+          fechaCriterio: '2026-01-01',
+        },
+      })
+    gris.assertStatus(200)
+
+    const productoRes = await client
+      .post('/api/v1/productos-hidricos')
+      .bearerToken(token)
+      .json({
+        codigo: `ARROZ-CALC-${Date.now()}`,
+        nombre: 'Arroz partido',
+        categoria: 'ALIMENTO',
+      })
+    const producto = data<{ id: number }>(productoRes)
+
+    const factorRes = await client
+      .post('/api/v1/factores-hidricos-productos')
+      .bearerToken(token)
+      .json({
+        productoHidricoId: producto.id,
+        unidadFuncionalId: fx.kg.id,
+        unidadFactorId: fx.litro.id,
+        factorTotal: '2497',
+        fuenteBibliografica: 'WFN historico global',
+        fechaInicioVigencia: '2020-01-01',
+        estadoAprobacion: 'APROBADO',
+        esReferenciaGlobal: true,
+      })
+    const factor = data<{ id: number }>(factorRes)
+
+    const uso = await client
+      .post('/api/v1/datos-hidricos-productos')
+      .bearerToken(token)
+      .json({
+        organizacionId: fx.organizacion.id,
+        sedeId: fx.sede.id,
+        periodoId: fx.periodo.id,
+        productoHidricoId: producto.id,
+        factorHidricoProductoId: factor.id,
+        unidadId: fx.kg.id,
+        cantidad: '10',
+        fechaDato: '2026-06-01',
+      })
+    uso.assertStatus(200)
+
+    const calc = await client
+      .post('/api/v1/calculos-hidricos')
+      .bearerToken(token)
+      .json({
+        organizacionId: fx.organizacion.id,
+        sedeId: fx.sede.id,
+        periodoId: fx.periodo.id,
+        versionId: fx.version.id,
+        ambito: 'SEDE',
+      })
+    if (calc.response.status !== 200) {
+      assert.fail(`Calculo fallo ${calc.response.status}: ${JSON.stringify(calc.body())}`)
+    }
+    calc.assertStatus(200)
+    const resultado = data<{
+      id: number
+      totalVerde: string | null
+      totalAzul: string | null
+      totalGris: string | null
+      totalConsumoFisico: string | null
+      totalIndirecto: string | null
+      porcentajeVerde: number | null
+      porcentajeAzul: number | null
+    }>(calc)
+
+    assert.equal(resultado.totalVerde, '7200')
+    assert.equal(resultado.totalAzul, '3300')
+    assert.equal(resultado.totalConsumoFisico, '10500')
+    assert.equal(resultado.porcentajeVerde, 68.57)
+    assert.equal(resultado.porcentajeAzul, 31.43)
+    // 10 kg * 2497 L/kg = 24970 L = 24.97 m3
+    assert.equal(resultado.totalIndirecto, '24.97')
+    // gris: 10 / 0.014 ≈ 714.28571429
+    assert.isTrue(String(resultado.totalGris ?? '').startsWith('714.28'))
+
+    const show = await client.get(`/api/v1/calculos-hidricos/${resultado.id}`).bearerToken(token)
+    show.assertStatus(200)
+    assert.equal(data<{ id: number }>(show).id, resultado.id)
+
+    // Idempotencia: misma entrada no duplica
+    const otra = await client
+      .post('/api/v1/calculos-hidricos')
+      .bearerToken(token)
+      .json({
+        organizacionId: fx.organizacion.id,
+        sedeId: fx.sede.id,
+        periodoId: fx.periodo.id,
+        versionId: fx.version.id,
+        ambito: 'SEDE',
+      })
+    otra.assertStatus(200)
+    assert.equal(data<{ id: number }>(otra).id, resultado.id)
+  })
+
+  test('5) listar calculos por organizacion', async ({ client, assert }) => {
+    const { token, usuario } = await prepararAdmin(client, `hidrica.list.${Date.now()}@test.local`)
+    const fx = await fixtures(usuario.id)
+
+    const list = await client
+      .get('/api/v1/calculos-hidricos')
+      .qs({ organizacionId: fx.organizacion.id })
+      .bearerToken(token)
+    list.assertStatus(200)
+    assert.isArray(data<unknown[]>(list))
+  })
+})

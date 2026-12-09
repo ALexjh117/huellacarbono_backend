@@ -216,4 +216,55 @@ export const UNIDADES_MEDIDA_CATALOGO: readonly UnidadCatalogo[] = [
     magnitud: 'Poder calorífico volumétrico',
     factorBase: '0.001',
   },
+
+  // Hídricas — profundidad (base mm)
+  {
+    codigo: 'UM-MM',
+    nombre: 'Milímetro',
+    simbolo: 'mm',
+    magnitud: 'Profundidad',
+    factorBase: '1',
+  },
+
+  // Hídricas — concentración (base kg/m³)
+  {
+    codigo: 'UM-KG-M3-C',
+    nombre: 'Kilogramo por metro cúbico (concentración)',
+    simbolo: 'kg/m³',
+    magnitud: 'Concentración',
+    factorBase: '1',
+  },
+  {
+    codigo: 'UM-MG-L',
+    nombre: 'Miligramo por litro',
+    simbolo: 'mg/L',
+    magnitud: 'Concentración',
+    factorBase: '0.001',
+  },
+
+  // Hídricas — caudal (base L/s)
+  {
+    codigo: 'UM-L-S',
+    nombre: 'Litro por segundo',
+    simbolo: 'L/s',
+    magnitud: 'Caudal',
+    factorBase: '1',
+  },
+  {
+    codigo: 'UM-M3-S',
+    nombre: 'Metro cúbico por segundo',
+    simbolo: 'm³/s',
+    magnitud: 'Caudal',
+    factorBase: '1000',
+  },
+  {
+    codigo: 'UM-M3-D',
+    nombre: 'Metro cúbico por día',
+    simbolo: 'm³/día',
+    magnitud: 'Caudal',
+    factorBase: '0.01157407407',
+  },
+
+  // Tiempo — segundo (base s; horas y días ya existen)
+  { codigo: 'UM-S', nombre: 'Segundo', simbolo: 's', magnitud: 'Tiempo', factorBase: '1' },
 ]

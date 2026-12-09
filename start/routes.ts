@@ -23,6 +23,13 @@ const MetodologiasController = () => import('#controllers/metodologias_controlle
 const OrganizacionesController = () => import('#controllers/organizaciones_controller')
 const PeriodosMedicionController = () => import('#controllers/periodos_medicion_controller')
 const ParametrosHidricosController = () => import('#controllers/parametros_hidricos_controller')
+const DatosHidricosController = () => import('#controllers/datos_hidricos_controller')
+const ProductosHidricosController = () => import('#controllers/productos_hidricos_controller')
+const FactoresHidricosProductosController = () =>
+  import('#controllers/factores_hidricos_productos_controller')
+const CalculosHidricosController = () => import('#controllers/calculos_hidricos_controller')
+const DatosHidricosProductosController = () =>
+  import('#controllers/datos_hidricos_productos_controller')
 const ProcesosController = () => import('#controllers/procesos_controller')
 const PermissionsController = () => import('#controllers/permissions_controller')
 const ProfileController = () => import('#controllers/profile_controller')
@@ -580,6 +587,118 @@ router
       })
       .prefix('parametros-hidricos')
       .as('parametrosHidricos')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('opciones', [DatosHidricosController, 'opciones'])
+          .as('opciones')
+          .use(middleware.permission('dato_hidrico.ver'))
+        router
+          .get('/', [DatosHidricosController, 'index'])
+          .as('index')
+          .use(middleware.permission('dato_hidrico.ver'))
+        router
+          .post('/', [DatosHidricosController, 'store'])
+          .as('store')
+          .use(middleware.permission('dato_hidrico.crear'))
+        router
+          .get(':id', [DatosHidricosController, 'show'])
+          .as('show')
+          .use(middleware.permission('dato_hidrico.ver'))
+        router
+          .patch(':id', [DatosHidricosController, 'update'])
+          .as('update')
+          .use(middleware.permission('dato_hidrico.editar'))
+      })
+      .prefix('datos-hidricos')
+      .as('datosHidricos')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('/', [ProductosHidricosController, 'index'])
+          .as('index')
+          .use(middleware.permission('producto_hidrico.ver'))
+        router
+          .post('/', [ProductosHidricosController, 'store'])
+          .as('store')
+          .use(middleware.permission('producto_hidrico.crear'))
+        router
+          .get(':id', [ProductosHidricosController, 'show'])
+          .as('show')
+          .use(middleware.permission('producto_hidrico.ver'))
+        router
+          .patch(':id', [ProductosHidricosController, 'update'])
+          .as('update')
+          .use(middleware.permission('producto_hidrico.editar'))
+      })
+      .prefix('productos-hidricos')
+      .as('productosHidricos')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('/', [DatosHidricosProductosController, 'index'])
+          .as('index')
+          .use(middleware.permission('dato_hidrico.ver'))
+        router
+          .post('/', [DatosHidricosProductosController, 'store'])
+          .as('store')
+          .use(middleware.permission('dato_hidrico.crear'))
+      })
+      .prefix('datos-hidricos-productos')
+      .as('datosHidricosProductos')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('/', [FactoresHidricosProductosController, 'index'])
+          .as('index')
+          .use(middleware.permission('factor_hidrico_producto.ver'))
+        router
+          .post('/', [FactoresHidricosProductosController, 'store'])
+          .as('store')
+          .use(middleware.permission('factor_hidrico_producto.crear'))
+        router
+          .get(':id', [FactoresHidricosProductosController, 'show'])
+          .as('show')
+          .use(middleware.permission('factor_hidrico_producto.ver'))
+        router
+          .patch(':id', [FactoresHidricosProductosController, 'update'])
+          .as('update')
+          .use(middleware.permission('factor_hidrico_producto.editar'))
+      })
+      .prefix('factores-hidricos-productos')
+      .as('factoresHidricosProductos')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('/', [CalculosHidricosController, 'index'])
+          .as('index')
+          .use(middleware.permission('calculo_hidrico.ver'))
+        router
+          .post('/', [CalculosHidricosController, 'store'])
+          .as('store')
+          .use(middleware.permission('calculo_hidrico.crear'))
+        router
+          .get(':id', [CalculosHidricosController, 'show'])
+          .as('show')
+          .use(middleware.permission('calculo_hidrico.ver'))
+      })
+      .prefix('calculos-hidricos')
+      .as('calculosHidricos')
       .use(middleware.auth())
       .use(middleware.account())
 

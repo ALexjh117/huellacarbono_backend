@@ -252,18 +252,24 @@ export class CalculoCarbonoFactorSchema extends BaseModel {
 }
 
 export class CalculoHidricoSchema extends BaseModel {
-  static $columns = ['estado', 'fechaCalculo', 'idCalculoHidrico', 'idOrganizacion', 'idPeriodo', 'idUnidadResultado', 'idUsuario', 'idVersion', 'observacion', 'totalHuella'] as const
+  static $columns = ['ambito', 'estado', 'fechaCalculo', 'hashEntrada', 'idCalculoHidrico', 'idOrganizacion', 'idPeriodo', 'idSede', 'idUnidadResultado', 'idUsuario', 'idVersion', 'observacion', 'totalAzul', 'totalConsumoFisico', 'totalGris', 'totalHuella', 'totalIndirecto', 'totalVerde', 'versionMotor'] as const
   $columns = CalculoHidricoSchema.$columns
+  @column()
+  declare ambito: string
   @column()
   declare estado: string
   @column.dateTime()
   declare fechaCalculo: DateTime
+  @column()
+  declare hashEntrada: string | null
   @column({ isPrimary: true })
   declare idCalculoHidrico: bigint | number
   @column()
   declare idOrganizacion: bigint | number
   @column()
   declare idPeriodo: bigint | number
+  @column()
+  declare idSede: bigint | number | null
   @column()
   declare idUnidadResultado: number | null
   @column()
@@ -273,7 +279,19 @@ export class CalculoHidricoSchema extends BaseModel {
   @column()
   declare observacion: string | null
   @column()
+  declare totalAzul: string | null
+  @column()
+  declare totalConsumoFisico: string | null
+  @column()
+  declare totalGris: string | null
+  @column()
   declare totalHuella: string | null
+  @column()
+  declare totalIndirecto: string | null
+  @column()
+  declare totalVerde: string | null
+  @column()
+  declare versionMotor: string | null
 }
 
 export class CalculoHidricoDatoSchema extends BaseModel {
@@ -283,6 +301,34 @@ export class CalculoHidricoDatoSchema extends BaseModel {
   declare idCalculoHidrico: bigint | number
   @column()
   declare idDatoHidrico: bigint | number
+}
+
+export class CalculoHidricoDatoProductoSchema extends BaseModel {
+  static $columns = ['idCalculoHidrico', 'idDatoHidricoProducto'] as const
+  $columns = CalculoHidricoDatoProductoSchema.$columns
+  @column({ isPrimary: true })
+  declare idCalculoHidrico: bigint | number
+  @column()
+  declare idDatoHidricoProducto: bigint | number
+}
+
+export class CalculoHidricoFactorSchema extends BaseModel {
+  static $columns = ['factorAzulAplicado', 'factorGrisAplicado', 'factorTotalAplicado', 'factorVerdeAplicado', 'fuenteAplicada', 'idCalculoHidrico', 'idFactorHidricoProducto'] as const
+  $columns = CalculoHidricoFactorSchema.$columns
+  @column()
+  declare factorAzulAplicado: string | null
+  @column()
+  declare factorGrisAplicado: string | null
+  @column()
+  declare factorTotalAplicado: string | null
+  @column()
+  declare factorVerdeAplicado: string | null
+  @column()
+  declare fuenteAplicada: string | null
+  @column({ isPrimary: true })
+  declare idCalculoHidrico: bigint | number
+  @column()
+  declare idFactorHidricoProducto: bigint | number
 }
 
 export class CalculoHidricoParametroSchema extends BaseModel {
@@ -328,6 +374,21 @@ export class ComponenteHidricoSchema extends BaseModel {
   declare nombre: string
 }
 
+export class ContaminanteHidricoSchema extends BaseModel {
+  static $columns = ['codigo', 'descripcion', 'estado', 'idContaminanteHidrico', 'nombre'] as const
+  $columns = ContaminanteHidricoSchema.$columns
+  @column()
+  declare codigo: string
+  @column()
+  declare descripcion: string | null
+  @column()
+  declare estado: boolean
+  @column({ isPrimary: true })
+  declare idContaminanteHidrico: number
+  @column()
+  declare nombre: string
+}
+
 export class ConversionUnidadSchema extends BaseModel {
   static $columns = ['descripcion', 'estado', 'factor', 'fechaCreacion', 'idConversion', 'idUnidadDestino', 'idUnidadOrigen', 'operacionParametro', 'parametroCodigo', 'parametroUnidadId', 'tipo'] as const
   $columns = ConversionUnidadSchema.$columns
@@ -353,6 +414,33 @@ export class ConversionUnidadSchema extends BaseModel {
   declare parametroUnidadId: number | null
   @column()
   declare tipo: string
+}
+
+export class CriterioCalidadHidricoSchema extends BaseModel {
+  static $columns = ['concentracionMaxima', 'concentracionNatural', 'cuerpoReceptor', 'estado', 'fechaCriterio', 'fechaFinVigencia', 'fechaInicioVigencia', 'fuente', 'idContaminanteHidrico', 'idCriterioCalidadHidrico', 'idUnidadConcentracion'] as const
+  $columns = CriterioCalidadHidricoSchema.$columns
+  @column()
+  declare concentracionMaxima: string
+  @column()
+  declare concentracionNatural: string
+  @column()
+  declare cuerpoReceptor: string
+  @column()
+  declare estado: boolean
+  @column.date()
+  declare fechaCriterio: DateTime
+  @column.date()
+  declare fechaFinVigencia: DateTime | null
+  @column.date()
+  declare fechaInicioVigencia: DateTime
+  @column()
+  declare fuente: string
+  @column()
+  declare idContaminanteHidrico: number
+  @column({ isPrimary: true })
+  declare idCriterioCalidadHidrico: bigint | number
+  @column()
+  declare idUnidadConcentracion: number
 }
 
 export class DatoActividadCarbonoSchema extends BaseModel {
@@ -405,10 +493,12 @@ export class DatoActividadCarbonoSchema extends BaseModel {
 }
 
 export class DatoHidricoSchema extends BaseModel {
-  static $columns = ['cantidad', 'estadoRegistro', 'fechaActualizacion', 'fechaDato', 'fechaRegistro', 'fuenteDato', 'idActividad', 'idDatoHidrico', 'idPeriodo', 'idTipoAgua', 'idUnidad', 'idUsuarioRegistro', 'observacion'] as const
+  static $columns = ['cantidad', 'cantidadNormalizada', 'estadoRegistro', 'fechaActualizacion', 'fechaDato', 'fechaRegistro', 'fuenteDato', 'idActividad', 'idComponenteHidrico', 'idDatoHidrico', 'idPeriodo', 'idTipoAgua', 'idUnidad', 'idUnidadNormalizada', 'idUsuarioRegistro', 'observacion', 'soporteMime', 'soporteNombre', 'soporteRuta', 'soporteTamano', 'tipoRegistro'] as const
   $columns = DatoHidricoSchema.$columns
   @column()
   declare cantidad: string
+  @column()
+  declare cantidadNormalizada: string | null
   @column()
   declare estadoRegistro: string
   @column.dateTime()
@@ -421,18 +511,75 @@ export class DatoHidricoSchema extends BaseModel {
   declare fuenteDato: string | null
   @column()
   declare idActividad: bigint | number
+  @column()
+  declare idComponenteHidrico: number | null
   @column({ isPrimary: true })
   declare idDatoHidrico: bigint | number
   @column()
   declare idPeriodo: bigint | number
   @column()
-  declare idTipoAgua: number
+  declare idTipoAgua: number | null
   @column()
   declare idUnidad: number
+  @column()
+  declare idUnidadNormalizada: number | null
   @column()
   declare idUsuarioRegistro: bigint | number
   @column()
   declare observacion: string | null
+  @column()
+  declare soporteMime: string | null
+  @column()
+  declare soporteNombre: string | null
+  @column()
+  declare soporteRuta: string | null
+  @column()
+  declare soporteTamano: number | null
+  @column()
+  declare tipoRegistro: string
+}
+
+export class DatoHidricoProductoSchema extends BaseModel {
+  static $columns = ['cantidad', 'cantidadNormalizada', 'estadoRegistro', 'fechaActualizacion', 'fechaDato', 'fechaRegistro', 'fuenteDato', 'idDatoHidricoProducto', 'idFactorHidricoProducto', 'idOrganizacion', 'idPeriodo', 'idProductoHidrico', 'idSede', 'idUnidad', 'idUnidadNormalizada', 'idUsuarioRegistro', 'observacion', 'paisOrigen', 'regionOrigen'] as const
+  $columns = DatoHidricoProductoSchema.$columns
+  @column()
+  declare cantidad: string
+  @column()
+  declare cantidadNormalizada: string | null
+  @column()
+  declare estadoRegistro: string
+  @column.dateTime()
+  declare fechaActualizacion: DateTime
+  @column.date()
+  declare fechaDato: DateTime | null
+  @column.dateTime()
+  declare fechaRegistro: DateTime
+  @column()
+  declare fuenteDato: string | null
+  @column({ isPrimary: true })
+  declare idDatoHidricoProducto: bigint | number
+  @column()
+  declare idFactorHidricoProducto: bigint | number | null
+  @column()
+  declare idOrganizacion: bigint | number
+  @column()
+  declare idPeriodo: bigint | number
+  @column()
+  declare idProductoHidrico: bigint | number
+  @column()
+  declare idSede: bigint | number | null
+  @column()
+  declare idUnidad: number
+  @column()
+  declare idUnidadNormalizada: number | null
+  @column()
+  declare idUsuarioRegistro: bigint | number
+  @column()
+  declare observacion: string | null
+  @column()
+  declare paisOrigen: string | null
+  @column()
+  declare regionOrigen: string | null
 }
 
 export class DepartamentoSchema extends BaseModel {
@@ -446,6 +593,99 @@ export class DepartamentoSchema extends BaseModel {
   declare idDepartamento: number
   @column()
   declare nombre: string
+}
+
+export class DetalleBalanceHidricoSchema extends BaseModel {
+  static $columns = ['cantidadCaptada', 'cantidadEvaporada', 'cantidadIncorporada', 'cantidadRetornada', 'cuencaDestino', 'cuencaOrigen', 'esReutilizacion', 'idDatoHidrico', 'idUnidadVolumen', 'lugarRetorno', 'observacion', 'retornoValido'] as const
+  $columns = DetalleBalanceHidricoSchema.$columns
+  @column()
+  declare cantidadCaptada: string | null
+  @column()
+  declare cantidadEvaporada: string | null
+  @column()
+  declare cantidadIncorporada: string | null
+  @column()
+  declare cantidadRetornada: string | null
+  @column()
+  declare cuencaDestino: string | null
+  @column()
+  declare cuencaOrigen: string | null
+  @column()
+  declare esReutilizacion: boolean
+  @column({ isPrimary: true })
+  declare idDatoHidrico: bigint | number
+  @column()
+  declare idUnidadVolumen: number
+  @column()
+  declare lugarRetorno: string | null
+  @column()
+  declare observacion: string | null
+  @column()
+  declare retornoValido: boolean
+}
+
+export class DetalleCultivoHidricoSchema extends BaseModel {
+  static $columns = ['areaCultivada', 'coeficienteCultivo', 'cultivo', 'etVerde', 'et0', 'fechaFinCiclo', 'fechaInicioCiclo', 'idDatoHidrico', 'idUnidadArea', 'idUnidadRendimiento', 'observacion', 'precipitacionEfectiva', 'rendimiento'] as const
+  $columns = DetalleCultivoHidricoSchema.$columns
+  @column()
+  declare areaCultivada: string
+  @column()
+  declare coeficienteCultivo: string | null
+  @column()
+  declare cultivo: string
+  @column()
+  declare etVerde: string | null
+  @column()
+  declare et0: string | null
+  @column.date()
+  declare fechaFinCiclo: DateTime | null
+  @column.date()
+  declare fechaInicioCiclo: DateTime | null
+  @column({ isPrimary: true })
+  declare idDatoHidrico: bigint | number
+  @column()
+  declare idUnidadArea: number
+  @column()
+  declare idUnidadRendimiento: number | null
+  @column()
+  declare observacion: string | null
+  @column()
+  declare precipitacionEfectiva: string | null
+  @column()
+  declare rendimiento: string | null
+}
+
+export class DetalleVertimientoHidricoSchema extends BaseModel {
+  static $columns = ['cargaContaminante', 'concentracionEfluente', 'concentracionMaxima', 'concentracionNatural', 'cuerpoReceptor', 'fechaCriterio', 'fuenteCriterio', 'idContaminanteHidrico', 'idCriterioCalidadHidrico', 'idDatoHidrico', 'idUnidadConcentracion', 'idUnidadVolumen', 'observacion', 'volumenDescarga'] as const
+  $columns = DetalleVertimientoHidricoSchema.$columns
+  @column()
+  declare cargaContaminante: string | null
+  @column()
+  declare concentracionEfluente: string
+  @column()
+  declare concentracionMaxima: string | null
+  @column()
+  declare concentracionNatural: string | null
+  @column()
+  declare cuerpoReceptor: string | null
+  @column.date()
+  declare fechaCriterio: DateTime | null
+  @column()
+  declare fuenteCriterio: string | null
+  @column()
+  declare idContaminanteHidrico: number
+  @column()
+  declare idCriterioCalidadHidrico: bigint | number | null
+  @column({ isPrimary: true })
+  declare idDatoHidrico: bigint | number
+  @column()
+  declare idUnidadConcentracion: number
+  @column()
+  declare idUnidadVolumen: number
+  @column()
+  declare observacion: string | null
+  @column()
+  declare volumenDescarga: string
 }
 
 export class FactorEmisionSchema extends BaseModel {
@@ -497,6 +737,51 @@ export class FactorEmisionSchema extends BaseModel {
   declare sectorCategoria: string | null
   @column()
   declare valor: string
+}
+
+export class FactorHidricoProductoSchema extends BaseModel {
+  static $columns = ['anioReferencia', 'esReferenciaGlobal', 'estado', 'estadoAprobacion', 'factorAzul', 'factorGris', 'factorTotal', 'factorVerde', 'fechaCreacion', 'fechaFinVigencia', 'fechaInicioVigencia', 'fuenteBibliografica', 'idFactorHidricoProducto', 'idProductoHidrico', 'idUnidadFactor', 'idUnidadFuncional', 'metodologia', 'paisProduccion', 'region', 'sistemaProductivo'] as const
+  $columns = FactorHidricoProductoSchema.$columns
+  @column()
+  declare anioReferencia: number | null
+  @column()
+  declare esReferenciaGlobal: boolean
+  @column()
+  declare estado: boolean
+  @column()
+  declare estadoAprobacion: string
+  @column()
+  declare factorAzul: string | null
+  @column()
+  declare factorGris: string | null
+  @column()
+  declare factorTotal: string | null
+  @column()
+  declare factorVerde: string | null
+  @column.dateTime()
+  declare fechaCreacion: DateTime
+  @column.date()
+  declare fechaFinVigencia: DateTime | null
+  @column.date()
+  declare fechaInicioVigencia: DateTime
+  @column()
+  declare fuenteBibliografica: string
+  @column({ isPrimary: true })
+  declare idFactorHidricoProducto: bigint | number
+  @column()
+  declare idProductoHidrico: bigint | number
+  @column()
+  declare idUnidadFactor: number
+  @column()
+  declare idUnidadFuncional: number
+  @column()
+  declare metodologia: string | null
+  @column()
+  declare paisProduccion: string | null
+  @column()
+  declare region: string | null
+  @column()
+  declare sistemaProductivo: string | null
 }
 
 export class FuenteEmisionSchema extends BaseModel {
@@ -802,6 +1087,25 @@ export class ProcesoSchema extends BaseModel {
   declare nombre: string
 }
 
+export class ProductoHidricoSchema extends BaseModel {
+  static $columns = ['categoria', 'codigo', 'descripcion', 'estado', 'fechaCreacion', 'idProductoHidrico', 'nombre'] as const
+  $columns = ProductoHidricoSchema.$columns
+  @column()
+  declare categoria: string
+  @column()
+  declare codigo: string
+  @column()
+  declare descripcion: string | null
+  @column()
+  declare estado: boolean
+  @column.dateTime()
+  declare fechaCreacion: DateTime
+  @column({ isPrimary: true })
+  declare idProductoHidrico: bigint | number
+  @column()
+  declare nombre: string
+}
+
 export class RegionalSchema extends BaseModel {
   static $columns = ['codigo', 'estado', 'fechaCreacion', 'idRegional', 'nombre'] as const
   $columns = RegionalSchema.$columns
@@ -992,22 +1296,63 @@ export class ResultadoCarbonoSchema extends BaseModel {
 }
 
 export class ResultadoHidricoSchema extends BaseModel {
-  static $columns = ['fechaCreacion', 'idActividad', 'idCalculoHidrico', 'idComponenteHidrico', 'idResultadoHidrico', 'idUnidad', 'valor'] as const
+  static $columns = ['cantidadConvertida', 'cantidadOriginal', 'fechaCreacion', 'formula', 'fuenteMetodologica', 'idActividad', 'idCalculoHidrico', 'idComponenteHidrico', 'idDatoHidrico', 'idDatoHidricoProducto', 'idResultadoHidrico', 'idUnidad', 'idUnidadConvertida', 'idUnidadOriginal', 'modalidad', 'valor', 'versionMetodologica'] as const
   $columns = ResultadoHidricoSchema.$columns
+  @column()
+  declare cantidadConvertida: string | null
+  @column()
+  declare cantidadOriginal: string | null
   @column.dateTime()
   declare fechaCreacion: DateTime
+  @column()
+  declare formula: string | null
+  @column()
+  declare fuenteMetodologica: string | null
   @column()
   declare idActividad: bigint | number | null
   @column()
   declare idCalculoHidrico: bigint | number
   @column()
   declare idComponenteHidrico: number
+  @column()
+  declare idDatoHidrico: bigint | number | null
+  @column()
+  declare idDatoHidricoProducto: bigint | number | null
   @column({ isPrimary: true })
   declare idResultadoHidrico: bigint | number
   @column()
   declare idUnidad: number
   @column()
+  declare idUnidadConvertida: number | null
+  @column()
+  declare idUnidadOriginal: number | null
+  @column()
+  declare modalidad: string
+  @column()
   declare valor: string
+  @column()
+  declare versionMetodologica: string | null
+}
+
+export class ResultadoHidricoDetalleSchema extends BaseModel {
+  static $columns = ['conversion', 'factorAplicado', 'formula', 'idResultadoHidrico', 'idResultadoHidricoDetalle', 'notas', 'parametrosAplicados', 'variables'] as const
+  $columns = ResultadoHidricoDetalleSchema.$columns
+  @column()
+  declare conversion: any | null
+  @column()
+  declare factorAplicado: any | null
+  @column()
+  declare formula: string
+  @column()
+  declare idResultadoHidrico: bigint | number
+  @column({ isPrimary: true })
+  declare idResultadoHidricoDetalle: bigint | number
+  @column()
+  declare notas: string | null
+  @column()
+  declare parametrosAplicados: any
+  @column()
+  declare variables: any
 }
 
 export class RolSchema extends BaseModel {
