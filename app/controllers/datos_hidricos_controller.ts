@@ -1,3 +1,4 @@
+import { decimalTexto, fechaTexto } from '#services/catalogo_reglas'
 import DatoHidricoService from '#services/dato_hidrico_service'
 import DatoHidricoTransformer from '#transformers/dato_hidrico_transformer'
 import {
@@ -66,6 +67,16 @@ export default class DatosHidricosController {
         id: c.id,
         codigo: c.codigo,
         nombre: c.nombre,
+      })),
+      criteriosCalidad: opciones.criterios.map((c) => ({
+        id: c.id,
+        contaminanteHidricoId: c.contaminanteHidricoId,
+        cuerpoReceptor: c.cuerpoReceptor,
+        concentracionMaxima: decimalTexto(c.concentracionMaxima),
+        concentracionNatural: decimalTexto(c.concentracionNatural),
+        unidadConcentracionSimbolo: c.unidadConcentracion?.simbolo ?? null,
+        fuente: c.fuente,
+        fechaCriterio: fechaTexto(c.fechaCriterio),
       })),
     })
   }

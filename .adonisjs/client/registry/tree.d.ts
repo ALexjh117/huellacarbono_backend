@@ -153,6 +153,13 @@ export interface ApiDefinition {
     show: typeof routes['parametrosHidricos.show']
     update: typeof routes['parametrosHidricos.update']
   }
+  criteriosCalidadHidricos: {
+    opciones: typeof routes['criteriosCalidadHidricos.opciones']
+    index: typeof routes['criteriosCalidadHidricos.index']
+    store: typeof routes['criteriosCalidadHidricos.store']
+    show: typeof routes['criteriosCalidadHidricos.show']
+    update: typeof routes['criteriosCalidadHidricos.update']
+  }
   datosHidricos: {
     opciones: typeof routes['datosHidricos.opciones']
     index: typeof routes['datosHidricos.index']

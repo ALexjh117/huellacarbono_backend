@@ -1230,6 +1230,71 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/parametros_hidricos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'criteriosCalidadHidricos.opciones': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/criterios-calidad-hidricos/opciones'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['opciones']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['opciones']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['opciones']>>>
+    }
+  }
+  'criteriosCalidadHidricos.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/criterios-calidad-hidricos'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/criterio_calidad_hidrico').listCriterioCalidadValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'criteriosCalidadHidricos.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/criterios-calidad-hidricos'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/criterio_calidad_hidrico').createCriterioCalidadValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/criterio_calidad_hidrico').createCriterioCalidadValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'criteriosCalidadHidricos.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/criterios-calidad-hidricos/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['show']>>>
+    }
+  }
+  'criteriosCalidadHidricos.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/criterios-calidad-hidricos/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/criterio_calidad_hidrico').updateCriterioCalidadValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/criterio_calidad_hidrico').updateCriterioCalidadValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/criterios_calidad_hidricos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'datosHidricos.opciones': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/datos-hidricos/opciones'

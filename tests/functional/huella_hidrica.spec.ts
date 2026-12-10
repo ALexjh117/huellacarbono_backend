@@ -659,4 +659,121 @@ test.group('Huella hidrica API', (group) => {
       })
     calc.assertStatus(422)
   })
+
+  test('9) criterio de calidad del catalogo llena Cmax y Cnat del vertimiento', async ({
+    client,
+    assert,
+  }) => {
+    const { token, usuario } = await prepararAdmin(client, `hidrica.criterio.${Date.now()}@test.local`)
+    const fx = await fixtures(usuario.id)
+
+    const opcionesCatalogo = await client
+      .get('/api/v1/criterios-calidad-hidricos/opciones')
+      .bearerToken(token)
+    opcionesCatalogo.assertStatus(200)
+    assert.include(
+      data<{ unidades: { id: number }[] }>(opcionesCatalogo).unidades.map((u) => u.id),
+      fx.mgL.id
+    )
+
+    const crear = await client
+      .post('/api/v1/criterios-calidad-hidricos')
+      .bearerToken(token)
+      .json({
+        contaminanteHidricoId: fx.contaminante.id,
+        unidadConcentracionId: fx.mgL.id,
+        cuerpoReceptor: 'Rio ejemplo',
+        concentracionMaxima: '15',
+        concentracionNatural: '1',
+        fuente: 'Objetivo de calidad CAR',
+        fechaCriterio: '2025-01-01',
+        fechaInicioVigencia: '2025-01-01',
+      })
+    crear.assertStatus(200)
+    const criterio = data<{ id: number; concentracionMaxima: string }>(crear)
+    assert.equal(criterio.concentracionMaxima, '15')
+
+    const invalido = await client
+      .post('/api/v1/criterios-calidad-hidricos')
+      .bearerToken(token)
+      .json({
+        contaminanteHidricoId: fx.contaminante.id,
+        unidadConcentracionId: fx.mgL.id,
+        cuerpoReceptor: 'Rio ejemplo',
+        concentracionMaxima: '1',
+        concentracionNatural: '5',
+        fuente: 'Fuente',
+        fechaCriterio: '2025-01-01',
+        fechaInicioVigencia: '2025-01-01',
+      })
+    invalido.assertStatus(422)
+
+    const opcionesDatos = await client
+      .get('/api/v1/datos-hidricos/opciones')
+      .qs({ organizacionId: fx.organizacion.id, sedeId: fx.sede.id })
+      .bearerToken(token)
+    opcionesDatos.assertStatus(200)
+    assert.include(
+      data<{ criteriosCalidad: { id: number }[] }>(opcionesDatos).criteriosCalidad.map((c) => c.id),
+      criterio.id
+    )
+
+    const vertimiento = await client
+      .post('/api/v1/datos-hidricos')
+      .bearerToken(token)
+      .json({
+        actividadId: fx.actividad.id,
+        periodoId: fx.periodo.id,
+        tipoRegistro: 'VERTIMIENTO',
+        unidadId: fx.m3.id,
+        cantidad: '1',
+        detalleVertimiento: {
+          contaminanteHidricoId: fx.contaminante.id,
+          criterioCalidadHidricoId: criterio.id,
+          volumenDescarga: '1',
+          unidadVolumenId: fx.m3.id,
+          concentracionEfluente: '10000',
+          concentracionMaxima: '999',
+          unidadConcentracionId: fx.mgL.id,
+        },
+      })
+    vertimiento.assertStatus(200)
+    const guardado = data<{
+      detalleVertimiento: {
+        concentracionMaxima: string
+        concentracionNatural: string
+        fuenteCriterio: string
+        cuerpoReceptor: string
+      }
+    }>(vertimiento).detalleVertimiento
+    assert.equal(Number(guardado.concentracionMaxima), 15)
+    assert.equal(Number(guardado.concentracionNatural), 1)
+    assert.equal(guardado.fuenteCriterio, 'Objetivo de calidad CAR')
+    assert.equal(guardado.cuerpoReceptor, 'Rio ejemplo')
+
+    const otro = await ContaminanteHidrico.create({
+      codigo: `DBO-${Date.now()}`,
+      nombre: 'Demanda bioquimica de oxigeno',
+      estado: true,
+    })
+    const cruzado = await client
+      .post('/api/v1/datos-hidricos')
+      .bearerToken(token)
+      .json({
+        actividadId: fx.actividad.id,
+        periodoId: fx.periodo.id,
+        tipoRegistro: 'VERTIMIENTO',
+        unidadId: fx.m3.id,
+        cantidad: '1',
+        detalleVertimiento: {
+          contaminanteHidricoId: otro.id,
+          criterioCalidadHidricoId: criterio.id,
+          volumenDescarga: '1',
+          unidadVolumenId: fx.m3.id,
+          concentracionEfluente: '10',
+          unidadConcentracionId: fx.mgL.id,
+        },
+      })
+    cruzado.assertStatus(422)
+  })
 })

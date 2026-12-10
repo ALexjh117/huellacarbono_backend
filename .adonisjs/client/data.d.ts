@@ -15,6 +15,7 @@ import type CalculoHidricoTransformer from '#transformers/calculo_hidrico_transf
 import type CatalogoEmisionTransformer from '#transformers/catalogo_emision_transformer'
 import type CentroFormacionTransformer from '#transformers/centro_formacion_transformer'
 import type ComponenteHidricoTransformer from '#transformers/componente_hidrico_transformer'
+import type CriterioCalidadHidricoTransformer from '#transformers/criterio_calidad_hidrico_transformer'
 import type DatoActividadCarbonoTransformer from '#transformers/dato_actividad_carbono_transformer'
 import type DatoHidricoProductoTransformer from '#transformers/dato_hidrico_producto_transformer'
 import type DatoHidricoTransformer from '#transformers/dato_hidrico_transformer'
@@ -77,6 +78,10 @@ export namespace Data {
   export type ComponenteHidrico = InferData<ComponenteHidricoTransformer>
   export namespace ComponenteHidrico {
     export type Variants = InferVariants<ComponenteHidricoTransformer>
+  }
+  export type CriterioCalidadHidrico = InferData<CriterioCalidadHidricoTransformer>
+  export namespace CriterioCalidadHidrico {
+    export type Variants = InferVariants<CriterioCalidadHidricoTransformer>
   }
   export type DatoActividadCarbono = InferData<DatoActividadCarbonoTransformer>
   export namespace DatoActividadCarbono {

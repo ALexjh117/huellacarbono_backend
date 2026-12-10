@@ -23,6 +23,8 @@ const MetodologiasController = () => import('#controllers/metodologias_controlle
 const OrganizacionesController = () => import('#controllers/organizaciones_controller')
 const PeriodosMedicionController = () => import('#controllers/periodos_medicion_controller')
 const ParametrosHidricosController = () => import('#controllers/parametros_hidricos_controller')
+const CriteriosCalidadHidricosController = () =>
+  import('#controllers/criterios_calidad_hidricos_controller')
 const DatosHidricosController = () => import('#controllers/datos_hidricos_controller')
 const ProductosHidricosController = () => import('#controllers/productos_hidricos_controller')
 const FactoresHidricosProductosController = () =>
@@ -587,6 +589,34 @@ router
       })
       .prefix('parametros-hidricos')
       .as('parametrosHidricos')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('opciones', [CriteriosCalidadHidricosController, 'opciones'])
+          .as('opciones')
+          .use(middleware.permission('parametro_hidrico.ver'))
+        router
+          .get('/', [CriteriosCalidadHidricosController, 'index'])
+          .as('index')
+          .use(middleware.permission('parametro_hidrico.ver'))
+        router
+          .post('/', [CriteriosCalidadHidricosController, 'store'])
+          .as('store')
+          .use(middleware.permission('parametro_hidrico.crear'))
+        router
+          .get(':id', [CriteriosCalidadHidricosController, 'show'])
+          .as('show')
+          .use(middleware.permission('parametro_hidrico.ver'))
+        router
+          .patch(':id', [CriteriosCalidadHidricosController, 'update'])
+          .as('update')
+          .use(middleware.permission('parametro_hidrico.editar'))
+      })
+      .prefix('criterios-calidad-hidricos')
+      .as('criteriosCalidadHidricos')
       .use(middleware.auth())
       .use(middleware.account())
 

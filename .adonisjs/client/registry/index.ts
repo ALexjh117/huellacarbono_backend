@@ -572,6 +572,36 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"parametros-hidricos"],[1,"id"]],
     types: placeholder as Registry['parametrosHidricos.update']['types'],
   },
+  'criteriosCalidadHidricos.opciones': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/criterios-calidad-hidricos/opciones',
+    tokens: [[0,"api"],[0,"v1"],[0,"criterios-calidad-hidricos"],[0,"opciones"]],
+    types: placeholder as Registry['criteriosCalidadHidricos.opciones']['types'],
+  },
+  'criteriosCalidadHidricos.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/criterios-calidad-hidricos',
+    tokens: [[0,"api"],[0,"v1"],[0,"criterios-calidad-hidricos"]],
+    types: placeholder as Registry['criteriosCalidadHidricos.index']['types'],
+  },
+  'criteriosCalidadHidricos.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/criterios-calidad-hidricos',
+    tokens: [[0,"api"],[0,"v1"],[0,"criterios-calidad-hidricos"]],
+    types: placeholder as Registry['criteriosCalidadHidricos.store']['types'],
+  },
+  'criteriosCalidadHidricos.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/criterios-calidad-hidricos/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"criterios-calidad-hidricos"],[1,"id"]],
+    types: placeholder as Registry['criteriosCalidadHidricos.show']['types'],
+  },
+  'criteriosCalidadHidricos.update': {
+    methods: ["PATCH"],
+    pattern: '/api/v1/criterios-calidad-hidricos/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"criterios-calidad-hidricos"],[1,"id"]],
+    types: placeholder as Registry['criteriosCalidadHidricos.update']['types'],
+  },
   'datosHidricos.opciones': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/datos-hidricos/opciones',

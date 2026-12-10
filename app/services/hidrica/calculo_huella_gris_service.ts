@@ -101,6 +101,10 @@ export default class CalculoHuellaGrisService {
         deltaKgM3: delta,
         volumenDescarga: detalle.volumenDescarga,
         concentracionEfluente: detalle.concentracionEfluente,
+        criterioCalidadHidricoId: detalle.criterioCalidadHidricoId
+          ? String(detalle.criterioCalidadHidricoId)
+          : null,
+        fuenteCriterio: detalle.fuenteCriterio,
       },
       pendiente: false,
     }

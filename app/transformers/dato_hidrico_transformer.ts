@@ -83,6 +83,8 @@ export default class DatoHidricoTransformer extends BaseTransformer<DatoHidrico>
             concentracionNatural: this.resource.detalleVertimiento.concentracionNatural,
             concentracionMaxima: this.resource.detalleVertimiento.concentracionMaxima,
             cuerpoReceptor: this.resource.detalleVertimiento.cuerpoReceptor,
+            criterioCalidadHidricoId: this.resource.detalleVertimiento.criterioCalidadHidricoId,
+            fuenteCriterio: this.resource.detalleVertimiento.fuenteCriterio,
           }
         : null,
     }

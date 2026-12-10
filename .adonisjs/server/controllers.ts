@@ -15,6 +15,7 @@ export const controllers = {
   Catalogos: () => import('#controllers/catalogos_controller'),
   CentrosFormacion: () => import('#controllers/centros_formacion_controller'),
   ComponentesHidricos: () => import('#controllers/componentes_hidricos_controller'),
+  CriteriosCalidadHidricos: () => import('#controllers/criterios_calidad_hidricos_controller'),
   DatosActividadCarbono: () => import('#controllers/datos_actividad_carbono_controller'),
   DatosHidricos: () => import('#controllers/datos_hidricos_controller'),
   DatosHidricosProductos: () => import('#controllers/datos_hidricos_productos_controller'),

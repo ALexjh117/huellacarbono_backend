@@ -98,6 +98,11 @@ export type ScannedRoutes = {
     'parametrosHidricos.store': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'parametrosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'criteriosCalidadHidricos.opciones': { paramsTuple?: []; params?: {} }
+    'criteriosCalidadHidricos.index': { paramsTuple?: []; params?: {} }
+    'criteriosCalidadHidricos.store': { paramsTuple?: []; params?: {} }
+    'criteriosCalidadHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'criteriosCalidadHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'datosHidricos.index': { paramsTuple?: []; params?: {} }
     'datosHidricos.store': { paramsTuple?: []; params?: {} }
@@ -212,6 +217,9 @@ export type ScannedRoutes = {
     'parametrosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.index': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'criteriosCalidadHidricos.opciones': { paramsTuple?: []; params?: {} }
+    'criteriosCalidadHidricos.index': { paramsTuple?: []; params?: {} }
+    'criteriosCalidadHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'datosHidricos.index': { paramsTuple?: []; params?: {} }
     'datosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -297,6 +305,9 @@ export type ScannedRoutes = {
     'parametrosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.index': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'criteriosCalidadHidricos.opciones': { paramsTuple?: []; params?: {} }
+    'criteriosCalidadHidricos.index': { paramsTuple?: []; params?: {} }
+    'criteriosCalidadHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'datosHidricos.index': { paramsTuple?: []; params?: {} }
     'datosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -362,6 +373,7 @@ export type ScannedRoutes = {
     'factoresEmision.importaciones.rechazar': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'factoresEmision.store': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.store': { paramsTuple?: []; params?: {} }
+    'criteriosCalidadHidricos.store': { paramsTuple?: []; params?: {} }
     'datosHidricos.store': { paramsTuple?: []; params?: {} }
     'datosHidricos.soporte.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'productosHidricos.store': { paramsTuple?: []; params?: {} }
@@ -407,6 +419,7 @@ export type ScannedRoutes = {
     'metodologias.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'factoresEmision.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'parametrosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'criteriosCalidadHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'productosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'factoresHidricosProductos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

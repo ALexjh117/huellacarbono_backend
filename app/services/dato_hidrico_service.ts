@@ -12,6 +12,7 @@ import TipoAgua from '#models/tipo_agua'
 import UnidadMedida from '#models/unidad_medida'
 import { aFecha, exigirActivo, limpiar } from '#services/catalogo_reglas'
 import { rethrowDatabaseError } from '#services/database_error'
+import ConversionHidricaService from '#services/hidrica/conversion_hidrica_service'
 import {
   exigirAccesoOrganizacion,
   obtenerOrganizacionesAutorizadas,
@@ -278,16 +279,35 @@ async function guardarDetalles(
       'El contaminante no existe',
       'El contaminante está inactivo'
     )
-    if (payload.detalleVertimiento.criterioCalidadHidricoId) {
-      const criterio = await CriterioCalidadHidrico.find(
-        payload.detalleVertimiento.criterioCalidadHidricoId
-      )
+    const vertimiento = { ...payload.detalleVertimiento }
+    if (vertimiento.criterioCalidadHidricoId) {
+      const criterio = await CriterioCalidadHidrico.find(vertimiento.criterioCalidadHidricoId)
       if (!criterio?.estado) {
         throw new Exception('El criterio de calidad no existe o está inactivo', {
           status: 422,
           code: 'E_VALIDATION',
         })
       }
+      if (criterio.contaminanteHidricoId !== vertimiento.contaminanteHidricoId) {
+        throw new Exception('El criterio de calidad corresponde a otro contaminante', {
+          status: 422,
+          code: 'E_VALIDATION',
+        })
+      }
+      const conversion = new ConversionHidricaService()
+      const aUnidadDelDato = (valor: string) =>
+        criterio.unidadConcentracionId === vertimiento.unidadConcentracionId
+          ? valor
+          : conversion.convertirConcentracion(
+              valor,
+              criterio.unidadConcentracionId,
+              vertimiento.unidadConcentracionId
+            )
+      vertimiento.concentracionMaxima = await aUnidadDelDato(criterio.concentracionMaxima)
+      vertimiento.concentracionNatural = await aUnidadDelDato(criterio.concentracionNatural)
+      vertimiento.fuenteCriterio = criterio.fuente
+      vertimiento.fechaCriterio = criterio.fechaCriterio.toISODate()
+      vertimiento.cuerpoReceptor = limpiar(vertimiento.cuerpoReceptor) || criterio.cuerpoReceptor
     }
     const existente = await DetalleVertimientoHidrico.query({ client: trx })
       .where('datoHidricoId', datoId)
@@ -296,19 +316,17 @@ async function guardarDetalles(
     fila.useTransaction(trx)
     fila.merge({
       datoHidricoId: datoId,
-      contaminanteHidricoId: payload.detalleVertimiento.contaminanteHidricoId,
-      criterioCalidadHidricoId: payload.detalleVertimiento.criterioCalidadHidricoId ?? null,
-      volumenDescarga: payload.detalleVertimiento.volumenDescarga,
-      unidadVolumenId: payload.detalleVertimiento.unidadVolumenId,
-      concentracionEfluente: payload.detalleVertimiento.concentracionEfluente,
-      concentracionNatural: payload.detalleVertimiento.concentracionNatural ?? null,
-      concentracionMaxima: payload.detalleVertimiento.concentracionMaxima ?? null,
-      unidadConcentracionId: payload.detalleVertimiento.unidadConcentracionId,
-      cuerpoReceptor: limpiar(payload.detalleVertimiento.cuerpoReceptor) ?? null,
-      fuenteCriterio: limpiar(payload.detalleVertimiento.fuenteCriterio) ?? null,
-      fechaCriterio: payload.detalleVertimiento.fechaCriterio
-        ? aFecha(payload.detalleVertimiento.fechaCriterio)
-        : null,
+      contaminanteHidricoId: vertimiento.contaminanteHidricoId,
+      criterioCalidadHidricoId: vertimiento.criterioCalidadHidricoId ?? null,
+      volumenDescarga: vertimiento.volumenDescarga,
+      unidadVolumenId: vertimiento.unidadVolumenId,
+      concentracionEfluente: vertimiento.concentracionEfluente,
+      concentracionNatural: vertimiento.concentracionNatural ?? null,
+      concentracionMaxima: vertimiento.concentracionMaxima ?? null,
+      unidadConcentracionId: vertimiento.unidadConcentracionId,
+      cuerpoReceptor: limpiar(vertimiento.cuerpoReceptor) ?? null,
+      fuenteCriterio: limpiar(vertimiento.fuenteCriterio) ?? null,
+      fechaCriterio: vertimiento.fechaCriterio ? aFecha(vertimiento.fechaCriterio) : null,
       cargaContaminante: payload.detalleVertimiento.cargaContaminante ?? null,
       observacion: limpiar(payload.detalleVertimiento.observacion) ?? null,
     })
@@ -374,7 +392,8 @@ export default class DatoHidricoService {
       .preload('proceso', (p) => p.preload('sede'))
       .orderBy('nombre', 'asc')
 
-    const [periodos, actividades, tiposAgua, componentes, unidades, contaminantes] =
+    const hoy = new Date().toISOString().slice(0, 10)
+    const [periodos, actividades, tiposAgua, componentes, unidades, contaminantes, criterios] =
       await Promise.all([
         PeriodoMedicion.query()
           .where('organizacionId', organizacionId)
@@ -384,9 +403,17 @@ export default class DatoHidricoService {
         ComponenteHidrico.query().where('estado', true).orderBy('codigo', 'asc'),
         UnidadMedida.query().where('estado', true).orderBy('nombre', 'asc'),
         ContaminanteHidrico.query().where('estado', true).orderBy('nombre', 'asc'),
+        CriterioCalidadHidrico.query()
+          .where('estado', true)
+          .where('fecha_inicio_vigencia', '<=', hoy)
+          .where((builder) => {
+            builder.whereNull('fecha_fin_vigencia').orWhere('fecha_fin_vigencia', '>=', hoy)
+          })
+          .preload('unidadConcentracion')
+          .orderBy('cuerpo_receptor', 'asc'),
       ])
 
-    return { periodos, actividades, tiposAgua, componentes, unidades, contaminantes }
+    return { periodos, actividades, tiposAgua, componentes, unidades, contaminantes, criterios }
   }
 
   async create(usuarioId: number, payload: CrearPayload) {
