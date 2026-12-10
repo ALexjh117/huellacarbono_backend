@@ -37,12 +37,13 @@ export default class extends BaseSchema {
       throw new Error(`Faltan tablas requeridas para el módulo hídrico: ${missing.join(', ')}`)
     }
 
-    // --- Catálogos iniciales VERDE / AZUL / GRIS ---
+    // --- Catálogos iniciales VERDE / AZUL / GRIS / TOTAL ---
     await this.schema.raw(`
       INSERT INTO componente_hidrico (codigo, nombre, descripcion, estado) VALUES
         ('VERDE', 'Huella hídrica verde', 'Agua lluvia consumida principalmente por evapotranspiración', TRUE),
         ('AZUL', 'Huella hídrica azul', 'Consumo de agua superficial o subterránea', TRUE),
-        ('GRIS', 'Huella hídrica gris', 'Volumen teórico para asimilar carga contaminante', TRUE)
+        ('GRIS', 'Huella hídrica gris', 'Volumen teórico para asimilar carga contaminante', TRUE),
+        ('TOTAL', 'Huella hídrica total (sin desglose)', 'Factor o resultado solo con valor total; no inventa verde/azul/gris', TRUE)
       ON CONFLICT (codigo) DO NOTHING
     `)
 

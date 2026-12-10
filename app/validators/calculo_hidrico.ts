@@ -6,6 +6,10 @@ export const listCalculoHidricoValidator = vine.create({
   sedeId: vine.number().positive().optional(),
 })
 
+export const opcionesCalculoHidricoValidator = vine.create({
+  organizacionId: vine.number().positive(),
+})
+
 export const createCalculoHidricoValidator = vine.create({
   organizacionId: vine.number().positive(),
   periodoId: vine.number().positive(),

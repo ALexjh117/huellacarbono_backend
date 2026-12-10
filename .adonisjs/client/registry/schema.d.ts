@@ -1295,6 +1295,45 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'datosHidricos.soporte.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/datos-hidricos/:id/soporte'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['subirSoporte']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['subirSoporte']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['subirSoporte']>>>
+    }
+  }
+  'datosHidricos.soporte.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/datos-hidricos/:id/soporte'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['descargarSoporte']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['descargarSoporte']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['descargarSoporte']>>>
+    }
+  }
+  'datosHidricos.soporte.destroy': {
+    methods: ["DELETE"]
+    pattern: '/api/v1/datos-hidricos/:id/soporte'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['eliminarSoporte']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['eliminarSoporte']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_controller').default['eliminarSoporte']>>>
+    }
+  }
   'productosHidricos.index': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/productos-hidricos'
@@ -1423,6 +1462,19 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['update']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'calculosHidricos.opciones': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/calculos-hidricos/opciones'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/calculo_hidrico').opcionesCalculoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['opciones']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['opciones']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['opciones']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'calculosHidricos.index': {

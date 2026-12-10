@@ -182,6 +182,7 @@ async function fixtures(usuarioId: number) {
     ['VERDE', 'Huella hídrica verde'],
     ['AZUL', 'Huella hídrica azul'],
     ['GRIS', 'Huella hídrica gris'],
+    ['TOTAL', 'Huella hídrica total (sin desglose)'],
   ] as const) {
     const existing = await ComponenteHidrico.findBy('codigo', item[0])
     if (!existing) {
@@ -522,5 +523,120 @@ test.group('Huella hidrica API', (group) => {
       .bearerToken(token)
     list.assertStatus(200)
     assert.isArray(data<unknown[]>(list))
+  })
+
+  test('6) opciones de calculo hidrico', async ({ client, assert }) => {
+    const { token, usuario } = await prepararAdmin(client, `hidrica.calc.opc.${Date.now()}@test.local`)
+    const fx = await fixtures(usuario.id)
+
+    const response = await client
+      .get('/api/v1/calculos-hidricos/opciones')
+      .qs({ organizacionId: fx.organizacion.id })
+      .bearerToken(token)
+
+    response.assertStatus(200)
+    const body = data<{
+      periodos: { id: number }[]
+      sedes: { id: number }[]
+      versiones: { id: number; metodologiaNombre: string | null }[]
+    }>(response)
+    assert.isAbove(body.periodos.length, 0)
+    assert.isAbove(body.sedes.length, 0)
+    assert.isAbove(body.versiones.length, 0)
+  })
+
+  test('7) cultivo sin ET_verde queda pendiente y no inventa volumen', async ({ client, assert }) => {
+    const { token, usuario } = await prepararAdmin(client, `hidrica.pendiente.${Date.now()}@test.local`)
+    const fx = await fixtures(usuario.id)
+
+    const cultivo = await client
+      .post('/api/v1/datos-hidricos')
+      .bearerToken(token)
+      .json({
+        actividadId: fx.actividad.id,
+        periodoId: fx.periodo.id,
+        tipoRegistro: 'CULTIVO',
+        unidadId: fx.ha.id,
+        cantidad: '4',
+        fechaDato: '2026-03-01',
+        detalleCultivo: {
+          cultivo: 'Cafe',
+          areaCultivada: '4',
+          unidadAreaId: fx.ha.id,
+          et0: '5',
+          coeficienteCultivo: '1.2',
+        },
+      })
+    cultivo.assertStatus(200)
+
+    const calc = await client
+      .post('/api/v1/calculos-hidricos')
+      .bearerToken(token)
+      .json({
+        organizacionId: fx.organizacion.id,
+        sedeId: fx.sede.id,
+        periodoId: fx.periodo.id,
+        versionId: fx.version.id,
+        ambito: 'SEDE',
+      })
+    calc.assertStatus(422)
+    assert.match(String((calc.body() as { message?: string }).message ?? ''), /Pendientes|ET_verde/i)
+  })
+
+  test('8) factor fuera de vigencia rechaza el calculo indirecto', async ({ client }) => {
+    const { token, usuario } = await prepararAdmin(client, `hidrica.vigencia.${Date.now()}@test.local`)
+    const fx = await fixtures(usuario.id)
+
+    const productoRes = await client
+      .post('/api/v1/productos-hidricos')
+      .bearerToken(token)
+      .json({
+        codigo: `VIG-${Date.now()}`,
+        nombre: 'Insumo vencido',
+        categoria: 'INSUMO',
+      })
+    const producto = data<{ id: number }>(productoRes)
+
+    const factorRes = await client
+      .post('/api/v1/factores-hidricos-productos')
+      .bearerToken(token)
+      .json({
+        productoHidricoId: producto.id,
+        unidadFuncionalId: fx.kg.id,
+        unidadFactorId: fx.litro.id,
+        factorTotal: '100',
+        fuenteBibliografica: 'Fuente prueba',
+        fechaInicioVigencia: '2010-01-01',
+        fechaFinVigencia: '2015-12-31',
+        estadoAprobacion: 'APROBADO',
+      })
+    const factor = data<{ id: number }>(factorRes)
+
+    const uso = await client
+      .post('/api/v1/datos-hidricos-productos')
+      .bearerToken(token)
+      .json({
+        organizacionId: fx.organizacion.id,
+        sedeId: fx.sede.id,
+        periodoId: fx.periodo.id,
+        productoHidricoId: producto.id,
+        factorHidricoProductoId: factor.id,
+        unidadId: fx.kg.id,
+        cantidad: '1',
+        fechaDato: '2026-06-01',
+      })
+    uso.assertStatus(200)
+
+    const calc = await client
+      .post('/api/v1/calculos-hidricos')
+      .bearerToken(token)
+      .json({
+        organizacionId: fx.organizacion.id,
+        sedeId: fx.sede.id,
+        periodoId: fx.periodo.id,
+        versionId: fx.version.id,
+        ambito: 'SEDE',
+      })
+    calc.assertStatus(422)
   })
 })

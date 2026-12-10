@@ -17,9 +17,37 @@ import {
   obtenerOrganizacionesAutorizadas,
 } from '#services/access_control'
 import { Exception } from '@adonisjs/core/exceptions'
+import app from '@adonisjs/core/services/app'
 import db from '@adonisjs/lucid/services/db'
+import { randomUUID } from 'node:crypto'
+import { mkdir, unlink } from 'node:fs/promises'
+import { join } from 'node:path'
 import type { DateTime } from 'luxon'
 import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
+
+const SOPORTE_DIR = 'storage/soportes-hidricos'
+const SOPORTE_MIME = new Set([
+  'application/pdf',
+  'image/png',
+  'image/jpeg',
+  'image/jpg',
+])
+
+/** Archivo multipart ya validado por el controlador (`request.file`). */
+type ArchivoSoporte = {
+  clientName: string
+  size: number
+  extname?: string
+  type?: string
+  subtype?: string
+  hasErrors: boolean
+  errors: { message: string }[]
+  fileName?: string
+  move: (
+    location: string,
+    options?: { name?: string; overwrite?: boolean }
+  ) => Promise<unknown>
+}
 
 type DetalleCultivoPayload = {
   cultivo: string
@@ -479,6 +507,135 @@ export default class DatoHidricoService {
       })
     } catch (error) {
       rethrowDatabaseError(error, 'No se pudo actualizar el dato hídrico')
+    }
+  }
+
+  /**
+   * Adjunta soporte de laboratorio (PDF/PNG/JPEG) a un vertimiento.
+   * Si ya había archivo, se reemplaza y se borra el anterior del disco.
+   */
+  async guardarSoporte(id: number, usuarioId: number, archivo: ArchivoSoporte) {
+    const dato = await this.show(id, usuarioId)
+    if (dato.tipoRegistro !== 'VERTIMIENTO') {
+      throw new Exception('Solo los vertimientos admiten soporte de laboratorio', {
+        status: 422,
+        code: 'E_VALIDATION',
+      })
+    }
+    if (archivo.hasErrors) {
+      throw new Exception(archivo.errors?.[0]?.message ?? 'El archivo de soporte no es válido', {
+        status: 422,
+        code: 'E_VALIDATION',
+      })
+    }
+
+    const nombreCliente = (archivo.clientName ?? '').trim()
+    const ext = (archivo.extname ?? '').toLowerCase()
+    const mimeCompleto =
+      archivo.type && archivo.subtype
+        ? `${archivo.type}/${archivo.subtype}`
+        : (archivo.type ?? '')
+    const mime = mimeCompleto.toLowerCase()
+    const extOk = ['pdf', 'png', 'jpg', 'jpeg'].includes(ext)
+    const mimeOk =
+      !mime ||
+      SOPORTE_MIME.has(mime) ||
+      mime === 'application/octet-stream' ||
+      mime === 'image/jpg'
+    if (!extOk || !mimeOk) {
+      throw new Exception('Solo se admiten PDF, PNG o JPEG como soporte de laboratorio', {
+        status: 422,
+        code: 'E_VALIDATION',
+      })
+    }
+
+    const carpeta = app.makePath(SOPORTE_DIR)
+    await mkdir(carpeta, { recursive: true })
+    const nombreGuardado = `${dato.id}-${randomUUID()}.${ext === 'jpeg' ? 'jpg' : ext}`
+    try {
+      await archivo.move(carpeta, { name: nombreGuardado, overwrite: true })
+    } catch (error) {
+      const detalle = error instanceof Error ? error.message : 'error al mover el archivo'
+      throw new Exception(`No fue posible guardar el archivo de soporte (${detalle})`, {
+        status: 500,
+        code: 'E_UPLOAD',
+      })
+    }
+    if (archivo.hasErrors || !archivo.fileName) {
+      throw new Exception('No fue posible guardar el archivo de soporte en el servidor', {
+        status: 500,
+        code: 'E_UPLOAD',
+      })
+    }
+
+    const rutaAnterior = dato.soporteRuta
+    const nombreLimpio = limpiar(nombreCliente)?.slice(0, 255)
+    dato.soporteNombre =
+      nombreLimpio && nombreLimpio.toLowerCase() !== 'blob'
+        ? nombreLimpio
+        : `soporte.${ext === 'jpeg' ? 'jpg' : ext}`
+    dato.soporteRuta = nombreGuardado
+    dato.soporteMime =
+      mime && SOPORTE_MIME.has(mime)
+        ? mime
+        : ext === 'pdf'
+          ? 'application/pdf'
+          : ext === 'png'
+            ? 'image/png'
+            : 'image/jpeg'
+    const tamano = Number(archivo.size)
+    dato.soporteTamano = Number.isFinite(tamano) && tamano >= 0 ? Math.trunc(tamano) : null
+
+    try {
+      await dato.save()
+    } catch (error) {
+      await this.borrarArchivo(nombreGuardado)
+      rethrowDatabaseError(error, 'No fue posible registrar el soporte del dato hídrico')
+    }
+
+    if (rutaAnterior && rutaAnterior !== nombreGuardado) {
+      await this.borrarArchivo(rutaAnterior)
+    }
+
+    return this.show(dato.id, usuarioId)
+  }
+
+  async leerSoporte(id: number, usuarioId: number) {
+    const dato = await this.show(id, usuarioId)
+    if (!dato.soporteRuta) {
+      throw new Exception('Este dato hídrico no tiene archivo de soporte', {
+        status: 404,
+        code: 'E_NOT_FOUND',
+      })
+    }
+    return {
+      rutaAbsoluta: join(app.makePath(SOPORTE_DIR), dato.soporteRuta),
+      nombre: dato.soporteNombre ?? 'soporte.pdf',
+      mime: dato.soporteMime ?? 'application/pdf',
+    }
+  }
+
+  async eliminarSoporte(id: number, usuarioId: number) {
+    const dato = await this.show(id, usuarioId)
+    const ruta = dato.soporteRuta
+    dato.soporteNombre = null
+    dato.soporteRuta = null
+    dato.soporteMime = null
+    dato.soporteTamano = null
+    try {
+      await dato.save()
+    } catch (error) {
+      rethrowDatabaseError(error, 'No fue posible quitar el soporte del dato hídrico')
+    }
+    if (ruta) await this.borrarArchivo(ruta)
+    return this.show(dato.id, usuarioId)
+  }
+
+  private async borrarArchivo(nombre: string) {
+    try {
+      await unlink(join(app.makePath(SOPORTE_DIR), nombre))
+    } catch {
+      // El archivo puede no existir (borrado previo o entorno limpio).
     }
   }
 }

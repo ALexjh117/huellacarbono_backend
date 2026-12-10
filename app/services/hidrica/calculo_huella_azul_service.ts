@@ -53,7 +53,16 @@ export default class CalculoHuellaAzulService {
     const extraida =
       detalle.esReutilizacion || !captada ? '0' : captada
 
-    if (evaporada !== null || incorporada !== null) {
+    // Preferente solo si hay desglose real (>0). Ceros del formulario no deben
+    // tapar el balance extracción − retorno (p. ej. captada 4000, retorno 700).
+    const evaporadaPositiva = evaporada !== null && aEnteroHidrico(evaporada) > 0n
+    const incorporadaPositiva = incorporada !== null && aEnteroHidrico(incorporada) > 0n
+    const usarDesglose =
+      evaporadaPositiva ||
+      incorporadaPositiva ||
+      (captada === null && (evaporada !== null || incorporada !== null))
+
+    if (usarDesglose) {
       let consumo = '0'
       if (evaporada) consumo = sumarHidrico(consumo, evaporada)
       if (incorporada) consumo = sumarHidrico(consumo, incorporada)

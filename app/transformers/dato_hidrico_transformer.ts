@@ -35,6 +35,10 @@ export default class DatoHidricoTransformer extends BaseTransformer<DatoHidrico>
       fuenteDato: this.resource.fuenteDato,
       observacion: this.resource.observacion,
       estadoRegistro: this.resource.estadoRegistro,
+      soporteNombre: this.resource.soporteRuta
+        ? (this.resource.soporteNombre ?? 'soporte')
+        : null,
+      soporteDisponible: Boolean(this.resource.soporteRuta),
       detalleCultivo: this.resource.detalleCultivo
         ? {
             cultivo: this.resource.detalleCultivo.cultivo,

@@ -21,7 +21,7 @@ import CalculoHuellaGrisService from '#services/hidrica/calculo_huella_gris_serv
 import CalculoHuellaProductoService from '#services/hidrica/calculo_huella_producto_service'
 import CalculoHuellaVerdeService from '#services/hidrica/calculo_huella_verde_service'
 import ConversionHidricaService from '#services/hidrica/conversion_hidrica_service'
-import { sumarHidrico } from '#services/hidrica/decimal_hidrico'
+import { maxHidrico, sumarHidrico } from '#services/hidrica/decimal_hidrico'
 import { Exception } from '@adonisjs/core/exceptions'
 import db from '@adonisjs/lucid/services/db'
 import { DateTime } from 'luxon'
@@ -122,6 +122,37 @@ export default class CalculoHidricoService {
     return calculo
   }
 
+  async opciones(usuarioId: number, organizacionId: number) {
+    await exigirAccesoOrganizacion(usuarioId, organizacionId)
+    const organizacion = await Organizacion.find(organizacionId)
+    if (!organizacion?.estado) {
+      throw new Exception('La organización no existe o está inactiva', {
+        status: 404,
+        code: 'E_NOT_FOUND',
+      })
+    }
+
+    const [periodos, sedes, versiones] = await Promise.all([
+      PeriodoMedicion.query()
+        .where('organizacionId', organizacionId)
+        .whereNot('estado', 'BLOQUEADO')
+        .orderBy('fechaInicio', 'desc'),
+      Sede.query()
+        .where('organizacionId', organizacionId)
+        .where('estado', true)
+        .orderBy('nombre', 'asc'),
+      MetodologiaVersion.query()
+        .where('estado', true)
+        .whereHas('metodologia', (metodologia) => {
+          metodologia.where('tipo', 'HIDRICA').where('estado', true)
+        })
+        .preload('metodologia')
+        .orderBy('fechaInicioVigencia', 'desc'),
+    ])
+
+    return { periodos, sedes, versiones }
+  }
+
   async create(usuarioId: number, payload: CrearPayload) {
     await exigirAccesoOrganizacion(usuarioId, payload.organizacionId)
 
@@ -141,12 +172,25 @@ export default class CalculoHidricoService {
       })
     }
 
-    const version = await MetodologiaVersion.find(payload.versionId)
-    if (!version?.estado) {
-      throw new Exception('La versión metodológica no existe o está inactiva', {
+    const version = await MetodologiaVersion.query()
+      .where('id', payload.versionId)
+      .where('estado', true)
+      .preload('metodologia')
+      .first()
+    if (!version?.metodologia?.estado || version.metodologia.tipo !== 'HIDRICA') {
+      throw new Exception('La versión metodológica hídrica no existe o está inactiva', {
         status: 422,
         code: 'E_VALIDATION',
       })
+    }
+    if (
+      version.fechaInicioVigencia > periodo.fechaFin ||
+      (version.fechaFinVigencia && version.fechaFinVigencia < periodo.fechaInicio)
+    ) {
+      throw new Exception(
+        'La versión metodológica no está vigente durante el periodo seleccionado',
+        { status: 422, code: 'E_VALIDATION' }
+      )
     }
 
     const ambito = payload.ambito ?? (payload.sedeId ? 'SEDE' : 'ORGANIZACION')
@@ -187,7 +231,23 @@ export default class CalculoHidricoService {
       })
     }
 
-    const componentes = await ComponenteHidrico.query().where('estado', true)
+    let componentes = await ComponenteHidrico.query().where('estado', true)
+    if (!componentes.some((c) => c.codigo === 'TOTAL')) {
+      const existente = await ComponenteHidrico.findBy('codigo', 'TOTAL')
+      if (!existente) {
+        await ComponenteHidrico.create({
+          codigo: 'TOTAL',
+          nombre: 'Huella hídrica total (sin desglose)',
+          descripcion:
+            'Factor o resultado solo con valor total; no inventa verde/azul/gris',
+          estado: true,
+        })
+      } else if (!existente.estado) {
+        existente.estado = true
+        await existente.save()
+      }
+      componentes = await ComponenteHidrico.query().where('estado', true)
+    }
     const idPorCodigo = new Map(componentes.map((c) => [c.codigo, c.id]))
 
     const datosQuery = DatoHidrico.query()
@@ -206,8 +266,14 @@ export default class CalculoHidricoService {
       .preload('detalleVertimiento')
       .preload('actividad')
 
-    if (payload.datoHidricoIds?.length) {
-      datosQuery.whereIn('id', payload.datoHidricoIds)
+    // Si el cliente envía el array (aunque vacío), acota a esa selección.
+    // Array vacío = no usar datos de ese tipo (evita arrastrar demos viejos del periodo).
+    if (Array.isArray(payload.datoHidricoIds)) {
+      if (!payload.datoHidricoIds.length) {
+        datosQuery.whereRaw('1 = 0')
+      } else {
+        datosQuery.whereIn('id', payload.datoHidricoIds)
+      }
     }
     const datos = await datosQuery
 
@@ -218,8 +284,12 @@ export default class CalculoHidricoService {
       .preload('factor', (f) => f.preload('unidadFuncional').preload('unidadFactor'))
       .preload('producto')
     if (sedeId) productosQuery.where((q) => q.where('sedeId', sedeId).orWhereNull('sedeId'))
-    if (payload.datoHidricoProductoIds?.length) {
-      productosQuery.whereIn('id', payload.datoHidricoProductoIds)
+    if (Array.isArray(payload.datoHidricoProductoIds)) {
+      if (!payload.datoHidricoProductoIds.length) {
+        productosQuery.whereRaw('1 = 0')
+      } else {
+        productosQuery.whereIn('id', payload.datoHidricoProductoIds)
+      }
     }
     const datosProducto = await productosQuery
 
@@ -371,19 +441,11 @@ export default class CalculoHidricoService {
       for (const comp of r.componentes) {
         if (!comp.disponible || comp.valorM3 === null) continue
         if (comp.componente === 'TOTAL') {
-          // Solo se usa TOTAL si no hay desglose
           const hayDesglose = r.componentes.some(
             (c) => c.componente !== 'TOTAL' && c.disponible
           )
           if (hayDesglose) continue
-          // Total sin componente tipificado: se registra como indirecto sin componente verde/azul/gris
-          // Usamos VERDE solo si existe como placeholder? Mejor no. Guardamos con el primer
-          // componente disponible del catálogo solo si hay TOTAL sin desglose — usamos un
-          // resultado sin forzar desglose: asociamos a VERDE con nota? Spec says show total
-          // separately. We'll store under each missing — actually store one line with formula
-          // and pick AZUL as neutral? Better: store three null and one TOTAL line using
-          // componente that exists — use VERDE with formula noting TOTAL.
-          const componenteId = idPorCodigo.get('VERDE')
+          const componenteId = idPorCodigo.get('TOTAL')
           if (!componenteId) continue
           lineas.push({
             actividadId: null,
@@ -395,6 +457,8 @@ export default class CalculoHidricoService {
             variables: {
               advertencia: r.advertencia,
               factorId: factor.id,
+              anioReferencia: r.anioReferencia,
+              sinDesglose: true,
             },
             fuente: r.fuente,
             cantidadOriginal: datoProd.cantidad,
@@ -411,7 +475,11 @@ export default class CalculoHidricoService {
           valor: comp.valorM3,
           datoHidricoProductoId: datoProd.id,
           formula: r.advertencia ? `${comp.formula}. ${r.advertencia}` : comp.formula,
-          variables: { factorId: factor.id, advertencia: r.advertencia },
+          variables: {
+            factorId: factor.id,
+            advertencia: r.advertencia,
+            anioReferencia: r.anioReferencia,
+          },
           fuente: r.fuente,
           cantidadOriginal: datoProd.cantidad,
           unidadOriginalId: datoProd.unidadId,
@@ -435,8 +503,10 @@ export default class CalculoHidricoService {
     const verdeId = idPorCodigo.get('VERDE')
     const azulId = idPorCodigo.get('AZUL')
     const grisId = idPorCodigo.get('GRIS')
+    /** WFN: por actividad, la gris es el máximo entre contaminantes; luego se suma entre actividades. */
+    const grisCriticoPorActividad = new Map<string, { valor: string; lineaIndex: number }>()
 
-    for (const linea of lineas) {
+    lineas.forEach((linea, indice) => {
       if (linea.modalidad === 'INDIRECTO') {
         totalIndirecto = sumarHidrico(totalIndirecto, linea.valor)
       }
@@ -447,7 +517,31 @@ export default class CalculoHidricoService {
         totalAzul = sumarHidrico(totalAzul, linea.valor)
       }
       if (linea.componenteId === grisId && linea.modalidad === 'DIRECTO') {
-        totalGris = sumarHidrico(totalGris, linea.valor)
+        const clave = String(linea.actividadId ?? `dato-${linea.datoHidricoId ?? indice}`)
+        const actual = grisCriticoPorActividad.get(clave)
+        if (!actual || maxHidrico(linea.valor, actual.valor) === linea.valor) {
+          grisCriticoPorActividad.set(clave, { valor: linea.valor, lineaIndex: indice })
+        }
+      }
+    })
+
+    for (const { valor, lineaIndex } of grisCriticoPorActividad.values()) {
+      totalGris = sumarHidrico(totalGris, valor)
+      lineas[lineaIndex].variables = {
+        ...lineas[lineaIndex].variables,
+        contaminanteCritico: true,
+      }
+    }
+
+    for (const [indice, linea] of lineas.entries()) {
+      if (linea.componenteId !== grisId || linea.modalidad !== 'DIRECTO') continue
+      if (linea.variables.contaminanteCritico) continue
+      const clave = String(linea.actividadId ?? `dato-${linea.datoHidricoId ?? indice}`)
+      const critico = grisCriticoPorActividad.get(clave)
+      lineas[indice].variables = {
+        ...linea.variables,
+        contaminanteCritico: false,
+        valorCriticoActividad: critico?.valor ?? null,
       }
     }
 
@@ -456,8 +550,10 @@ export default class CalculoHidricoService {
     const totalHuella = sumarHidrico(sumarHidrico(consumoFisico, totalGris), totalIndirecto)
 
     try {
-      return await db.transaction(async (trx) => {
-        const calculo = await CalculoHidrico.create(
+      // Igual que carbono: guardar dentro de la trx y solo después hacer show().
+      // Si show() corre antes del commit, otra conexión no ve la fila → 404 falso.
+      const calculo = await db.transaction(async (trx) => {
+        const creado = await CalculoHidrico.create(
           {
             organizacionId: payload.organizacionId,
             sedeId,
@@ -487,12 +583,12 @@ export default class CalculoHidricoService {
           { client: trx }
         )
 
-        calculo.useTransaction(trx)
+        creado.useTransaction(trx)
         if (datos.length) {
-          await calculo.related('datos').attach(datos.map((d) => d.id))
+          await creado.related('datos').attach(datos.map((d) => d.id))
         }
         if (datosProducto.length) {
-          await calculo.related('datosProducto').attach(datosProducto.map((d) => d.id))
+          await creado.related('datosProducto').attach(datosProducto.map((d) => d.id))
         }
         if (factoresUsados.size) {
           const pivot: Record<number, Record<string, string | null>> = {}
@@ -505,13 +601,13 @@ export default class CalculoHidricoService {
               fuente_aplicada: vals.fuente,
             }
           }
-          await calculo.related('factores').attach(pivot)
+          await creado.related('factores').attach(pivot)
         }
 
         for (const linea of lineas) {
           const resultado = await ResultadoHidrico.create(
             {
-              calculoHidricoId: calculo.id,
+              calculoHidricoId: creado.id,
               actividadId: linea.actividadId,
               componenteHidricoId: linea.componenteId,
               unidadId: unidadM3.id,
@@ -534,20 +630,44 @@ export default class CalculoHidricoService {
               resultadoHidricoId: resultado.id,
               formula: linea.formula,
               variables: linea.variables,
-              parametrosAplicados: {},
+              parametrosAplicados: {
+                versionMotor: VERSION_MOTOR,
+                versionMetodologica: version.numeroVersion || String(version.id),
+                unidadResultado: 'm³',
+                anioReferencia: linea.variables.anioReferencia ?? null,
+                fuente: linea.fuente ?? null,
+              },
               factorAplicado: linea.variables.factorId
-                ? { id: linea.variables.factorId }
+                ? {
+                    id: linea.variables.factorId,
+                    anioReferencia: linea.variables.anioReferencia ?? null,
+                    fuente: linea.fuente ?? null,
+                  }
                 : null,
               conversion: { unidadResultado: 'm³' },
-              notas: null,
+              notas: linea.variables.advertencia
+                ? String(linea.variables.advertencia)
+                : null,
             },
             { client: trx }
           )
         }
 
-        return this.show(calculo.id, usuarioId)
+        return creado
       })
+
+      return await this.show(calculo.id, usuarioId)
     } catch (error) {
+      if ((error as { code?: string }).code === '23505') {
+        const duplicado = await CalculoHidrico.query()
+          .where('organizacionId', payload.organizacionId)
+          .where('periodoId', payload.periodoId)
+          .where('hashEntrada', hash)
+          .if(sedeId, (q) => q.where('sedeId', sedeId!))
+          .if(!sedeId, (q) => q.whereNull('sedeId'))
+          .first()
+        if (duplicado) return this.show(duplicado.id, usuarioId)
+      }
       rethrowDatabaseError(error, 'No se pudo ejecutar el cálculo hídrico')
     }
   }

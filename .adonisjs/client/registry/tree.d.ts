@@ -159,6 +159,11 @@ export interface ApiDefinition {
     store: typeof routes['datosHidricos.store']
     show: typeof routes['datosHidricos.show']
     update: typeof routes['datosHidricos.update']
+    soporte: {
+      store: typeof routes['datosHidricos.soporte.store']
+      show: typeof routes['datosHidricos.soporte.show']
+      destroy: typeof routes['datosHidricos.soporte.destroy']
+    }
   }
   productosHidricos: {
     index: typeof routes['productosHidricos.index']
@@ -177,6 +182,7 @@ export interface ApiDefinition {
     update: typeof routes['factoresHidricosProductos.update']
   }
   calculosHidricos: {
+    opciones: typeof routes['calculosHidricos.opciones']
     index: typeof routes['calculosHidricos.index']
     store: typeof routes['calculosHidricos.store']
     show: typeof routes['calculosHidricos.show']

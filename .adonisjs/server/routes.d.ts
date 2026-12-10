@@ -103,6 +103,9 @@ export type ScannedRoutes = {
     'datosHidricos.store': { paramsTuple?: []; params?: {} }
     'datosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.soporte.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.soporte.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.soporte.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'productosHidricos.index': { paramsTuple?: []; params?: {} }
     'productosHidricos.store': { paramsTuple?: []; params?: {} }
     'productosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -113,6 +116,7 @@ export type ScannedRoutes = {
     'factoresHidricosProductos.store': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'factoresHidricosProductos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'calculosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'calculosHidricos.index': { paramsTuple?: []; params?: {} }
     'calculosHidricos.store': { paramsTuple?: []; params?: {} }
     'calculosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -210,11 +214,13 @@ export type ScannedRoutes = {
     'datosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'datosHidricos.index': { paramsTuple?: []; params?: {} }
     'datosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.soporte.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'productosHidricos.index': { paramsTuple?: []; params?: {} }
     'productosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricosProductos.index': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.index': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'calculosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'calculosHidricos.index': { paramsTuple?: []; params?: {} }
     'calculosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
@@ -292,11 +298,13 @@ export type ScannedRoutes = {
     'datosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'datosHidricos.index': { paramsTuple?: []; params?: {} }
     'datosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.soporte.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'productosHidricos.index': { paramsTuple?: []; params?: {} }
     'productosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricosProductos.index': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.index': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'calculosHidricos.opciones': { paramsTuple?: []; params?: {} }
     'calculosHidricos.index': { paramsTuple?: []; params?: {} }
     'calculosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.opciones': { paramsTuple?: []; params?: {} }
@@ -352,6 +360,7 @@ export type ScannedRoutes = {
     'factoresEmision.store': { paramsTuple?: []; params?: {} }
     'parametrosHidricos.store': { paramsTuple?: []; params?: {} }
     'datosHidricos.store': { paramsTuple?: []; params?: {} }
+    'datosHidricos.soporte.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'productosHidricos.store': { paramsTuple?: []; params?: {} }
     'datosHidricosProductos.store': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.store': { paramsTuple?: []; params?: {} }
@@ -404,6 +413,7 @@ export type ScannedRoutes = {
   }
   DELETE: {
     'measurement-units.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'datosHidricos.soporte.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosActividadCarbono.eliminarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registroActividad.eliminarSoporte': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

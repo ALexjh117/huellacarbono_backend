@@ -35,13 +35,25 @@ export default class ConversionHidricaService {
       })
     }
 
-    // 1 mg/L = 0.001 kg/m³ (equivalencia metrológica documentada).
+    // Equivalencias metrológicas documentadas:
+    // 1 mg/L = 0.001 kg/m³; 1 µg/L = 0.000001 kg/m³; 1 µg/L = 0.001 mg/L.
     const o = origen.simbolo
     const d = destino.simbolo
-    if ((o === 'mg/L' && d === 'kg/m³') || (o === 'mg/L' && destino.codigo === 'UM-KG-M3')) {
+    const destinoKgM3 = d === 'kg/m³' || destino.codigo === 'UM-KG-M3' || destino.codigo?.startsWith('UM-KG-M3')
+    const origenKgM3 = o === 'kg/m³' || origen.codigo === 'UM-KG-M3' || origen.codigo?.startsWith('UM-KG-M3')
+
+    if (o === 'mg/L' && destinoKgM3) return multiplicarHidrico(cantidad, '0.001')
+    if (origenKgM3 && d === 'mg/L') return multiplicarHidrico(cantidad, '1000')
+    if ((o === 'µg/L' || o === 'ug/L') && destinoKgM3) {
+      return multiplicarHidrico(cantidad, '0.000001')
+    }
+    if (origenKgM3 && (d === 'µg/L' || d === 'ug/L')) {
+      return multiplicarHidrico(cantidad, '1000000')
+    }
+    if ((o === 'µg/L' || o === 'ug/L') && d === 'mg/L') {
       return multiplicarHidrico(cantidad, '0.001')
     }
-    if ((o === 'kg/m³' || origen.codigo === 'UM-KG-M3') && d === 'mg/L') {
+    if (o === 'mg/L' && (d === 'µg/L' || d === 'ug/L')) {
       return multiplicarHidrico(cantidad, '1000')
     }
 

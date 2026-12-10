@@ -612,6 +612,18 @@ router
           .patch(':id', [DatosHidricosController, 'update'])
           .as('update')
           .use(middleware.permission('dato_hidrico.editar'))
+        router
+          .post(':id/soporte', [DatosHidricosController, 'subirSoporte'])
+          .as('soporte.store')
+          .use(middleware.permission('dato_hidrico.editar'))
+        router
+          .get(':id/soporte', [DatosHidricosController, 'descargarSoporte'])
+          .as('soporte.show')
+          .use(middleware.permission('dato_hidrico.ver'))
+        router
+          .delete(':id/soporte', [DatosHidricosController, 'eliminarSoporte'])
+          .as('soporte.destroy')
+          .use(middleware.permission('dato_hidrico.editar'))
       })
       .prefix('datos-hidricos')
       .as('datosHidricos')
@@ -684,6 +696,10 @@ router
 
     router
       .group(() => {
+        router
+          .get('opciones', [CalculosHidricosController, 'opciones'])
+          .as('opciones')
+          .use(middleware.permission('calculo_hidrico.ver'))
         router
           .get('/', [CalculosHidricosController, 'index'])
           .as('index')

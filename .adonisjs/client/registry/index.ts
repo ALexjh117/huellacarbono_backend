@@ -602,6 +602,24 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"datos-hidricos"],[1,"id"]],
     types: placeholder as Registry['datosHidricos.update']['types'],
   },
+  'datosHidricos.soporte.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/datos-hidricos/:id/soporte',
+    tokens: [[0,"api"],[0,"v1"],[0,"datos-hidricos"],[1,"id"],[0,"soporte"]],
+    types: placeholder as Registry['datosHidricos.soporte.store']['types'],
+  },
+  'datosHidricos.soporte.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/datos-hidricos/:id/soporte',
+    tokens: [[0,"api"],[0,"v1"],[0,"datos-hidricos"],[1,"id"],[0,"soporte"]],
+    types: placeholder as Registry['datosHidricos.soporte.show']['types'],
+  },
+  'datosHidricos.soporte.destroy': {
+    methods: ["DELETE"],
+    pattern: '/api/v1/datos-hidricos/:id/soporte',
+    tokens: [[0,"api"],[0,"v1"],[0,"datos-hidricos"],[1,"id"],[0,"soporte"]],
+    types: placeholder as Registry['datosHidricos.soporte.destroy']['types'],
+  },
   'productosHidricos.index': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/productos-hidricos',
@@ -661,6 +679,12 @@ const routes = {
     pattern: '/api/v1/factores-hidricos-productos/:id',
     tokens: [[0,"api"],[0,"v1"],[0,"factores-hidricos-productos"],[1,"id"]],
     types: placeholder as Registry['factoresHidricosProductos.update']['types'],
+  },
+  'calculosHidricos.opciones': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/calculos-hidricos/opciones',
+    tokens: [[0,"api"],[0,"v1"],[0,"calculos-hidricos"],[0,"opciones"]],
+    types: placeholder as Registry['calculosHidricos.opciones']['types'],
   },
   'calculosHidricos.index': {
     methods: ["GET","HEAD"],

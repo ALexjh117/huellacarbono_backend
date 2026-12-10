@@ -21,6 +21,9 @@ export type ResultadoGris = {
  * HH_gris = L / (Cmax − Cnat).
  * Concentraciones se normalizan a kg/m³. Cmax debe ser mayor que Cnat.
  * No se usan límites de vertimiento como criterio del cuerpo receptor.
+ * Si la carga llega directa, se interpreta en kg (sin conversión adicional).
+ * El contaminante crítico (máximo entre contaminantes de la misma actividad)
+ * lo consolida el coordinador `CalculoHidricoService`.
  */
 export default class CalculoHuellaGrisService {
   private readonly conversion = new ConversionHidricaService()
@@ -67,6 +70,7 @@ export default class CalculoHuellaGrisService {
     }
 
     let carga = detalle.cargaContaminante
+    let origenCarga: 'directa_kg' | 'volumen_x_concentracion' = 'directa_kg'
     if (!carga) {
       const volumenM3 = await this.conversion.convertirVolumen(
         detalle.volumenDescarga,
@@ -80,6 +84,7 @@ export default class CalculoHuellaGrisService {
       )
       // L (kg) = volumen(m³) × concentración efluente(kg/m³)
       carga = multiplicarHidrico(volumenM3, cefluenteKgM3)
+      origenCarga = 'volumen_x_concentracion'
     }
 
     const huella = dividirHidrico(carga, delta)
@@ -89,6 +94,8 @@ export default class CalculoHuellaGrisService {
       formula: 'HH_gris = L / (Cmax − Cnat)',
       variables: {
         cargaKg: carga,
+        origenCarga,
+        contaminanteHidricoId: String(detalle.contaminanteHidricoId),
         cmaxKgM3,
         cnatKgM3,
         deltaKgM3: delta,

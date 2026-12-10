@@ -17,6 +17,7 @@ export type ResultadoProducto = {
   advertencia: string | null
   factorId: number
   fuente: string
+  anioReferencia: number | null
   esReferenciaGlobal: boolean
 }
 
@@ -135,6 +136,7 @@ export default class CalculoHuellaProductoService {
       advertencia,
       factorId: factor.id,
       fuente: factor.fuenteBibliografica,
+      anioReferencia: factor.anioReferencia,
       esReferenciaGlobal: factor.esReferenciaGlobal,
     }
   }
