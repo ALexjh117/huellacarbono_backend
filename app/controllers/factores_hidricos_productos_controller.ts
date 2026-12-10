@@ -1,4 +1,5 @@
 import FactorHidricoProductoService from '#services/factor_hidrico_producto_service'
+import ReferenciaService from '#services/referencia_service'
 import FactorHidricoProductoTransformer from '#transformers/factor_hidrico_producto_transformer'
 import {
   createFactorHidricoProductoValidator,
@@ -26,6 +27,11 @@ function bandera(valor: unknown) {
 }
 
 export default class FactoresHidricosProductosController {
+  async opciones({ serialize }: HttpContext) {
+    const unidades = await new ReferenciaService().unidades()
+    return serialize({ unidades })
+  }
+
   async index({ request, serialize }: HttpContext) {
     const query = await request.validateUsing(listFactorHidricoProductoValidator, {
       data: {
@@ -56,6 +62,9 @@ export default class FactoresHidricosProductosController {
   async update({ params, request, serialize }: HttpContext) {
     const payload = await request.validateUsing(updateFactorHidricoProductoValidator)
     const factor = await new FactorHidricoProductoService().update(resourceId(params.id), payload)
+    await factor.load('producto')
+    await factor.load('unidadFuncional')
+    await factor.load('unidadFactor')
     return serialize(FactorHidricoProductoTransformer.transform(factor))
   }
 }

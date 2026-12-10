@@ -656,6 +656,12 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"datos-hidricos-productos"]],
     types: placeholder as Registry['datosHidricosProductos.store']['types'],
   },
+  'factoresHidricosProductos.opciones': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/factores-hidricos-productos/opciones',
+    tokens: [[0,"api"],[0,"v1"],[0,"factores-hidricos-productos"],[0,"opciones"]],
+    types: placeholder as Registry['factoresHidricosProductos.opciones']['types'],
+  },
   'factoresHidricosProductos.index': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/factores-hidricos-productos',

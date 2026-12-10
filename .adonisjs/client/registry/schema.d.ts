@@ -1412,6 +1412,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/datos_hidricos_productos_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'factoresHidricosProductos.opciones': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/factores-hidricos-productos/opciones'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['opciones']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['opciones']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/factores_hidricos_productos_controller').default['opciones']>>>
+    }
+  }
   'factoresHidricosProductos.index': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/factores-hidricos-productos'

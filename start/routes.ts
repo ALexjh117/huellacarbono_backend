@@ -673,6 +673,10 @@ router
     router
       .group(() => {
         router
+          .get('opciones', [FactoresHidricosProductosController, 'opciones'])
+          .as('opciones')
+          .use(middleware.permission('factor_hidrico_producto.ver'))
+        router
           .get('/', [FactoresHidricosProductosController, 'index'])
           .as('index')
           .use(middleware.permission('factor_hidrico_producto.ver'))

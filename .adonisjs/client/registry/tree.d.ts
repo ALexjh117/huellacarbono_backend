@@ -176,6 +176,7 @@ export interface ApiDefinition {
     store: typeof routes['datosHidricosProductos.store']
   }
   factoresHidricosProductos: {
+    opciones: typeof routes['factoresHidricosProductos.opciones']
     index: typeof routes['factoresHidricosProductos.index']
     store: typeof routes['factoresHidricosProductos.store']
     show: typeof routes['factoresHidricosProductos.show']

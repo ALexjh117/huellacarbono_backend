@@ -112,6 +112,7 @@ export type ScannedRoutes = {
     'productosHidricos.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricosProductos.index': { paramsTuple?: []; params?: {} }
     'datosHidricosProductos.store': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.opciones': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.index': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.store': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -218,6 +219,7 @@ export type ScannedRoutes = {
     'productosHidricos.index': { paramsTuple?: []; params?: {} }
     'productosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricosProductos.index': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.opciones': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.index': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosHidricos.opciones': { paramsTuple?: []; params?: {} }
@@ -302,6 +304,7 @@ export type ScannedRoutes = {
     'productosHidricos.index': { paramsTuple?: []; params?: {} }
     'productosHidricos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'datosHidricosProductos.index': { paramsTuple?: []; params?: {} }
+    'factoresHidricosProductos.opciones': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.index': { paramsTuple?: []; params?: {} }
     'factoresHidricosProductos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'calculosHidricos.opciones': { paramsTuple?: []; params?: {} }

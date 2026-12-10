@@ -347,6 +347,26 @@ test.group('Huella hidrica API', (group) => {
     )
     assert.equal(factor.factorTotal, '2497')
     assert.isNull(factor.factorVerde)
+
+    const editar = await client
+      .patch(`/api/v1/factores-hidricos-productos/${factor.id}`)
+      .bearerToken(token)
+      .json({ factorTotal: '2500' })
+    editar.assertStatus(200)
+    const editado = data<{ factorTotal: string; unidadFuncionalSimbolo: string; unidadFactorSimbolo: string }>(
+      editar
+    )
+    assert.equal(editado.factorTotal, '2500')
+    assert.equal(editado.unidadFuncionalSimbolo, 'kg')
+    assert.equal(editado.unidadFactorSimbolo, 'L')
+
+    const opciones = await client.get('/api/v1/factores-hidricos-productos/opciones').bearerToken(token)
+    opciones.assertStatus(200)
+    const unidades = data<{ unidades: { id: number }[] }>(opciones).unidades
+    assert.include(
+      unidades.map((u) => u.id),
+      kg.id
+    )
   })
 
   test('4) calculo completo ejemplo documentacion', async ({ client, assert }) => {

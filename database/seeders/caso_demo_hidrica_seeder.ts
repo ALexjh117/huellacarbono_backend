@@ -70,6 +70,8 @@ export default class CasoDemoHidricaSeeder extends BaseSeeder {
     const mgL = await unidad('UM-MG-L', 'Miligramo por litro', 'mg/L', 'Concentración', '0.001')
     await unidad('UM-KG-M3-C', 'Kilogramo por metro cúbico (conc.)', 'kg/m³', 'Concentración', '1')
     await unidad('UM-UG-L', 'Microgramo por litro', 'µg/L', 'Concentración', '0.000001')
+    await unidad('UM-KG-HA', 'Kilogramo por hectárea', 'kg/ha', 'Rendimiento agrícola', '1')
+    await unidad('UM-T-HA', 'Tonelada por hectárea', 't/ha', 'Rendimiento agrícola', '1000')
 
     const contaminante = await ContaminanteHidrico.updateOrCreate(
       { codigo: 'DQO' },

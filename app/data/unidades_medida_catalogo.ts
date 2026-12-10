@@ -265,6 +265,22 @@ export const UNIDADES_MEDIDA_CATALOGO: readonly UnidadCatalogo[] = [
     factorBase: '0.01157407407',
   },
 
+  // Hídricas — rendimiento agrícola (base kg/ha)
+  {
+    codigo: 'UM-KG-HA',
+    nombre: 'Kilogramo por hectárea',
+    simbolo: 'kg/ha',
+    magnitud: 'Rendimiento agrícola',
+    factorBase: '1',
+  },
+  {
+    codigo: 'UM-T-HA',
+    nombre: 'Tonelada por hectárea',
+    simbolo: 't/ha',
+    magnitud: 'Rendimiento agrícola',
+    factorBase: '1000',
+  },
+
   // Tiempo — segundo (base s; horas y días ya existen)
   { codigo: 'UM-S', nombre: 'Segundo', simbolo: 's', magnitud: 'Tiempo', factorBase: '1' },
 ]
