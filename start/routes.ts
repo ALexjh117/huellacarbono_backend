@@ -30,6 +30,7 @@ const ProductosHidricosController = () => import('#controllers/productos_hidrico
 const FactoresHidricosProductosController = () =>
   import('#controllers/factores_hidricos_productos_controller')
 const CalculosHidricosController = () => import('#controllers/calculos_hidricos_controller')
+const SeguimientoHidricoController = () => import('#controllers/seguimiento_hidrico_controller')
 const DatosHidricosProductosController = () =>
   import('#controllers/datos_hidricos_productos_controller')
 const ProcesosController = () => import('#controllers/procesos_controller')
@@ -749,6 +750,30 @@ router
       })
       .prefix('calculos-hidricos')
       .as('calculosHidricos')
+      .use(middleware.auth())
+      .use(middleware.account())
+
+    router
+      .group(() => {
+        router
+          .get('/', [SeguimientoHidricoController, 'seguimiento'])
+          .as('index')
+          .use(middleware.permission('meta_hidrica.ver'))
+        router
+          .get('metas', [SeguimientoHidricoController, 'metas'])
+          .as('metas')
+          .use(middleware.permission('meta_hidrica.ver'))
+        router
+          .post('metas', [SeguimientoHidricoController, 'crearMeta'])
+          .as('crearMeta')
+          .use(middleware.permission('meta_hidrica.crear'))
+        router
+          .patch('metas/:id', [SeguimientoHidricoController, 'actualizarMeta'])
+          .as('actualizarMeta')
+          .use(middleware.permission('meta_hidrica.editar'))
+      })
+      .prefix('seguimiento-hidrico')
+      .as('seguimientoHidrico')
       .use(middleware.auth())
       .use(middleware.account())
 

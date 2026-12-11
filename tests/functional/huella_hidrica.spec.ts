@@ -1,6 +1,7 @@
 import { test } from '@japa/runner'
 import { PERMISSIONS, SYSTEM_ROLE_SEEDS } from '#data/permission_catalog'
 import Actividad from '#models/actividad'
+import CalculoHidrico from '#models/calculo_hidrico'
 import ComponenteHidrico from '#models/componente_hidrico'
 import ContaminanteHidrico from '#models/contaminante_hidrico'
 import Departamento from '#models/departamento'
@@ -775,5 +776,86 @@ test.group('Huella hidrica API', (group) => {
         },
       })
     cruzado.assertStatus(422)
+  })
+
+  test('10) historico compara periodos, evalua metas y genera alertas', async ({
+    client,
+    assert,
+  }) => {
+    const { token, usuario } = await prepararAdmin(client, `hidrica.meta.${Date.now()}@test.local`)
+    const fx = await fixtures(usuario.id)
+    const p2024 = await PeriodoMedicion.create({
+      organizacionId: fx.organizacion.id,
+      nombre: '2024',
+      fechaInicio: DateTime.fromISO('2024-01-01'),
+      fechaFin: DateTime.fromISO('2024-12-31'),
+      estado: 'CERRADO',
+    })
+    const p2025 = await PeriodoMedicion.create({
+      organizacionId: fx.organizacion.id,
+      nombre: '2025',
+      fechaInicio: DateTime.fromISO('2025-01-01'),
+      fechaFin: DateTime.fromISO('2025-12-31'),
+      estado: 'CERRADO',
+    })
+    const calculo = (periodoId: number, total: string) =>
+      CalculoHidrico.create({
+        organizacionId: fx.organizacion.id,
+        sedeId: fx.sede.id,
+        periodoId,
+        versionId: fx.version.id,
+        usuarioId: usuario.id,
+        ambito: 'SEDE',
+        estado: 'CALCULADO',
+        totalHuella: total,
+        fechaCalculo: DateTime.now(),
+      })
+    await calculo(p2024.id, '1000')
+    await calculo(p2025.id, '950')
+    await calculo(fx.periodo.id, '700')
+
+    const meta = (periodoId: number, porcentajeReduccion: number) =>
+      client
+        .post('/api/v1/seguimiento-hidrico/metas')
+        .bearerToken(token)
+        .json({ sedeId: fx.sede.id, periodoId, porcentajeReduccion })
+    ;(await meta(p2025.id, 10)).assertStatus(200)
+    ;(await meta(fx.periodo.id, 20)).assertStatus(200)
+    ;(await meta(fx.periodo.id, 5)).assertStatus(409)
+
+    const res = await client
+      .get('/api/v1/seguimiento-hidrico')
+      .qs({ organizacionId: fx.organizacion.id, sedeId: fx.sede.id })
+      .bearerToken(token)
+    res.assertStatus(200)
+    const body = data<{
+      series: {
+        puntos: {
+          periodoNombre: string
+          variacion: { tendencia: string; porcentaje: number } | null
+          meta: { estado: string; objetivo: number } | null
+        }[]
+      }[]
+      alertas: { nivel: string; tipo: string }[]
+    }>(res)
+    const puntos = body.series[0].puntos
+    assert.deepEqual(
+      puntos.map((p) => p.periodoNombre),
+      ['2024', '2025', '2026']
+    )
+    assert.equal(puntos[1].variacion?.tendencia, 'BAJO')
+    assert.equal(puntos[1].variacion?.porcentaje, -5)
+    assert.equal(puntos[1].meta?.estado, 'NO_CUMPLIDA')
+    assert.equal(puntos[1].meta?.objetivo, 900)
+    assert.equal(puntos[2].meta?.estado, 'EN_CURSO')
+    assert.isTrue(body.alertas.some((a) => a.tipo === 'META' && a.nivel === 'peligro'))
+    assert.isTrue(body.alertas.some((a) => a.tipo === 'VARIACION' && a.nivel === 'exito'))
+
+    const metas = await client
+      .get('/api/v1/seguimiento-hidrico/metas')
+      .qs({ organizacionId: fx.organizacion.id })
+      .bearerToken(token)
+    metas.assertStatus(200)
+    assert.lengthOf(data<unknown[]>(metas), 2)
   })
 })

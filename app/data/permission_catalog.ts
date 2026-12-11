@@ -95,6 +95,13 @@ export const PERMISSIONS = [
   },
   { code: 'calculo_hidrico.ver', name: 'Ver cálculos hídricos', roles: [ADMIN] },
   { code: 'calculo_hidrico.crear', name: 'Ejecutar cálculos de huella hídrica', roles: [ADMIN] },
+  { code: 'meta_hidrica.ver', name: 'Ver metas e histórico de huella hídrica', roles: [ADMIN] },
+  {
+    code: 'meta_hidrica.crear',
+    name: 'Definir metas de reducción de huella hídrica',
+    roles: [ADMIN],
+  },
+  { code: 'meta_hidrica.editar', name: 'Actualizar metas de huella hídrica', roles: [ADMIN] },
   { code: 'calculo_carbono.ver', name: 'Ver cálculos de carbono', roles: [ADMIN] },
   { code: 'calculo_carbono.crear', name: 'Calcular la huella de carbono', roles: [ADMIN] },
   { code: 'dato_actividad_carbono.ver', name: 'Ver papeles de carbono', roles: [ADMIN] },
@@ -203,6 +210,9 @@ export const PERMISSION_PRESETS = [
       'factor_hidrico_producto.editar',
       'calculo_hidrico.ver',
       'calculo_hidrico.crear',
+      'meta_hidrica.ver',
+      'meta_hidrica.crear',
+      'meta_hidrica.editar',
     ] as const satisfies readonly PermissionCode[],
   },
 ] as const

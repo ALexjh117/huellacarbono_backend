@@ -94,8 +94,8 @@ def build():
     meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
     set_run_font(
         meta.add_run(
-            'Documento vivo para entender qué es cada cosa, para qué sirve y por qué se usa.\n'
-            'Versión inicial · Diciembre 2026'
+            'Documento vivo: campos de cada formulario, fórmulas, origen de datos y ejercicios con resultado esperado.\n'
+            'Versión completa · Diciembre 2026'
         ),
         size=10,
         color=(77, 106, 128),
@@ -295,64 +295,64 @@ def build():
         'huella azul. Tampoco para contaminación: eso es gris.',
     )
 
-    add_heading_custom(doc, '2.3 Datos que se colocan en el sistema', 2)
+    add_heading_custom(doc, '2.3 Campos del formulario verde (lo que ves en pantalla)', 2)
     add_para(
         doc,
         'Antes del formulario, en el asistente se elige la actividad del proceso '
-        '(el “cajón” organizacional, por ejemplo “Cultivos”). El campo Cultivo del '
-        'formulario es el detalle agrícola (Café, Frijol, etc.).',
+        '(el “cajón” organizacional, por ejemplo “Cultivo de cafe”). El campo Cultivo del '
+        'formulario es el detalle agrícola (Café, Frijol, etc.): no son lo mismo.',
     )
     add_table(
         doc,
-        ['Campo en pantalla', 'Ejemplo demo', '¿De dónde se saca?', '¿Por qué se pide?'],
+        ['Campo en pantalla', '¿Qué es?', '¿De dónde sale?', '¿Entra al cálculo?'],
         [
             (
                 'Cultivo',
-                'Cafe',
+                'Nombre de la planta o cosecha de este registro (ej. Cafe). Distinto de la actividad del proceso de arriba.',
                 'Plan de siembra / ficha del predio',
-                'Identifica qué planta se está midiendo en ese registro',
+                'No (identificación)',
             ),
             (
-                'Área cultivada + unidad',
-                '4 ha',
+                'Área cultivada + unidad (ha o m²)',
+                'Superficie del lote o cultivo en el ciclo.',
                 'Catastro interno, GPS, plano del lote',
-                'La huella verde escala con el área: más hectáreas, más volumen',
+                'Sí — multiplica el volumen',
             ),
             (
                 'ET0',
-                '5',
-                'Estación climática, IDEAM, software FAO Penman-Monteith, series del ciclo',
-                'Evapotranspiración de referencia del clima (informativa junto con Kc)',
+                'Evapotranspiración de referencia del clima (mm/ciclo).',
+                'Estación climática, IDEAM, FAO Penman-Monteith',
+                'No al volumen (informativo con Kc)',
             ),
             (
                 'Kc',
-                '1.2',
-                'Tablas FAO / literatura del cultivo y etapa fenológica',
-                'Coeficiente del cultivo; con ET0 da ETc informativa = Kc × ET0',
+                'Coeficiente del cultivo (sin unidad). Con ET0 da ETc = Kc × ET0 (informativa).',
+                'Tablas FAO / literatura del cultivo y etapa',
+                'No al volumen (informativo)',
             ),
             (
                 'Precipitación efectiva',
-                '100',
-                'Pluviómetro, estación, balance hídrico del suelo',
-                'Contexto del ciclo (mm). No es la variable que multiplica el volumen en el motor actual',
+                'Lluvia útil del ciclo (mm). Contexto; no multiplica el volumen en este motor.',
+                'Pluviómetro / estación / balance del suelo',
+                'No al volumen (contexto)',
             ),
             (
-                'Evapotranspiración verde (ET verde)',
-                '180',
-                'Estudio agronómico del ciclo: ET verde documentada (mm). Puede basarse en ETc y agua verde disponible, pero debe venir respaldada',
-                'Dato OBLIGATORIO para calcular. Sin ET verde el registro queda pendiente',
+                'Evapotranspiración verde',
+                'ET verde documentada del ciclo (mm). Dato OBLIGATORIO. Sin esto el registro queda pendiente.',
+                'Estudio agronómico respaldado del ciclo',
+                'Sí — es el mm de la fórmula',
             ),
             (
                 'Ciclo productivo',
-                '2026-I',
-                'Calendario agrícola de la organización',
-                'Trazabilidad: a qué temporada corresponde la medición',
+                'Temporada o nombre del ciclo (ej. 2026-I).',
+                'Calendario agrícola',
+                'No (trazabilidad)',
             ),
             (
                 'Rendimiento (opcional)',
-                'p. ej. 2000 kg/ha',
+                'Cosecha por área (kg/ha o t/ha). Si se informa, puede verse intensidad.',
                 'Cosecha / estadísticas del predio',
-                'Si se informa, el motor puede derivar intensidad (m³ por unidad de rendimiento)',
+                'No al volumen total (solo intensidad)',
             ),
         ],
     )
@@ -488,60 +488,77 @@ def build():
         '(o quedar en cero).',
     )
 
-    add_heading_custom(doc, '3.3 Datos del formulario y de dónde salen', 2)
+    add_heading_custom(doc, '3.3 Campos del formulario azul (lo que ves en pantalla)', 2)
+    add_para(
+        doc,
+        'Cuando eliges “Agua azul” aparecen estos campos. Aquí está qué significa cada uno, '
+        'de dónde sale el número y si entra o no a la fórmula.',
+    )
     add_table(
         doc,
-        ['Campo', 'Ejemplo demo', '¿De dónde se saca?', '¿Por qué se pide?'],
+        ['Campo en pantalla', '¿Qué es?', '¿De dónde sale?', '¿Entra al cálculo?'],
         [
             (
                 'Actividad',
-                'Cultivo de cafe',
-                'Debe coincidir con la actividad del proceso elegida arriba',
-                'Cuelga el dato al proceso correcto en el sistema',
+                'Proceso al que pertenece el dato (ej. Cultivo de cafe). Debe coincidir con la actividad elegida arriba en el asistente.',
+                'La misma actividad del proceso del paso de captura',
+                'No (trazabilidad)',
             ),
             (
                 'Origen del agua',
-                'Superficial',
-                'Bitácora / tipo de fuente (superficial, subterránea, red)',
-                'Trazabilidad de la fuente azul',
+                'Fuente azul de donde se capta: río, pozo, embalse, acueducto, canal, etc. (texto libre, ej. “Superficial”).',
+                'Bitácora de riego / ficha del predio / factura del acueducto',
+                'No (trazabilidad)',
             ),
             (
-                'Volumen captado',
-                '4000 m³',
-                'Medidor, factura, registro de riego / bombeo',
-                'Cuánto se extrajo en el periodo',
+                'Volumen captado + unidad (m³ o L)',
+                'Cuánta agua azul se extrajo o compró en el periodo del dato.',
+                'Medidor, contador, factura, registro de bombeo o riego',
+                'Sí — es la extracción del balance',
+            ),
+            (
+                'Cuenca de origen',
+                'Cuenca hidrológica de donde sale el agua (ej. “Cuenca A”).',
+                'Mapa hidrológico / estudio ambiental / ficha del predio',
+                'Sí indirecto — sirve para saber si el retorno es válido',
             ),
             (
                 'Evaporación',
-                '0 (si no se midió)',
-                'Estimación de pérdidas por evaporación en el uso',
-                'Camino preferente WFN si hay desglose real (>0)',
+                'Agua azul que se evaporó en el uso (riego, procesos, etc.). Si no la midieron, pongan 0.',
+                'Estimación técnica o medición de pérdidas; si no hay, 0',
+                'Sí solo si > 0 (activa camino desglose)',
             ),
             (
-                'Cantidad incorporada',
-                '0',
-                'Agua que queda en el producto o biomasa',
-                'Parte del consumo cuando se mide por desglose',
+                'Cantidad incorporada al producto',
+                'Agua azul que queda dentro del producto o biomasa (ej. jugo, humedad del producto). Si no aplica, 0.',
+                'Balance de masa / ficha de proceso; si no hay, 0',
+                'Sí solo si > 0 (activa camino desglose)',
             ),
             (
                 'Volumen retornado',
-                '700 m³',
-                'Descarga medida de vuelta al mismo cuerpo / cuenca',
-                'Se resta solo si el retorno es válido',
+                'Agua que vuelve al medio después del uso (drenaje, descarga).',
+                'Medidor de descarga / estimación de retorno',
+                'Sí — se resta si el retorno es válido',
             ),
             (
-                'Cuenca de origen / lugar de descarga',
-                'Cuenca A / Cuenca A',
-                'Mapa hidrológico o ficha del predio',
-                'Si origen y destino coinciden, el retorno suele considerarse válido',
+                'Lugar de descarga',
+                'Dónde se descarga o retorna el agua (cuenca, quebrada, planta). Si coincide con la cuenca de origen, el retorno suele ser válido.',
+                'Misma fuente que la cuenca / permiso de vertido',
+                'Sí indirecto — valida el retorno',
             ),
             (
                 'Fecha',
-                '2026-04-01',
-                'Fecha del dato o del cierre del balance',
-                'Auditoría temporal',
+                'Fecha del dato o del cierre del balance azul.',
+                'Bitácora / cierre del periodo',
+                'No (auditoría)',
             ),
         ],
+    )
+    add_para(
+        doc,
+        'Regla práctica: si evaporación = 0 e incorporación = 0 (caso típico del demo), '
+        'el motor NO usa esos ceros para dejar azul en 0: usa captado − retorno válido.',
+        bold=True,
     )
 
     add_heading_custom(doc, '3.4 Cómo calcula el motor (azul)', 2)
@@ -620,72 +637,83 @@ def build():
         'Si no hay vertimiento contaminante, puede no aplicarse gris (o no registrar ese tipo).',
     )
 
-    add_heading_custom(doc, '4.3 Datos, significado y origen', 2)
+    add_heading_custom(doc, '4.3 Campos del formulario gris (lo que ves en pantalla)', 2)
+    add_para(
+        doc,
+        'Cuando eliges “Agua gris” salen otros campos (vertimiento y calidad). '
+        'No son los mismos que azul: aquí medimos contaminación, no captación.',
+    )
     add_table(
         doc,
-        ['Campo', 'Ejemplo demo', '¿Qué significa?', '¿De dónde sale?'],
+        ['Campo en pantalla', '¿Qué es?', '¿De dónde sale?', '¿Entra al cálculo?'],
         [
             (
                 'Actividad',
-                'Cultivo de cafe',
-                'Proceso que genera el vertido',
-                'Actividad del proceso del sistema',
+                'Proceso que genera el vertido. Debe coincidir con la actividad del proceso del asistente.',
+                'Actividad del proceso seleccionada arriba',
+                'No (trazabilidad)',
             ),
             (
                 'Cuerpo receptor',
-                'Rio ejemplo',
-                'Río, quebrada o lago que recibe el efluente',
-                'Permiso / mapa / ficha ambiental',
+                'Río, quebrada, laguna o cuerpo de agua que recibe el efluente (ej. “Rio ejemplo”).',
+                'Permiso ambiental / mapa / ficha del predio',
+                'No (trazabilidad)',
             ),
             (
-                'Volumen de vertimiento',
-                '10 m³ (o el del caso)',
-                'Cuánto efluente se descargó',
-                'Medidor de descarga / bitácora',
+                'Volumen de vertimiento + unidad (m³ o L)',
+                'Cuánto efluente se descargó en el periodo del dato.',
+                'Medidor de descarga / bitácora de vertimiento',
+                'Sí — arma la carga L junto con la concentración',
             ),
             (
                 'Contaminante',
-                'DQO',
-                'Demanda Química de Oxígeno: indicador de materia orgánica',
-                'Catálogo del sistema + análisis de laboratorio',
+                'Qué parámetro se está midiendo. En el demo: DQO (Demanda Química de Oxígeno = materia orgánica). Puede ser N, P, etc. en otros casos.',
+                'Catálogo del sistema + lo que midió el laboratorio',
+                'Sí — identifica el parámetro; un contaminante por registro',
             ),
             (
-                'Concentración (efluente)',
-                'p. ej. 1000 mg/L',
-                'Cuánto contaminante lleva el agua que ustedes descargan (Ceff)',
+                'Concentración',
+                'Concentración del contaminante en el efluente que ustedes descargan (Ceff). Ejemplo demo: 10000 mg/L.',
                 'Informe de laboratorio del efluente',
+                'Sí — entra a L = volumen × concentración',
             ),
             (
-                'Concentración natural (Cnat)',
-                '1 mg/L',
-                'Cuánto de ese contaminante ya trae el río sin su vertido',
-                'Monitoreo del receptor / literatura de la cuenca',
+                'Concentración natural',
+                'Cnat: cuánto de ese contaminante ya trae el río SIN su vertido (línea base natural). Ejemplo demo: 1 mg/L.',
+                'Monitoreo del receptor / literatura de la cuenca / estudio ambiental',
+                'Sí — denominador: Cmax − Cnat',
             ),
             (
-                'Criterio de calidad (Cmax)',
-                '15 mg/L',
-                'Máximo aceptable en el cuerpo receptor (no es solo el permiso de vertido)',
-                'Norma / estudio de calidad del agua del receptor',
+                'Criterio de calidad ambiental',
+                'Cmax: máximo aceptable del contaminante EN EL CUERPO RECEPTOR (calidad del río), no el límite del permiso de vertido por sí solo. Ejemplo demo: 15 mg/L.',
+                'Norma de calidad del agua / estudio del receptor / resolución citada',
+                'Sí — denominador: Cmax − Cnat',
             ),
             (
                 'Unidad de concentración',
-                'mg/L',
-                'Unidad del laboratorio',
-                'Informe analítico (mg/L o µg/L)',
+                'mg/L o µg/L. Debe ser la misma unidad para concentración, Cnat y Cmax.',
+                'La del informe analítico',
+                'Sí — el motor normaliza unidades',
             ),
             (
                 'Fuente documental',
-                'Criterio de prueba / norma citada',
-                'Respaldo de Cmax y del ensayo',
-                'Norma, resolución, informe',
+                'Texto que cita de dónde salieron Cmax / el criterio (norma, URL, título del estudio).',
+                'Norma, resolución, informe técnico',
+                'No (auditoría); obligatorio para guardar',
             ),
             (
                 'Soporte de laboratorio',
-                'PDF/imagen',
-                'Evidencia del análisis',
-                'Archivo del lab; si falta, el registro puede quedar pendiente',
+                'Archivo PDF/PNG/JPG del análisis. Opcional para guardar, pero sin evidencia el registro puede quedar pendiente.',
+                'Informe del laboratorio',
+                'No (evidencia); recomendado',
             ),
         ],
+    )
+    add_para(
+        doc,
+        'Nombres cortos que verán en resultados: Ceff = Concentración del efluente; '
+        'Cnat = Concentración natural; Cmax = Criterio de calidad ambiental.',
+        bold=True,
     )
 
     add_heading_custom(doc, '4.4 ¿Por qué DQO y no “otro contaminante”?', 2)
@@ -717,13 +745,13 @@ def build():
         [
             ('Actividad', 'Cultivo de cafe', ''),
             ('Cuerpo receptor', 'Rio ejemplo', ''),
-            ('Volumen de vertimiento', 'Según el caso que estén cargando', 'm³'),
+            ('Volumen de vertimiento', '1', 'm³ (caso demo del seeder)'),
             ('Contaminante', 'DQO', 'Del catálogo'),
-            ('Concentración', 'Según demo / lab', 'Efluente'),
-            ('Concentración natural', '1', 'mg/L típico demo'),
-            ('Criterio de calidad', '15', 'mg/L típico demo'),
+            ('Concentración', '10000', 'mg/L del efluente (Ceff)'),
+            ('Concentración natural', '1', 'mg/L (Cnat)'),
+            ('Criterio de calidad', '15', 'mg/L (Cmax)'),
             ('Fuente documental', 'Criterio de prueba', 'Citar norma real en producción'),
-            ('Resultado esperado', '~714,28 m³', 'L / (Cmax − Cnat)'),
+            ('Resultado esperado', '≈ 714,29 m³', 'L=10 kg; 10/(15−1)≈714,29'),
         ],
     )
 
@@ -786,8 +814,63 @@ def build():
         ],
     )
 
-    add_heading_custom(doc, '5.3 Ejemplo y regla práctica', 2)
-    add_para(doc, 'Ejemplo demo: 10 kg de Arroz partido × 2497 L/kg = 24,97 m³ indirectos.')
+    add_heading_custom(doc, '5.3 Campos del formulario de productos (lo que ves en pantalla)', 2)
+    add_para(
+        doc,
+        'El formulario de producto es distinto: casi no se “inventan” números. '
+        'Se busca en el catálogo y solo se escribe la cantidad comprada/usada.',
+    )
+    add_table(
+        doc,
+        ['Campo en pantalla', '¿Qué es?', '¿De dónde sale?', '¿Entra al cálculo?'],
+        [
+            (
+                'Buscar producto',
+                'Caja de texto para buscar por nombre o categoría en el catálogo oficial (no es un producto inventado a mano).',
+                'Catálogo hídrico del sistema',
+                'No — solo filtro de búsqueda',
+            ),
+            (
+                'Producto y presentación',
+                'Lista desplegable con el producto elegido (ej. “Arroz partido · a granel”).',
+                'Resultado del catálogo tras buscar',
+                'Sí — define qué factor se aplica',
+            ),
+            (
+                'Categoría (solo lectura)',
+                'Tipo de bien (ej. ALIMENTO). Viene del catálogo; el usuario no lo edita.',
+                'Ficha del producto en catálogo',
+                'No (trazabilidad)',
+            ),
+            (
+                'Unidad (solo lectura)',
+                'Unidad funcional del factor (ej. kg). La cantidad debe ir en esa unidad.',
+                'Catálogo / factor aprobado',
+                'Sí — la cantidad se interpreta en esa unidad',
+            ),
+            (
+                'País de origen / Región (solo lectura)',
+                'Procedencia del factor o del producto en el catálogo (ej. Global / Referencia mundial).',
+                'Catálogo',
+                'No (trazabilidad)',
+            ),
+            (
+                'Factor del catálogo (solo lectura)',
+                'Factor oficial aprobado, ej. 2497 L/kg. No se digita: si no hay factor completo, el registro queda pendiente y no calcula.',
+                'Factor hídrico aprobado en el catálogo',
+                'Sí — HH = cantidad × factor',
+            ),
+            (
+                'Cantidad',
+                'Cuánto compraron o usaron en el periodo, en la unidad del catálogo (ej. 10 kg).',
+                'Factura / inventario / bitácora de compras',
+                'Sí — único dato numérico que escribe el usuario',
+            ),
+        ],
+    )
+
+    add_heading_custom(doc, '5.4 Ejemplo y regla práctica', 2)
+    add_para(doc, 'Ejemplo demo: 10 kg de Arroz partido × 2497 L/kg = 24.970 L = 24,97 m³ indirectos.')
     add_bullet(
         doc,
         'Alcance “solo finca/proceso propio” → verde y/o azul y/o gris. Productos opcional = no.',
@@ -1060,11 +1143,153 @@ def build():
         bold=True,
     )
 
+    # ------------------------------------------------------------------
+    # 10. Ejercicios de prueba (con resultado esperado)
+    # ------------------------------------------------------------------
+    add_heading_custom(doc, '10. Ejercicios para probar que el cálculo está bien', 1)
+    add_para(
+        doc,
+        'Cada ejercicio dice qué llenar, qué fórmula aplicar a mano y qué número debe '
+        'aparecer en la app. Si el resultado de la pantalla no coincide, hay un bug o '
+        'se metió un dato distinto. Usen “Limpiar todo” / reiniciar antes de cada prueba '
+        'para no mezclar registros de otro intento.',
+        bold=True,
+    )
+    add_para(
+        doc,
+        'Alcance común sugerido: organización de prueba, sede CTPI (o la del demo), '
+        'periodo vigente, metodología Water Footprint Network, actividad “Cultivo de cafe” '
+        '(o la que tengan en el seeder).',
+    )
+
+    add_heading_custom(doc, '10.1 Ejercicio A — Solo huella verde', 2)
+    add_para(doc, 'Objetivo: verificar V_verde = 10 × ET_verde × ha.')
+    add_table(
+        doc,
+        ['Campo', 'Valor a ingresar'],
+        [
+            ('Cultivo', 'Cafe'),
+            ('Área cultivada', '4 ha'),
+            ('ET0', '5'),
+            ('Kc', '1.2'),
+            ('Precipitación efectiva', '100'),
+            ('Evapotranspiración verde', '180'),
+            ('Ciclo productivo', '2026-I'),
+        ],
+    )
+    add_para(doc, 'Cálculo a mano: 10 × 180 × 4 = 7.200 m³')
+    add_para(doc, 'Resultado esperado en la app:', bold=True)
+    add_bullet(doc, 'Huella verde = 7.200 m³')
+    add_bullet(doc, 'Azul = 0 · Gris = 0 · Indirecto = 0')
+    add_bullet(doc, 'Consumo físico = 7.200 m³ · Total ≈ 7.200 m³')
+    add_bullet(doc, 'No deben aparecer líneas de productos si no agregaron ninguno.')
+
+    add_heading_custom(doc, '10.2 Ejercicio B — Solo huella azul (balance)', 2)
+    add_para(doc, 'Objetivo: verificar consumo_azul = captado − retorno válido (con evaporación e incorporación en 0).')
+    add_table(
+        doc,
+        ['Campo', 'Valor a ingresar'],
+        [
+            ('Actividad', 'Cultivo de cafe (igual que el proceso)'),
+            ('Origen del agua', 'Superficial'),
+            ('Volumen captado', '4000 m³'),
+            ('Cuenca de origen', 'Cuenca A'),
+            ('Evaporación', '0'),
+            ('Cantidad incorporada al producto', '0'),
+            ('Volumen retornado', '700'),
+            ('Lugar de descarga', 'Cuenca A'),
+            ('Fecha', '2026-04-01'),
+        ],
+    )
+    add_para(doc, 'Cálculo a mano: 4.000 − 700 = 3.300 m³')
+    add_para(doc, 'Resultado esperado en la app:', bold=True)
+    add_bullet(doc, 'Huella azul = 3.300 m³')
+    add_bullet(doc, 'Verde = 0 · Gris = 0 · Indirecto = 0')
+    add_bullet(doc, 'Consumo físico = 3.300 m³ · Total ≈ 3.300 m³')
+
+    add_heading_custom(doc, '10.3 Ejercicio C — Solo huella gris', 2)
+    add_para(doc, 'Objetivo: verificar HH_gris = L / (Cmax − Cnat).')
+    add_table(
+        doc,
+        ['Campo', 'Valor a ingresar'],
+        [
+            ('Actividad', 'Cultivo de cafe'),
+            ('Cuerpo receptor', 'Rio ejemplo'),
+            ('Volumen de vertimiento', '1 m³'),
+            ('Contaminante', 'DQO'),
+            ('Concentración (Ceff)', '10000 mg/L'),
+            ('Concentración natural (Cnat)', '1 mg/L'),
+            ('Criterio de calidad (Cmax)', '15 mg/L'),
+            ('Unidad de concentración', 'mg/L'),
+            ('Fuente documental', 'Criterio de prueba'),
+        ],
+    )
+    add_para(
+        doc,
+        'Cálculo a mano: 10000 mg/L = 10 kg/m³ → L = 1 m³ × 10 = 10 kg. '
+        'Cmax − Cnat = 15 − 1 = 14 mg/L = 0,014 kg/m³. '
+        'HH_gris = 10 / 0,014 ≈ 714,29 m³.',
+    )
+    add_para(doc, 'Resultado esperado en la app:', bold=True)
+    add_bullet(doc, 'Huella gris ≈ 714,29 m³ (pueden redondear a 714,28 o 714,3)')
+    add_bullet(doc, 'Verde = 0 · Azul = 0 · Indirecto = 0')
+    add_bullet(doc, 'Total ≈ 714,29 m³')
+
+    add_heading_custom(doc, '10.4 Ejercicio D — Solo producto (indirecto)', 2)
+    add_para(doc, 'Objetivo: verificar HH_indirecta = cantidad × factor (con conversión a m³).')
+    add_table(
+        doc,
+        ['Campo', 'Valor a ingresar'],
+        [
+            ('Buscar / seleccionar', 'Arroz partido (catálogo demo ARROZ-WFN)'),
+            ('Factor (solo lectura)', '2497 L/kg'),
+            ('Cantidad', '10 (unidad kg)'),
+        ],
+    )
+    add_para(doc, 'Cálculo a mano: 10 × 2497 = 24.970 L = 24,97 m³')
+    add_para(doc, 'Resultado esperado en la app:', bold=True)
+    add_bullet(doc, 'Indirecto = 24,97 m³')
+    add_bullet(doc, 'Verde = 0 · Azul = 0 · Gris = 0')
+    add_bullet(doc, 'Total ≈ 24,97 m³')
+
+    add_heading_custom(doc, '10.5 Ejercicio E — Caso completo (demo WFN)', 2)
+    add_para(
+        doc,
+        'Objetivo: cargar verde + azul + gris + producto (valores de los ejercicios A–D) '
+        'en la misma sesión y comparar el total.',
+    )
+    add_para(doc, 'Resultados parciales esperados:', bold=True)
+    add_bullet(doc, 'Verde = 7.200 m³')
+    add_bullet(doc, 'Azul = 3.300 m³')
+    add_bullet(doc, 'Consumo físico = 7.200 + 3.300 = 10.500 m³')
+    add_bullet(doc, 'Gris ≈ 714,29 m³')
+    add_bullet(doc, 'Indirecto = 24,97 m³')
+    add_bullet(doc, 'Total ≈ 10.500 + 714,29 + 24,97 ≈ 11.239,26 m³')
+    add_para(
+        doc,
+        'Si el total se acerca a ~11.239 m³ y cada barra/componente cuadra, el motor está bien. '
+        'Si un componente sale 0 o duplicado, revisen: (1) registros incluidos en la tabla, '
+        '(2) evaporación/incorporación en azul, (3) productos fantasma de otra prueba.',
+    )
+
+    add_heading_custom(doc, '10.6 Ejercicio F — Variante rápida (otro número)', 2)
+    add_para(
+        doc,
+        'Para no memorizar solo el demo: solo verde con ET verde = 100 mm y área = 2 ha.',
+    )
+    add_para(doc, 'Cálculo a mano: 10 × 100 × 2 = 2.000 m³')
+    add_para(doc, 'Resultado esperado: verde = 2.000 m³; total = 2.000 m³ (si no hay más tipos).')
+
+    add_heading_custom(doc, '10.7 Cómo reportar si no cuadra', 2)
+    add_bullet(doc, 'Anoten el ejercicio (A–F), captura de la tabla de registros y de la pantalla de resultados.')
+    add_bullet(doc, 'Confirmen que limpiaron la sesión y que solo están los registros del ejercicio.')
+    add_bullet(doc, 'Peguen los valores exactos de cada campo (no solo el total).')
+
     nota = doc.add_paragraph()
     set_run_font(
         nota.add_run(
-            'Guía del módulo hídrico — versión completa para el equipo. '
-            'Actualizar este Word regenerando docs/generar_guia_equipo_hidrica.py cuando cambie el flujo.'
+            'Guía del módulo hídrico — versión completa para el equipo (campos + ejercicios). '
+            'Actualizar regenerando docs/generar_guia_equipo_hidrica.py cuando cambie el flujo.'
         ),
         size=10,
         color=(77, 106, 128),

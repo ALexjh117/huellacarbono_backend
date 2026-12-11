@@ -740,6 +740,30 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"calculos-hidricos"],[1,"id"]],
     types: placeholder as Registry['calculosHidricos.show']['types'],
   },
+  'seguimientoHidrico.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/seguimiento-hidrico',
+    tokens: [[0,"api"],[0,"v1"],[0,"seguimiento-hidrico"]],
+    types: placeholder as Registry['seguimientoHidrico.index']['types'],
+  },
+  'seguimientoHidrico.metas': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/seguimiento-hidrico/metas',
+    tokens: [[0,"api"],[0,"v1"],[0,"seguimiento-hidrico"],[0,"metas"]],
+    types: placeholder as Registry['seguimientoHidrico.metas']['types'],
+  },
+  'seguimientoHidrico.crearMeta': {
+    methods: ["POST"],
+    pattern: '/api/v1/seguimiento-hidrico/metas',
+    tokens: [[0,"api"],[0,"v1"],[0,"seguimiento-hidrico"],[0,"metas"]],
+    types: placeholder as Registry['seguimientoHidrico.crearMeta']['types'],
+  },
+  'seguimientoHidrico.actualizarMeta': {
+    methods: ["PATCH"],
+    pattern: '/api/v1/seguimiento-hidrico/metas/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"seguimiento-hidrico"],[0,"metas"],[1,"id"]],
+    types: placeholder as Registry['seguimientoHidrico.actualizarMeta']['types'],
+  },
   'datosActividadCarbono.opciones': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/datos-actividad-carbono/opciones',

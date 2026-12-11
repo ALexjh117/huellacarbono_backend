@@ -1594,6 +1594,58 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/calculos_hidricos_controller').default['show']>>>
     }
   }
+  'seguimientoHidrico.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/seguimiento-hidrico'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/meta_huella_hidrica').seguimientoHidricoValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['seguimiento']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['seguimiento']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['seguimiento']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'seguimientoHidrico.metas': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/seguimiento-hidrico/metas'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/meta_huella_hidrica').listMetaHidricaValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['metas']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['metas']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['metas']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'seguimientoHidrico.crearMeta': {
+    methods: ["POST"]
+    pattern: '/api/v1/seguimiento-hidrico/metas'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/meta_huella_hidrica').createMetaHidricaValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/meta_huella_hidrica').createMetaHidricaValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['crearMeta']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['crearMeta']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['crearMeta']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'seguimientoHidrico.actualizarMeta': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/seguimiento-hidrico/metas/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/meta_huella_hidrica').updateMetaHidricaValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/meta_huella_hidrica').updateMetaHidricaValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['actualizarMeta']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['actualizarMeta']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/seguimiento_hidrico_controller').default['actualizarMeta']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'datosActividadCarbono.opciones': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/datos-actividad-carbono/opciones'

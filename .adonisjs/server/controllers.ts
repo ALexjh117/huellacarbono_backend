@@ -34,6 +34,7 @@ export const controllers = {
   RegistroActividad: () => import('#controllers/registro_actividad_controller'),
   Roles: () => import('#controllers/roles_controller'),
   Sedes: () => import('#controllers/sedes_controller'),
+  SeguimientoHidrico: () => import('#controllers/seguimiento_hidrico_controller'),
   Territorio: () => import('#controllers/territorio_controller'),
   TiposAgua: () => import('#controllers/tipos_agua_controller'),
   UnidadesMedida: () => import('#controllers/unidades_medida_controller'),

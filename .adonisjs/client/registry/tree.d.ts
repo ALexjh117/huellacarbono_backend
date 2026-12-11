@@ -195,6 +195,12 @@ export interface ApiDefinition {
     store: typeof routes['calculosHidricos.store']
     show: typeof routes['calculosHidricos.show']
   }
+  seguimientoHidrico: {
+    index: typeof routes['seguimientoHidrico.index']
+    metas: typeof routes['seguimientoHidrico.metas']
+    crearMeta: typeof routes['seguimientoHidrico.crearMeta']
+    actualizarMeta: typeof routes['seguimientoHidrico.actualizarMeta']
+  }
   datosActividadCarbono: {
     opciones: typeof routes['datosActividadCarbono.opciones']
     equivalencia: typeof routes['datosActividadCarbono.equivalencia']

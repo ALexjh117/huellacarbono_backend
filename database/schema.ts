@@ -911,6 +911,27 @@ export class ImportacionFactorDetalleSchema extends BaseModel {
   declare mensaje: string | null
 }
 
+export class MetaHuellaHidricaSchema extends BaseModel {
+  static $columns = ['estado', 'fechaCreacion', 'idMetaHuellaHidrica', 'idPeriodo', 'idSede', 'idUsuario', 'observacion', 'porcentajeReduccion'] as const
+  $columns = MetaHuellaHidricaSchema.$columns
+  @column()
+  declare estado: boolean
+  @column.dateTime()
+  declare fechaCreacion: DateTime
+  @column({ isPrimary: true })
+  declare idMetaHuellaHidrica: bigint | number
+  @column()
+  declare idPeriodo: number
+  @column()
+  declare idSede: number
+  @column()
+  declare idUsuario: number | null
+  @column()
+  declare observacion: string | null
+  @column()
+  declare porcentajeReduccion: string
+}
+
 export class MetodologiaSchema extends BaseModel {
   static $columns = ['codigo', 'descripcion', 'entidadFuente', 'estado', 'fechaCreacion', 'idMetodologia', 'nombre', 'tipo'] as const
   $columns = MetodologiaSchema.$columns
